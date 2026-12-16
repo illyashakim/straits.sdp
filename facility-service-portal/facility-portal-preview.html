@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facility Service Portal — SDPOD Preview</title>
+  <style>
+    /* Local preview reset only (not part of SDPOD snippet) */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: rgb(241, 245, 249);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .preview-topbar {
+      background-color: rgb(15, 23, 42);
+      color: rgb(226, 232, 240);
+      padding: 12px 24px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .preview-topbar strong {
+      color: rgb(254, 170, 20);
+      margin-right: 12px;
+    }
+    .preview-topbar span {
+      opacity: 0.8;
+    }
+    .preview-below {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 24px;
+      color: rgb(100, 116, 139);
+      font-size: 13px;
+    }
+    .preview-placeholder-card {
+      background: rgb(255, 255, 255);
+      border: 1px solid rgb(226, 232, 240);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .preview-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+    .preview-modal-backdrop.open {
+      display: flex;
+    }
+    .preview-modal {
+      background: rgb(255, 255, 255);
+      border-radius: 14px;
+      max-width: 460px;
+      width: 90%;
+      padding: 24px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.35);
+      color: rgb(15, 23, 42);
+    }
+    .preview-modal h3 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+    }
+    .preview-modal p {
+      margin: 0 0 18px 0;
+      font-size: 14px;
+      color: rgb(71, 85, 105);
+      line-height: 1.5;
+    }
+    .preview-modal button {
+      background: rgb(15, 23, 42);
+      color: rgb(255, 255, 255);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-topbar">
+    <strong>Straits Orthopaedics</strong>
+    <span>ServiceDesk Plus On-Demand &bull; Requester Home Page Preview</span>
+  </div>
+
+  <!-- ========== START SDPOD REQUESTER HOME PAGE CODE ========== -->
+  <div class="req-dasboard-maincontainer req-dasboard-hospitality">
+      <div class="dashboard-hrportal-left-container">
+          <div class="fsp-greeting-pill">
+              <h2 class="customer-name-container">Welcome <span class="customer-name">Illyas Hakim</span> to</h2>
+          </div>
+
+          <h4 class="sub-content">FACILITY SERVICE PORTAL</h4>
+          <p class="fsp-tagline">Log a facility repair or maintenance request directly with our team.</p>
+
+          <div class="ssp-button-list">
+              <button click-action="load-incident-templates-popup" class="fsp-report-card">
+                  <span click-action="load-incident-templates-popup" class="fsp-card-top">
+                      <span click-action="load-incident-templates-popup" class="fsp-card-icon">
+                          <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+                      </span>
+                      <span click-action="load-incident-templates-popup" class="fsp-card-cta">Log Ticket &rarr;</span>
+                  </span>
+                  <span click-action="load-incident-templates-popup" class="fsp-card-title">Report an Issue</span>
+                  <span click-action="load-incident-templates-popup" class="fsp-card-desc">Submit aircond, building structure, cleaning, electrical, fire system, pest control, plumbing, logistics &amp; general workspace maintenance requests or incidents.</span>
+              </button>
+          </div>
+      </div>
+  </div>
+
+  <style>
+  .req-dasboard-hospitality {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: rgb(243, 158, 13);
+    background-image: url(./facility-wallpaper.jpg);
+    background-repeat: no-repeat;
+    background-position: right center !important;
+    background-size: cover !important;
+    width: 100%;
+    min-height: 500px;
+    height: auto !important;
+    box-sizing: border-box;
+  }
+
+  .req-dasboard-hospitality div,
+  .req-dasboard-hospitality h2,
+  .req-dasboard-hospitality h4,
+  .req-dasboard-hospitality p,
+  .req-dasboard-hospitality button,
+  .req-dasboard-hospitality span {
+    box-sizing: border-box;
+  }
+
+  .req-dasboard-hospitality .dashboard-hrportal-left-container {
+    width: 100%;
+    max-width: 680px;
+    padding: 56px 5% 68px 6%;
+    overflow: visible !important;
+  }
+
+  .req-dasboard-hospitality .fsp-greeting-pill {
+    display: inline-block;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 22px;
+    margin: 0 0 16px 0;
+    background-color: rgb(15, 23, 42);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+  }
+
+  .req-dasboard-hospitality h2.customer-name-container {
+    color: rgb(255, 255, 255) !important;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center;
+  }
+
+  .req-dasboard-hospitality .customer-name {
+    color: rgb(254, 170, 20);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .req-dasboard-hospitality h4.sub-content {
+    color: rgb(15, 23, 42) !important;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.12;
+    text-transform: uppercase;
+    max-width: 560px;
+    padding: 0;
+    margin: 0 0 12px 0;
+  }
+
+  .req-dasboard-hospitality .fsp-tagline {
+    color: rgb(30, 41, 59);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 520px;
+    margin: 0 0 24px 0;
+  }
+
+  .req-dasboard-hospitality .ssp-button-list {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin: 24px 0 0 0;
+  }
+
+  .req-dasboard-hospitality .ssp-button-list button.fsp-report-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: rgb(255, 255, 255) !important;
+    color: rgb(15, 23, 42) !important;
+    border: 2px solid rgb(255, 255, 255);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 4px 0 4px 0;
+    box-shadow: inset 6px 0 0 rgb(15, 23, 42), 0 12px 28px rgba(15, 23, 42, 0.18);
+    cursor: pointer;
+  }
+
+  .req-dasboard-hospitality .ssp-button-list button.fsp-report-card:hover,
+  .req-dasboard-hospitality .ssp-button-list button.fsp-report-card:focus {
+    background: rgb(255, 251, 235) !important;
+    border: 2px solid rgb(15, 23, 42);
+    margin: 0 0 8px 0;
+    box-shadow: inset 6px 0 0 rgb(217, 119, 6), 0 20px 38px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(254, 170, 20, 0.55);
+  }
+
+  .req-dasboard-hospitality .ssp-button-list button.fsp-report-card:active {
+    background: rgb(254, 243, 199) !important;
+    border: 2px solid rgb(15, 23, 42);
+    margin: 6px 0 2px 0;
+    box-shadow: inset 6px 0 0 rgb(180, 83, 9), 0 4px 10px rgba(15, 23, 42, 0.22);
+  }
+
+  .req-dasboard-hospitality .fsp-card-top {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 14px 0;
+  }
+
+  .req-dasboard-hospitality .fsp-card-icon {
+    display: inline-block;
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    text-align: center;
+    background-color: rgb(15, 23, 42);
+    border-radius: 11px;
+    vertical-align: middle;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+  }
+
+  .req-dasboard-hospitality .fsp-report-card:hover .fsp-card-icon,
+  .req-dasboard-hospitality .fsp-report-card:focus .fsp-card-icon {
+    background-color: rgb(243, 158, 13);
+  }
+
+  .req-dasboard-hospitality .ssp-btn-icon {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    vertical-align: middle;
+    margin: 0;
+  }
+
+  .req-dasboard-hospitality .ssp-btn-icon.btn-report-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E");
+  }
+
+  .req-dasboard-hospitality .fsp-report-card:hover .ssp-btn-icon,
+  .req-dasboard-hospitality .fsp-report-card:focus .ssp-btn-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .req-dasboard-hospitality .fsp-card-cta {
+    float: right;
+    display: inline-block;
+    background-color: rgb(15, 23, 42);
+    color: rgb(255, 255, 255);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    padding: 10px 16px;
+    border-radius: 9px;
+    margin: 4px 0 0 0;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+  }
+
+  .req-dasboard-hospitality .fsp-report-card:hover .fsp-card-cta,
+  .req-dasboard-hospitality .fsp-report-card:focus .fsp-card-cta {
+    background-color: rgb(217, 119, 6);
+    padding: 10px 20px 10px 16px;
+  }
+
+  .req-dasboard-hospitality .fsp-report-card:active .fsp-card-cta {
+    background-color: rgb(180, 83, 9);
+  }
+
+  .req-dasboard-hospitality .fsp-card-title {
+    display: block;
+    clear: both;
+    color: rgb(15, 23, 42);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 6px 0;
+  }
+
+  .req-dasboard-hospitality .fsp-card-desc {
+    display: block;
+    color: rgb(71, 85, 105);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  </style>
+  <!-- ========== END SDPOD REQUESTER HOME PAGE CODE ========== -->
+
+  <div class="preview-below">
+    <div class="preview-placeholder-card">
+      <strong>SDPOD Portal Widgets Area</strong> — My Requests, Announcements, and Approvals render below the hero banner in live ServiceDesk Plus On-Demand.
+    </div>
+  </div>
+
+  <div class="preview-modal-backdrop" id="incidentModal">
+    <div class="preview-modal">
+      <h3>Incident Templates Popup</h3>
+      <p>Click event verified: <code>click-action="load-incident-templates-popup"</code> triggered successfully. In live SDPOD, this opens the Facility incident template selector.</p>
+      <button type="button" id="closeModalBtn">Close Preview</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.getAttribute("click-action") === "load-incident-templates-popup") {
+        document.getElementById("incidentModal").classList.add("open");
+      }
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", function () {
+      document.getElementById("incidentModal").classList.remove("open");
+    });
+    document.getElementById("incidentModal").addEventListener("click", function (e) {
+      if (e.target === this) this.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

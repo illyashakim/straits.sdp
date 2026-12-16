@@ -1,0 +1,226 @@
+<div class="req-dasboard-maincontainer req-dasboard-hospitality">
+    <div class="dashboard-hrportal-left-container">
+        <div class="fsp-greeting-pill">
+            <h2 class="customer-name-container">Welcome <span class="customer-name">{{{user-username}}}</span> to</h2>
+        </div>
+
+        <h4 class="sub-content">FACILITY SERVICE PORTAL</h4>
+        <p class="fsp-tagline">Log a facility repair or maintenance request directly with our team.</p>
+
+        <div class="ssp-button-list">
+            <button click-action="load-incident-templates-popup" class="fsp-report-card">
+                <span click-action="load-incident-templates-popup" class="fsp-card-top">
+                    <span click-action="load-incident-templates-popup" class="fsp-card-icon">
+                        <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+                    </span>
+                    <span click-action="load-incident-templates-popup" class="fsp-card-cta">Log Ticket &rarr;</span>
+                </span>
+                <span click-action="load-incident-templates-popup" class="fsp-card-title">{{{ssp-report-an-issue}}}</span>
+                <span click-action="load-incident-templates-popup" class="fsp-card-desc">Submit aircond, building structure, cleaning, electrical, fire system, pest control, plumbing, logistics &amp; general workspace maintenance requests or incidents.</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+.req-dasboard-hospitality {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: rgb(243, 158, 13);
+  background-image: url(/app/infradesk/api/v3/ssp_background_images/269987000002485094/_images/501025);
+  background-repeat: no-repeat;
+  background-position: right center !important;
+  background-size: cover !important;
+  width: 100%;
+  min-height: 500px;
+  height: auto !important;
+  box-sizing: border-box;
+}
+
+.req-dasboard-hospitality div,
+.req-dasboard-hospitality h2,
+.req-dasboard-hospitality h4,
+.req-dasboard-hospitality p,
+.req-dasboard-hospitality button,
+.req-dasboard-hospitality span {
+  box-sizing: border-box;
+}
+
+.req-dasboard-hospitality .dashboard-hrportal-left-container {
+  width: 100%;
+  max-width: 680px;
+  padding: 56px 5% 68px 6%;
+  overflow: visible !important;
+}
+
+.req-dasboard-hospitality .fsp-greeting-pill {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 22px;
+  margin: 0 0 16px 0;
+  background-color: rgb(15, 23, 42);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+
+.req-dasboard-hospitality h2.customer-name-container {
+  color: rgb(255, 255, 255) !important;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+}
+
+.req-dasboard-hospitality .customer-name {
+  color: rgb(254, 170, 20);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.req-dasboard-hospitality h4.sub-content {
+  color: rgb(15, 23, 42) !important;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.12;
+  text-transform: uppercase;
+  max-width: 560px;
+  padding: 0;
+  margin: 0 0 12px 0;
+}
+
+.req-dasboard-hospitality .fsp-tagline {
+  color: rgb(30, 41, 59);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 520px;
+  margin: 0 0 24px 0;
+}
+
+.req-dasboard-hospitality .ssp-button-list {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 24px 0 0 0;
+}
+
+.req-dasboard-hospitality .ssp-button-list button.fsp-report-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: rgb(255, 255, 255) !important;
+  color: rgb(15, 23, 42) !important;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 4px 0 4px 0;
+  box-shadow: inset 6px 0 0 rgb(15, 23, 42), 0 12px 28px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+}
+
+.req-dasboard-hospitality .ssp-button-list button.fsp-report-card:hover,
+.req-dasboard-hospitality .ssp-button-list button.fsp-report-card:focus {
+  background: rgb(255, 251, 235) !important;
+  border: 2px solid rgb(15, 23, 42);
+  margin: 0 0 8px 0;
+  box-shadow: inset 6px 0 0 rgb(217, 119, 6), 0 20px 38px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(254, 170, 20, 0.55);
+}
+
+.req-dasboard-hospitality .ssp-button-list button.fsp-report-card:active {
+  background: rgb(254, 243, 199) !important;
+  border: 2px solid rgb(15, 23, 42);
+  margin: 6px 0 2px 0;
+  box-shadow: inset 6px 0 0 rgb(180, 83, 9), 0 4px 10px rgba(15, 23, 42, 0.22);
+}
+
+.req-dasboard-hospitality .fsp-card-top {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 14px 0;
+}
+
+.req-dasboard-hospitality .fsp-card-icon {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  background-color: rgb(15, 23, 42);
+  border-radius: 11px;
+  vertical-align: middle;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+.req-dasboard-hospitality .fsp-report-card:hover .fsp-card-icon,
+.req-dasboard-hospitality .fsp-report-card:focus .fsp-card-icon {
+  background-color: rgb(243, 158, 13);
+}
+
+.req-dasboard-hospitality .ssp-btn-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  vertical-align: middle;
+  margin: 0;
+}
+
+.req-dasboard-hospitality .ssp-btn-icon.btn-report-icon {
+  background-image: url(/app/infradesk/api/v3/ssp_background_images/269987000002485078/_images/501007);
+}
+
+.req-dasboard-hospitality .fsp-report-card:hover .ssp-btn-icon,
+.req-dasboard-hospitality .fsp-report-card:focus .ssp-btn-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.req-dasboard-hospitality .fsp-card-cta {
+  float: right;
+  display: inline-block;
+  background-color: rgb(15, 23, 42);
+  color: rgb(255, 255, 255);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: 10px 16px;
+  border-radius: 9px;
+  margin: 4px 0 0 0;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+.req-dasboard-hospitality .fsp-report-card:hover .fsp-card-cta,
+.req-dasboard-hospitality .fsp-report-card:focus .fsp-card-cta {
+  background-color: rgb(217, 119, 6);
+  padding: 10px 20px 10px 16px;
+}
+
+.req-dasboard-hospitality .fsp-report-card:active .fsp-card-cta {
+  background-color: rgb(180, 83, 9);
+}
+
+.req-dasboard-hospitality .fsp-card-title {
+  display: block;
+  clear: both;
+  color: rgb(15, 23, 42);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 6px 0;
+}
+
+.req-dasboard-hospitality .fsp-card-desc {
+  display: block;
+  color: rgb(71, 85, 105);
+  font-size: 13px;
+  line-height: 1.5;
+}
+</style>
