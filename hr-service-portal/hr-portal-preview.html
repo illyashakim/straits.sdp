@@ -90,37 +90,37 @@
 
   <!-- ========== START SDPOD REQUESTER HOME PAGE CODE ========== -->
   <div class="req-dasboard-maincontainer req-dasboard-straits">
-      <div class="dashboard-portal-left-container">
-          <div class="hsp-greeting-pill">
-              <h2 class="customer-name-container">Hi <span class="customer-name">Illyas Hakim</span>, welcome to</h2>
-          </div>
+      <div class="dashboard-portal-layout">
+          <div class="dashboard-portal-left-container">
+              <div class="hsp-greeting-pill">
+                  <h2 class="customer-name-container">Hi <span class="customer-name">Illyas Hakim</span>, welcome to</h2>
+              </div>
 
-          <h4 class="sub-content">HR SERVICE PORTAL</h4>
-          <p class="hsp-tagline">Log an HR inquiry or employee service request directly with our team.</p>
+              <h4 class="sub-content">HR SERVICE PORTAL</h4>
+              <p class="hsp-tagline">Log an HR inquiry or employee service request directly with our team.</p>
 
-          <div class="ssp-button-list">
-              <button click-action="load-incident-templates-popup" class="hsp-report-card">
-                  <span click-action="load-incident-templates-popup" class="hsp-card-top">
-                      <span click-action="load-incident-templates-popup" class="hsp-card-icon">
-                          <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+              <div class="ssp-button-list">
+                  <button click-action="load-incident-templates-popup" class="hsp-report-card">
+                      <span click-action="load-incident-templates-popup" class="hsp-card-top">
+                          <span click-action="load-incident-templates-popup" class="hsp-card-icon">
+                              <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+                          </span>
+                          <span click-action="load-incident-templates-popup" class="hsp-card-cta">Log Ticket &rarr;</span>
                       </span>
-                      <span click-action="load-incident-templates-popup" class="hsp-card-cta">Log Ticket &rarr;</span>
-                  </span>
-                  <span click-action="load-incident-templates-popup" class="hsp-card-title">Report an Issue</span>
-                  <span click-action="load-incident-templates-popup" class="hsp-card-desc">Submit air ticket, foreign employee permit, hostel, payroll, SmartQR, training &amp; development, and general HR requests or inquiries.</span>
-              </button>
+                      <span click-action="load-incident-templates-popup" class="hsp-card-title">Report an Issue</span>
+                      <span click-action="load-incident-templates-popup" class="hsp-card-desc">Submit air ticket, foreign employee permit, hostel, payroll, SmartQR, training &amp; development, and general HR requests or inquiries.</span>
+                  </button>
+              </div>
           </div>
+          <div class="dashboard-portal-right-visual"></div>
       </div>
   </div>
 
   <style>
   .req-dasboard-straits {
     font-family: "Segoe UI", Arial, sans-serif;
-    background-color: rgb(243, 158, 13);
-    background-image: url(./hr-wallpaper.jpg);
-    background-repeat: no-repeat;
-    background-position: center center !important;
-    background-size: cover !important;
+    background-color: rgb(245, 200, 78);
+    background: linear-gradient(90deg, rgb(231, 167, 31) 0%, rgb(245, 200, 78) 54%, rgb(245, 200, 78) 100%);
     width: 100%;
     height: auto !important;
     box-sizing: border-box;
@@ -135,11 +135,30 @@
     box-sizing: border-box;
   }
 
-  .req-dasboard-straits .dashboard-portal-left-container {
+  .req-dasboard-straits .dashboard-portal-layout {
+    display: table;
     width: 100%;
-    max-width: 980px;
-    padding: 56px 5% 68px 6%;
+    border-collapse: collapse;
+  }
+
+  .req-dasboard-straits .dashboard-portal-left-container {
+    display: table-cell;
+    width: 60%;
+    vertical-align: middle;
+    padding: 48px 2% 56px 5%;
     overflow: visible !important;
+  }
+
+  .req-dasboard-straits .dashboard-portal-right-visual {
+    display: table-cell;
+    width: 40%;
+    vertical-align: middle;
+    text-align: center;
+    padding: 0;
+    background-image: url(./hr-wallpaper.jpg);
+    background-repeat: no-repeat;
+    background-position: center center !important;
+    background-size: contain !important;
   }
 
   .req-dasboard-straits .hsp-greeting-pill {

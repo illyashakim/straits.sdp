@@ -1,35 +1,35 @@
 <div class="req-dasboard-maincontainer req-dasboard-straits">
-    <div class="dashboard-portal-left-container">
-        <div class="fsp-greeting-pill">
-            <h2 class="customer-name-container">Hi <span class="customer-name">{{{user-username}}}</span>, welcome to</h2>
-        </div>
+    <div class="dashboard-portal-layout">
+        <div class="dashboard-portal-left-container">
+            <div class="fsp-greeting-pill">
+                <h2 class="customer-name-container">Hi <span class="customer-name">{{{user-username}}}</span>, welcome to</h2>
+            </div>
 
-        <h4 class="sub-content">FACILITY SERVICE PORTAL</h4>
-        <p class="fsp-tagline">Log a facility repair or maintenance request directly with our team.</p>
+            <h4 class="sub-content">FACILITY SERVICE PORTAL</h4>
+            <p class="fsp-tagline">Log a facility repair or maintenance request directly with our team.</p>
 
-        <div class="ssp-button-list">
-            <button click-action="load-incident-templates-popup" class="fsp-report-card">
-                <span click-action="load-incident-templates-popup" class="fsp-card-top">
-                    <span click-action="load-incident-templates-popup" class="fsp-card-icon">
-                        <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+            <div class="ssp-button-list">
+                <button click-action="load-incident-templates-popup" class="fsp-report-card">
+                    <span click-action="load-incident-templates-popup" class="fsp-card-top">
+                        <span click-action="load-incident-templates-popup" class="fsp-card-icon">
+                            <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+                        </span>
+                        <span click-action="load-incident-templates-popup" class="fsp-card-cta">Log Ticket &rarr;</span>
                     </span>
-                    <span click-action="load-incident-templates-popup" class="fsp-card-cta">Log Ticket &rarr;</span>
-                </span>
-                <span click-action="load-incident-templates-popup" class="fsp-card-title">{{{ssp-report-an-issue}}}</span>
-                <span click-action="load-incident-templates-popup" class="fsp-card-desc">Submit aircond, building structure, cleaning, electrical, fire system, pest control, plumbing, logistics &amp; general workspace maintenance requests or incidents.</span>
-            </button>
+                    <span click-action="load-incident-templates-popup" class="fsp-card-title">{{{ssp-report-an-issue}}}</span>
+                    <span click-action="load-incident-templates-popup" class="fsp-card-desc">Submit aircond, building structure, cleaning, electrical, fire system, pest control, plumbing, logistics &amp; general workspace maintenance requests or incidents.</span>
+                </button>
+            </div>
         </div>
+        <div class="dashboard-portal-right-visual"></div>
     </div>
 </div>
 
 <style>
 .req-dasboard-straits {
   font-family: "Segoe UI", Arial, sans-serif;
-  background-color: rgb(243, 158, 13);
-  background-image: url(/app/infradesk/api/v3/ssp_background_images/269987000002485094/_images/501025);
-  background-repeat: no-repeat;
-  background-position: center center !important;
-  background-size: cover !important;
+  background-color: rgb(245, 200, 78);
+  background: linear-gradient(90deg, rgb(231, 167, 31) 0%, rgb(245, 200, 78) 54%, rgb(245, 200, 78) 100%);
   width: 100%;
   height: auto !important;
   box-sizing: border-box;
@@ -44,11 +44,30 @@
   box-sizing: border-box;
 }
 
-.req-dasboard-straits .dashboard-portal-left-container {
+.req-dasboard-straits .dashboard-portal-layout {
+  display: table;
   width: 100%;
-  max-width: 980px;
-  padding: 56px 5% 68px 6%;
+  border-collapse: collapse;
+}
+
+.req-dasboard-straits .dashboard-portal-left-container {
+  display: table-cell;
+  width: 60%;
+  vertical-align: middle;
+  padding: 48px 2% 56px 5%;
   overflow: visible !important;
+}
+
+.req-dasboard-straits .dashboard-portal-right-visual {
+  display: table-cell;
+  width: 40%;
+  vertical-align: middle;
+  text-align: center;
+  padding: 0;
+  background-image: url(/app/infradesk/api/v3/ssp_background_images/269987000002485094/_images/501025);
+  background-repeat: no-repeat;
+  background-position: center center !important;
+  background-size: contain !important;
 }
 
 .req-dasboard-straits .fsp-greeting-pill {
