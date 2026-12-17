@@ -1,19 +1,18 @@
 # straits.sdp
 
-Repo for ServiceDesk Plus On-Demand (SDPOD) deployment.
+Repo for ServiceDesk Plus On-Demand (SDPOD) Requester Home Page portals for **Straits Orthopaedics**.
 
-## Facility Service Portal
+## Live Portal Directory (GitHub Pages)
+- **Portal Hub:** https://illyashakim.github.io/straits.sdp/
 
-Located in `facility-service-portal/`:
+## Dedicated Portal Folders
+| Portal | Folder | V1 Default (SDPOD Allowlist) | V2 Interactive Building Icons Preview |
+|---|---|---|---|
+| **HR Service Portal** | `hr-service-portal/` | `hr-service-portal-v1-default.html` | [Live Preview](https://illyashakim.github.io/straits.sdp/hr-service-portal/hr-service-portal-v2-interactive-preview.html) |
+| **IT Service Portal** | `it-service-portal/` | `it-service-portal-v1-default.html` | [Live Preview](https://illyashakim.github.io/straits.sdp/it-service-portal/it-service-portal-v2-interactive-preview.html) |
+| **Doccon Service Portal** | `doccon-service-portal/` | `doccon-service-portal-v1-default.html` | [Live Preview](https://illyashakim.github.io/straits.sdp/doccon-service-portal/doccon-service-portal-v2-interactive-preview.html) |
+| **ERP Service Portal** | `erp-service-portal/` | `erp-service-portal-v1-default.html` | [Live Preview](https://illyashakim.github.io/straits.sdp/erp-service-portal/erp-service-portal-v2-interactive-preview.html) |
+| **Infrastructure Service Portal** | `infrastructure-service-portal/` | `infrastructure-service-portal-v1-default.html` | [Live Preview](https://illyashakim.github.io/straits.sdp/infrastructure-service-portal/infrastructure-service-portal-v2-interactive-preview.html) |
 
-- `facility-portal-sdpod.html` — Optimized, SDPOD allowlist-compliant Requester Home Page HTML & CSS ready to paste into ServiceDesk Plus On-Demand.
-- `facility-portal-preview.html` — Standalone local browser preview with the Facility Service Portal wallpaper and click-action modal test.
-- `facility-wallpaper.jpg` — Straits Orthopaedics Facility Service Portal hero wallpaper.
-
-## HR Service Portal
-
-Located in `hr-service-portal/`:
-
-- `hr-portal-sdpod.html` — Optimized, SDPOD allowlist-compliant Requester Home Page HTML & CSS ready to paste into ServiceDesk Plus On-Demand.
-- `hr-portal-preview.html` — Standalone local browser preview with the HR Service Portal wallpaper and click-action modal test.
-- `hr-wallpaper.jpg` — Straits Orthopaedics HR Service Portal hero wallpaper.
+## Shared Assets
+- `assets/` — All 10 wallpaper iterations (`wallpaper-v01` through `wallpaper-v10-deep-smooth-radial-final.jpg`) and `ticket-icon.png`.
