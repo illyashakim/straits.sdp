@@ -1,0 +1,396 @@
+<div class="req-dasboard-maincontainer req-dasboard-straits" id="heroBanner">
+    <div class="dashboard-portal-layout">
+        <div class="dashboard-portal-left-container">
+            <div class="esp-greeting-pill">
+                <h2 class="customer-name-container">Hi <span class="customer-name">{{{user-username}}}</span>, welcome to</h2>
+            </div>
+
+            <h4 class="sub-content">ERP SERVICE PORTAL</h4>
+            <p class="esp-tagline">Log an Epicor, master data, Straits Apps, or reporting request directly with our ERP team.</p>
+
+            <div class="ssp-button-list">
+                <button click-action="load-incident-templates-popup" class="esp-report-card">
+                    <span click-action="load-incident-templates-popup" class="esp-card-top">
+                        <span click-action="load-incident-templates-popup" class="esp-card-icon">
+                            <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+                        </span>
+                        <span click-action="load-incident-templates-popup" class="esp-card-cta">Log Ticket &rarr;</span>
+                    </span>
+                    <span click-action="load-incident-templates-popup" class="esp-card-title">{{{ssp-report-an-issue}}}</span>
+                    <span click-action="load-incident-templates-popup" class="esp-card-desc">Submit requests or inquiries for Epicor, Master Data Management, Straits Apps, Reports, or general ERP inquiry.</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-portal-right-visual" id="campusStageHost">
+            <div class="campus-tag-stage" id="campusTagStage">
+                <svg class="campus-leader-svg" id="leaderSvg"></svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.req-dasboard-straits {
+  position: relative;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: rgb(228, 162, 34);
+  /* Replace with your uploaded straits-ortho-wallpaper.jpg URL */
+  background-image: url(/app/infradesk/api/v3/ssp_background_images/YOUR_ERP_WALLPAPER_URL);
+  background-repeat: no-repeat;
+  background-position: right center !important;
+  background-size: cover !important;
+  width: 100%;
+  min-height: 470px;
+  height: auto !important;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.req-dasboard-straits * { box-sizing: border-box; }
+
+.req-dasboard-straits .dashboard-portal-layout {
+  display: table;
+  width: 100%;
+  min-height: 470px;
+  border-collapse: collapse;
+}
+
+.req-dasboard-straits .dashboard-portal-left-container {
+  display: table-cell;
+  width: 60%;
+  vertical-align: middle;
+  padding: 48px 2% 56px 5%;
+  position: relative;
+  z-index: 3;
+}
+
+.req-dasboard-straits .dashboard-portal-right-visual {
+  display: table-cell;
+  width: 40%;
+  vertical-align: middle;
+  position: relative;
+  z-index: 2;
+}
+
+.req-dasboard-straits .esp-greeting-pill {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 22px;
+  margin: 0 0 16px 0;
+  background-color: rgb(15, 23, 42);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+
+.req-dasboard-straits h2.customer-name-container {
+  color: rgb(255, 255, 255) !important;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+}
+
+.req-dasboard-straits .customer-name {
+  color: rgb(254, 170, 20);
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.req-dasboard-straits h4.sub-content {
+  color: rgb(15, 23, 42) !important;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  padding: 0;
+  margin: 0 0 12px 0;
+}
+
+.req-dasboard-straits .esp-tagline {
+  color: rgb(30, 41, 59);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.req-dasboard-straits .ssp-button-list {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 24px 0 0 0;
+}
+
+.req-dasboard-straits .ssp-button-list button.esp-report-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: rgb(255, 255, 255) !important;
+  color: rgb(15, 23, 42) !important;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 4px 0 4px 0;
+  box-shadow: inset 6px 0 0 rgb(15, 23, 42), 0 12px 28px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.req-dasboard-straits .ssp-button-list button.esp-report-card:hover,
+.req-dasboard-straits .ssp-button-list button.esp-report-card:focus {
+  background: rgb(255, 251, 235) !important;
+  border-color: rgb(15, 23, 42);
+  transform: translateY(-4px);
+  box-shadow: inset 6px 0 0 rgb(217, 119, 6), 0 20px 38px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(254, 170, 20, 0.55);
+}
+
+.req-dasboard-straits .esp-card-top { display: block; width: 100%; min-height: 44px; margin: 0 0 14px 0; }
+.req-dasboard-straits .esp-card-icon { display: inline-block; width: 44px; height: 44px; line-height: 44px; text-align: center; background-color: rgb(15, 23, 42); border-radius: 11px; vertical-align: middle; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2); transition: background-color 0.22s ease; }
+.req-dasboard-straits .esp-report-card:hover .esp-card-icon { background-color: rgb(243, 158, 13); }
+.req-dasboard-straits .ssp-btn-icon { display: inline-block; width: 24px; height: 24px; background-repeat: no-repeat; background-position: center center; background-size: contain; vertical-align: middle; transition: width 0.22s ease, height 0.22s ease; }
+.req-dasboard-straits .ssp-btn-icon.btn-report-icon { background-image: url(/app/infradesk/api/v3/ssp_background_images/269987000002485078/_images/501007); }
+.req-dasboard-straits .esp-report-card:hover .ssp-btn-icon { width: 55px; height: 55px; }
+.req-dasboard-straits .esp-card-cta { float: right; display: inline-block; background-color: rgb(15, 23, 42); color: rgb(255, 255, 255); font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; padding: 10px 16px; border-radius: 9px; margin: 4px 0 0 0; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2); transition: background-color 0.22s ease, padding 0.22s ease; }
+.req-dasboard-straits .esp-report-card:hover .esp-card-cta { background-color: rgb(217, 119, 6); padding: 10px 20px 10px 16px; }
+.req-dasboard-straits .esp-card-title { display: block; clear: both; color: rgb(15, 23, 42); font-size: 18px; font-weight: 800; line-height: 1.25; margin: 0 0 6px 0; }
+.req-dasboard-straits .esp-card-desc { display: block; color: rgb(71, 85, 105); font-size: 13px; line-height: 1.5; }
+
+/* Hover-only building icon badges (60% default -> 100% on hover) */
+.campus-tag-stage { position: absolute; inset: 0; pointer-events: none; }
+.campus-leader-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.leader-line { stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; opacity: 0.6; transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease; }
+.leader-line.is-active { stroke: rgb(15, 23, 42); stroke-width: 2.2; stroke-dasharray: none; opacity: 1; }
+.leader-line.is-dimmed { opacity: 0.2; }
+
+.building-anchor {
+  position: absolute; width: 10px; height: 10px; margin-left: -5px; margin-top: -5px; border-radius: 50%;
+  background: rgb(255, 255, 255); border: 2px solid rgb(15, 23, 42); box-shadow: 0 0 0 3px rgba(254, 170, 20, 0.55);
+  pointer-events: none; opacity: 0.6; transition: transform 0.25s ease, background-color 0.25s ease, opacity 0.25s ease; z-index: 4;
+}
+.building-anchor::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.85); animation: anchorPulse 2.8s ease-out infinite; }
+.building-anchor.is-active { background: rgb(254, 170, 20); transform: scale(1.45); box-shadow: 0 0 0 5px rgba(15, 23, 42, 0.35); opacity: 1; z-index: 7; }
+.building-anchor.is-dimmed { opacity: 0.22; }
+
+@keyframes anchorPulse {
+  0%   { transform: scale(0.75); opacity: 0.9; }
+  70%  { transform: scale(1.85); opacity: 0; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.campus-tag-wrap { position: absolute; z-index: 6; pointer-events: auto; opacity: 0.6; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+.campus-tag-wrap.is-dimmed { opacity: 0.25; }
+.campus-tag-wrap.is-active { z-index: 12; opacity: 1; }
+
+.campus-tag-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 38px; min-width: 38px; padding: 0 9px;
+  background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(6px); color: rgb(15, 23, 42);
+  border: 1.5px solid rgba(15, 23, 42, 0.22); border-radius: 999px;
+  font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; cursor: default; user-select: none;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+  animation: floatGentle var(--float-dur, 4.8s) ease-in-out var(--float-delay, 0s) infinite;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, padding 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.campus-tag-badge:hover {
+  animation-play-state: paused;
+  background: rgb(15, 23, 42); color: rgb(255, 255, 255); border-color: rgb(254, 170, 20);
+  padding: 0 14px 0 11px; transform: translateY(-5px) scale(1.06);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.36), 0 0 0 3px rgba(254, 170, 20, 0.65);
+}
+.campus-tag-icon { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex-shrink: 0; color: rgb(15, 23, 42); transition: color 0.22s ease; }
+.campus-tag-badge:hover .campus-tag-icon { color: rgb(254, 170, 20); }
+.campus-tag-label { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; margin-left: 0; transition: max-width 0.28s ease, opacity 0.22s ease, margin-left 0.22s ease; }
+.campus-tag-badge:hover .campus-tag-label { max-width: 240px; opacity: 1; margin-left: 8px; }
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-5px); }
+}
+</style>
+
+<script>
+(function () {
+  var ICONS = {
+    "barchart": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    "cpu": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>',
+    "grid": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+    "headset": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>',
+    "layers": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+  };
+
+  var SERVICE_TAGS = [
+    {
+        "id": "epicor",
+        "icon": "cpu",
+        "label": "Epicor",
+        "posKey": "left",
+        "posVal": 16,
+        "tagY": 13,
+        "pinX": 35,
+        "pinY": 35,
+        "depth": 1.0,
+        "dur": "4.6s",
+        "delay": "0.0s"
+    },
+    {
+        "id": "mdm",
+        "icon": "layers",
+        "label": "Master Data Management",
+        "posKey": "left",
+        "posVal": 44,
+        "tagY": 6,
+        "pinX": 54,
+        "pinY": 28,
+        "depth": 1.2,
+        "dur": "5.2s",
+        "delay": "0.5s"
+    },
+    {
+        "id": "straitsapps",
+        "icon": "grid",
+        "label": "Straits Apps",
+        "posKey": "right",
+        "posVal": 9,
+        "tagY": 14,
+        "pinX": 78,
+        "pinY": 31,
+        "depth": 1.0,
+        "dur": "4.8s",
+        "delay": "1.0s"
+    },
+    {
+        "id": "reports",
+        "icon": "barchart",
+        "label": "Reports",
+        "posKey": "left",
+        "posVal": 22,
+        "tagY": 79,
+        "pinX": 52,
+        "pinY": 66,
+        "depth": 1.1,
+        "dur": "5.0s",
+        "delay": "0.3s"
+    },
+    {
+        "id": "general-erp",
+        "icon": "headset",
+        "label": "General ERP Inquiry",
+        "posKey": "right",
+        "posVal": 10,
+        "tagY": 81,
+        "pinX": 82,
+        "pinY": 67,
+        "depth": 1.0,
+        "dur": "4.7s",
+        "delay": "1.3s"
+    }
+];
+
+  var stage = document.getElementById("campusTagStage");
+  var svg = document.getElementById("leaderSvg");
+  var banner = document.getElementById("heroBanner");
+  var items = [];
+  var targetPX = 0, targetPY = 0, curPX = 0, curPY = 0;
+
+  SERVICE_TAGS.forEach(function (cfg) {
+    var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("class", "leader-line");
+    svg.appendChild(line);
+
+    var anchor = document.createElement("span");
+    anchor.className = "building-anchor";
+    anchor.style.left = cfg.pinX + "%";
+    anchor.style.top = cfg.pinY + "%";
+    stage.appendChild(anchor);
+
+    var wrap = document.createElement("div");
+    wrap.className = "campus-tag-wrap";
+    wrap.style[cfg.posKey] = cfg.posVal + "%";
+    wrap.style.top = cfg.tagY + "%";
+
+    var badge = document.createElement("span");
+    badge.className = "campus-tag-badge";
+    badge.setAttribute("aria-label", cfg.label);
+    badge.style.setProperty("--float-dur", cfg.dur);
+    badge.style.setProperty("--float-delay", cfg.delay);
+    badge.innerHTML =
+      '<span class="campus-tag-icon">' + ICONS[cfg.icon] + '</span>' +
+      '<span class="campus-tag-label">' + cfg.label + '</span>';
+
+    wrap.appendChild(badge);
+    stage.appendChild(wrap);
+
+    var entry = { cfg: cfg, line: line, anchor: anchor, wrap: wrap, badge: badge };
+    items.push(entry);
+
+    badge.addEventListener("mouseenter", function () { setActive(entry); });
+    badge.addEventListener("mouseleave", clearActive);
+  });
+
+  function setActive(activeItem) {
+    items.forEach(function (it) {
+      var match = it === activeItem;
+      it.wrap.classList.toggle("is-active", match);
+      it.wrap.classList.toggle("is-dimmed", !match);
+      it.anchor.classList.toggle("is-active", match);
+      it.anchor.classList.toggle("is-dimmed", !match);
+      it.line.classList.toggle("is-active", match);
+      it.line.classList.toggle("is-dimmed", !match);
+    });
+  }
+
+  function clearActive() {
+    items.forEach(function (it) {
+      it.wrap.classList.remove("is-active", "is-dimmed");
+      it.anchor.classList.remove("is-active", "is-dimmed");
+      it.line.classList.remove("is-active", "is-dimmed");
+    });
+  }
+
+  banner.addEventListener("mousemove", function (e) {
+    var r = banner.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    targetPX = nx * 9;
+    targetPY = ny * 7;
+  });
+  banner.addEventListener("mouseleave", function () {
+    targetPX = 0;
+    targetPY = 0;
+  });
+
+  function tick() {
+    curPX += (targetPX - curPX) * 0.08;
+    curPY += (targetPY - curPY) * 0.08;
+
+    var stageRect = stage.getBoundingClientRect();
+    if (stageRect.width > 0 && stageRect.height > 0) {
+      items.forEach(function (it) {
+        var tx = curPX * it.cfg.depth;
+        var ty = curPY * it.cfg.depth;
+        it.wrap.style.transform = "translate3d(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px,0)";
+
+        var badgeRect = it.badge.getBoundingClientRect();
+        var pinX = stageRect.width * (it.cfg.pinX / 100);
+        var pinY = stageRect.height * (it.cfg.pinY / 100);
+        var tagCX = (badgeRect.left - stageRect.left) + badgeRect.width / 2;
+        var tagCY = (badgeRect.top - stageRect.top) + badgeRect.height / 2;
+
+        it.line.setAttribute("x1", tagCX.toFixed(1));
+        it.line.setAttribute("y1", tagCY.toFixed(1));
+        it.line.setAttribute("x2", pinX.toFixed(1));
+        it.line.setAttribute("y2", pinY.toFixed(1));
+      });
+    }
+    window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
+})();
+</script>
