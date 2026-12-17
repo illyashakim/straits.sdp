@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Service Portal — Version 2 (Interactive Building Tags Preview)</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: rgb(241, 245, 249);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgb(15, 23, 42);
+      color: rgb(226, 232, 240);
+      padding: 10px 24px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .preview-topbar-brand strong {
+      color: rgb(254, 170, 20);
+      margin-right: 12px;
+    }
+    .preview-topbar-brand span {
+      opacity: 0.85;
+    }
+    .preview-version-nav {
+      display: flex;
+      gap: 8px;
+    }
+    .preview-version-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: rgb(226, 232, 240);
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.2s ease;
+    }
+    .preview-version-nav a:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .preview-version-nav a.active {
+      background: rgb(254, 170, 20);
+      color: rgb(15, 23, 42);
+    }
+
+    /* ========== HERO BANNER (60:40) ========== */
+    .req-dasboard-straits {
+      position: relative;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: rgb(228, 162, 34);
+      background-image: url(./hr-wallpaper.jpg);
+      background-repeat: no-repeat;
+      background-position: right center !important;
+      background-size: cover !important;
+      width: 100%;
+      min-height: 470px;
+      height: auto !important;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .req-dasboard-straits * {
+      box-sizing: border-box;
+    }
+
+    .req-dasboard-straits .dashboard-portal-layout {
+      display: table;
+      width: 100%;
+      min-height: 470px;
+      border-collapse: collapse;
+    }
+
+    .req-dasboard-straits .dashboard-portal-left-container {
+      display: table-cell;
+      width: 60%;
+      vertical-align: middle;
+      padding: 48px 2% 56px 5%;
+      position: relative;
+      z-index: 3;
+    }
+
+    .req-dasboard-straits .dashboard-portal-right-visual {
+      display: table-cell;
+      width: 40%;
+      vertical-align: middle;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Welcome Pill, Heading & Card (same design system as Version 1) */
+    .req-dasboard-straits .hsp-greeting-pill {
+      display: inline-block;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 10px 22px;
+      margin: 0 0 16px 0;
+      background-color: rgb(15, 23, 42);
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .req-dasboard-straits h2.customer-name-container {
+      color: rgb(255, 255, 255) !important;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: center;
+    }
+
+    .req-dasboard-straits .customer-name {
+      color: rgb(254, 170, 20);
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .req-dasboard-straits h4.sub-content {
+      color: rgb(15, 23, 42) !important;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-transform: uppercase;
+      padding: 0;
+      margin: 0 0 12px 0;
+    }
+
+    .req-dasboard-straits .hsp-tagline {
+      color: rgb(30, 41, 59);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+      margin: 0 0 24px 0;
+    }
+
+    .req-dasboard-straits .ssp-button-list {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      margin: 24px 0 0 0;
+    }
+
+    .req-dasboard-straits .ssp-button-list button.hsp-report-card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: rgb(255, 255, 255) !important;
+      color: rgb(15, 23, 42) !important;
+      border: 2px solid rgb(255, 255, 255);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 4px 0 4px 0;
+      box-shadow: inset 6px 0 0 rgb(15, 23, 42), 0 12px 28px rgba(15, 23, 42, 0.18);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .req-dasboard-straits .ssp-button-list button.hsp-report-card:hover,
+    .req-dasboard-straits .ssp-button-list button.hsp-report-card:focus {
+      background: rgb(255, 251, 235) !important;
+      border-color: rgb(15, 23, 42);
+      transform: translateY(-4px);
+      box-shadow: inset 6px 0 0 rgb(217, 119, 6), 0 20px 38px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(254, 170, 20, 0.55);
+    }
+
+    .req-dasboard-straits .hsp-card-top {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      margin: 0 0 14px 0;
+    }
+
+    .req-dasboard-straits .hsp-card-icon {
+      display: inline-block;
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+      text-align: center;
+      background-color: rgb(15, 23, 42);
+      border-radius: 11px;
+      vertical-align: middle;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+      transition: background-color 0.22s ease;
+    }
+
+    .req-dasboard-straits .hsp-report-card:hover .hsp-card-icon {
+      background-color: rgb(243, 158, 13);
+    }
+
+    .req-dasboard-straits .ssp-btn-icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: contain;
+      vertical-align: middle;
+      transition: width 0.22s ease, height 0.22s ease;
+    }
+
+    .req-dasboard-straits .ssp-btn-icon.btn-report-icon {
+      background-image: url(./ticket-icon.png);
+    }
+
+    .req-dasboard-straits .hsp-report-card:hover .ssp-btn-icon {
+      width: 55px;
+      height: 55px;
+    }
+
+    .req-dasboard-straits .hsp-card-cta {
+      float: right;
+      display: inline-block;
+      background-color: rgb(15, 23, 42);
+      color: rgb(255, 255, 255);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      padding: 10px 16px;
+      border-radius: 9px;
+      margin: 4px 0 0 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+      transition: background-color 0.22s ease, padding 0.22s ease;
+    }
+
+    .req-dasboard-straits .hsp-report-card:hover .hsp-card-cta {
+      background-color: rgb(217, 119, 6);
+      padding: 10px 20px 10px 16px;
+    }
+
+    .req-dasboard-straits .hsp-card-title {
+      display: block;
+      clear: both;
+      color: rgb(15, 23, 42);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 6px 0;
+    }
+
+    .req-dasboard-straits .hsp-card-desc {
+      display: block;
+      color: rgb(71, 85, 105);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ========== VERSION 2: INTERACTIVE BUILDING TAGS OVERLAY (RIGHT 40%) ========== */
+    .campus-tag-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .campus-leader-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .leader-line {
+      stroke: rgba(255, 255, 255, 0.78);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+      fill: none;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+
+    .leader-line.is-active {
+      stroke: rgb(15, 23, 42);
+      stroke-width: 2.2;
+      stroke-dasharray: none;
+    }
+
+    .leader-line.is-dimmed {
+      opacity: 0.22;
+    }
+
+    /* Pulsing anchor dots directly pinned onto the building */
+    .building-anchor {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      margin-top: -5px;
+      border-radius: 50%;
+      background: rgb(255, 255, 255);
+      border: 2px solid rgb(15, 23, 42);
+      box-shadow: 0 0 0 3px rgba(254, 170, 20, 0.55);
+      pointer-events: none;
+      transition: transform 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+      z-index: 4;
+    }
+
+    .building-anchor::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      animation: anchorPulse 2.8s ease-out infinite;
+    }
+
+    .building-anchor.is-active {
+      background: rgb(254, 170, 20);
+      transform: scale(1.45);
+      box-shadow: 0 0 0 5px rgba(15, 23, 42, 0.35);
+      z-index: 7;
+    }
+
+    .building-anchor.is-dimmed {
+      opacity: 0.28;
+    }
+
+    @keyframes anchorPulse {
+      0%   { transform: scale(0.75); opacity: 0.9; }
+      70%  { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    /* Floating interactive HR service tags */
+    .campus-tag-wrap {
+      position: absolute;
+      z-index: 6;
+      pointer-events: auto;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .campus-tag-wrap.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .campus-tag-wrap.is-active {
+      z-index: 12;
+      opacity: 1;
+    }
+
+    .campus-tag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      color: rgb(15, 23, 42);
+      border: 1.5px solid rgba(15, 23, 42, 0.16);
+      border-radius: 999px;
+      padding: 6px 13px 6px 9px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+      animation: floatGentle var(--float-dur, 4.8s) ease-in-out var(--float-delay, 0s) infinite;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .campus-tag-btn:hover,
+    .campus-tag-btn:focus {
+      animation-play-state: paused;
+      background: rgb(15, 23, 42);
+      color: rgb(255, 255, 255);
+      border-color: rgb(254, 170, 20);
+      transform: translateY(-5px) scale(1.07);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.34), 0 0 0 3px rgba(254, 170, 20, 0.65);
+      outline: none;
+    }
+
+    .campus-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgb(217, 119, 6);
+      flex-shrink: 0;
+      transition: background-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .campus-tag-btn:hover .campus-tag-dot,
+    .campus-tag-btn:focus .campus-tag-dot {
+      background: rgb(254, 170, 20);
+      transform: scale(1.25);
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    /* Preview Footer & Modal */
+    .preview-below {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 24px;
+      color: rgb(100, 116, 139);
+      font-size: 13px;
+    }
+    .preview-placeholder-card {
+      background: rgb(255, 255, 255);
+      border: 1px solid rgb(226, 232, 240);
+      border-radius: 12px;
+      padding: 20px 24px;
+      line-height: 1.55;
+    }
+    .preview-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+    .preview-modal-backdrop.open {
+      display: flex;
+    }
+    .preview-modal {
+      background: rgb(255, 255, 255);
+      border-radius: 14px;
+      max-width: 460px;
+      width: 90%;
+      padding: 24px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.35);
+      color: rgb(15, 23, 42);
+    }
+    .preview-modal h3 { margin: 0 0 8px 0; font-size: 18px; }
+    .preview-modal p { margin: 0 0 18px 0; font-size: 14px; color: rgb(71, 85, 105); line-height: 1.5; }
+    .preview-modal button {
+      background: rgb(15, 23, 42);
+      color: rgb(255, 255, 255);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-topbar">
+    <div class="preview-topbar-brand">
+      <strong>Straits Orthopaedics</strong>
+      <span>HR Service Portal &bull; Version 2 (Interactive Building Tag Movement Preview)</span>
+    </div>
+    <div class="preview-version-nav">
+      <a href="./hr-service-portal-v1-default-preview.html">Version 1: Default</a>
+      <a href="./hr-service-portal-v2-interactive-preview.html" class="active">Version 2: Interactive Building Tags</a>
+    </div>
+  </div>
+
+  <div class="req-dasboard-maincontainer req-dasboard-straits" id="heroBanner">
+      <div class="dashboard-portal-layout">
+          <div class="dashboard-portal-left-container">
+              <div class="hsp-greeting-pill">
+                  <h2 class="customer-name-container">Hi <span class="customer-name">Illyas Hakim</span>, welcome to</h2>
+              </div>
+
+              <h4 class="sub-content">HR SERVICE PORTAL</h4>
+              <p class="hsp-tagline">Log an HR inquiry or employee service request directly with our team.</p>
+
+              <div class="ssp-button-list">
+                  <button click-action="load-incident-templates-popup" class="hsp-report-card">
+                      <span click-action="load-incident-templates-popup" class="hsp-card-top">
+                          <span click-action="load-incident-templates-popup" class="hsp-card-icon">
+                              <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+                          </span>
+                          <span click-action="load-incident-templates-popup" class="hsp-card-cta">Log Ticket &rarr;</span>
+                      </span>
+                      <span click-action="load-incident-templates-popup" class="hsp-card-title">Report an Issue</span>
+                      <span click-action="load-incident-templates-popup" class="hsp-card-desc">Submit requests or inquiries for air ticket, foreign employee permit, hostel affair, payroll, SmartQR, HRApps, training &amp; development, hiring &amp; recruitment, or general HR support.</span>
+                  </button>
+              </div>
+          </div>
+
+          <!-- Right 40%: Interactive HR Service Tags pinned to the Straits Orthopaedics campus -->
+          <div class="dashboard-portal-right-visual" id="campusStageHost">
+              <div class="campus-tag-stage" id="campusTagStage">
+                  <svg class="campus-leader-svg" id="leaderSvg"></svg>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div class="preview-below">
+    <div class="preview-placeholder-card">
+      <strong>Version 2 (Interactive Preview Variant)</strong> — Demonstrates floating HR Service Element tags connected to Block D &amp; the Straits Orthopaedics campus with smooth hover focus, glowing anchor pins, and subtle mouse-parallax depth. Move your cursor across the campus or hover/click any tag to test. <em>(Uses CSS <code>position</code>, <code>transform</code>, <code>@keyframes</code>, and SVG/JS for concept preview; use Version 1 for strict SDPOD allowlist deployment.)</em>
+    </div>
+  </div>
+
+  <div class="preview-modal-backdrop" id="incidentModal">
+    <div class="preview-modal">
+      <h3 id="modalTitle">HR Incident Templates Popup</h3>
+      <p id="modalDesc">Click event verified: <code>click-action="load-incident-templates-popup"</code> triggered successfully.</p>
+      <button type="button" id="closeModalBtn">Close Preview</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 9 Human Resources Service Elements pinned cleanly around Block D, Blocks A-C, and Guard House
+      var HR_TAGS = [
+        { id: "air-ticket",    label: "Air Ticket",              tagX: 3,   tagY: 13, pinX: 30, pinY: 36, depth: 1.0, dur: "4.6s", delay: "0.0s" },
+        { id: "permit",        label: "Foreign Employee Permit", tagX: 25,  tagY: 5,  pinX: 50, pinY: 29, depth: 1.2, dur: "5.2s", delay: "0.4s" },
+        { id: "hrapps",        label: "HRApps",                  tagX: 67,  tagY: 6,  pinX: 69, pinY: 27, depth: 0.9, dur: "4.8s", delay: "0.9s" },
+        { id: "general-hr",    label: "General HR Inquiry",      tagX: 73,  tagY: 18, pinX: 81, pinY: 34, depth: 1.1, dur: "5.4s", delay: "1.3s" },
+        { id: "training",      label: "Training & Development",  tagX: -10, tagY: 44, pinX: 33, pinY: 50, depth: 1.3, dur: "5.0s", delay: "0.6s" },
+        { id: "hiring",        label: "Hiring & Recruitment",    tagX: -6,  tagY: 68, pinX: 46, pinY: 62, depth: 1.1, dur: "4.7s", delay: "1.1s" },
+        { id: "smartqr",       label: "SmartQR",                 tagX: 25,  tagY: 83, pinX: 57, pinY: 68, depth: 0.9, dur: "4.9s", delay: "0.2s" },
+        { id: "payroll",       label: "Payroll",                 tagX: 48,  tagY: 88, pinX: 67, pinY: 73, depth: 1.2, dur: "5.3s", delay: "0.8s" },
+        { id: "hostel-affair", label: "Hostel Affair",           tagX: 69,  tagY: 83, pinX: 86, pinY: 65, depth: 1.0, dur: "4.5s", delay: "1.5s" }
+      ];
+
+      var stage = document.getElementById("campusTagStage");
+      var svg = document.getElementById("leaderSvg");
+      var banner = document.getElementById("heroBanner");
+      var items = [];
+      var targetPX = 0, targetPY = 0, curPX = 0, curPY = 0;
+
+      HR_TAGS.forEach(function (cfg) {
+        // SVG leader line
+        var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("class", "leader-line");
+        svg.appendChild(line);
+
+        // Building anchor dot
+        var anchor = document.createElement("span");
+        anchor.className = "building-anchor";
+        anchor.style.left = cfg.pinX + "%";
+        anchor.style.top = cfg.pinY + "%";
+        stage.appendChild(anchor);
+
+        // Floating tag wrapper + button
+        var wrap = document.createElement("div");
+        wrap.className = "campus-tag-wrap";
+        wrap.style.left = cfg.tagX + "%";
+        wrap.style.top = cfg.tagY + "%";
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "campus-tag-btn";
+        btn.setAttribute("click-action", "load-incident-templates-popup");
+        btn.setAttribute("data-hr-service", cfg.label);
+        btn.style.setProperty("--float-dur", cfg.dur);
+        btn.style.setProperty("--float-delay", cfg.delay);
+        btn.innerHTML = '<span class="campus-tag-dot" click-action="load-incident-templates-popup"></span><span click-action="load-incident-templates-popup">' + cfg.label + '</span>';
+
+        wrap.appendChild(btn);
+        stage.appendChild(wrap);
+
+        var entry = { cfg: cfg, line: line, anchor: anchor, wrap: wrap, btn: btn };
+        items.push(entry);
+
+        btn.addEventListener("mouseenter", function () { setActive(entry); });
+        btn.addEventListener("focus", function () { setActive(entry); });
+        btn.addEventListener("mouseleave", clearActive);
+        btn.addEventListener("blur", clearActive);
+      });
+
+      function setActive(activeItem) {
+        items.forEach(function (it) {
+          var match = it === activeItem;
+          it.wrap.classList.toggle("is-active", match);
+          it.wrap.classList.toggle("is-dimmed", !match);
+          it.anchor.classList.toggle("is-active", match);
+          it.anchor.classList.toggle("is-dimmed", !match);
+          it.line.classList.toggle("is-active", match);
+          it.line.classList.toggle("is-dimmed", !match);
+        });
+      }
+
+      function clearActive() {
+        items.forEach(function (it) {
+          it.wrap.classList.remove("is-active", "is-dimmed");
+          it.anchor.classList.remove("is-active", "is-dimmed");
+          it.line.classList.remove("is-active", "is-dimmed");
+        });
+      }
+
+      // Gentle mouse-parallax drift across the right 40% campus tags
+      banner.addEventListener("mousemove", function (e) {
+        var r = banner.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        targetPX = nx * 9;
+        targetPY = ny * 7;
+      });
+      banner.addEventListener("mouseleave", function () {
+        targetPX = 0;
+        targetPY = 0;
+      });
+
+      // Keep SVG leader lines locked smoothly between each floating tag and its fixed building anchor
+      function tick() {
+        curPX += (targetPX - curPX) * 0.08;
+        curPY += (targetPY - curPY) * 0.08;
+
+        var stageRect = stage.getBoundingClientRect();
+        if (stageRect.width > 0 && stageRect.height > 0) {
+          items.forEach(function (it) {
+            var tx = curPX * it.cfg.depth;
+            var ty = curPY * it.cfg.depth;
+            it.wrap.style.transform = "translate3d(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px,0)";
+
+            var btnRect = it.btn.getBoundingClientRect();
+            var pinX = stageRect.width * (it.cfg.pinX / 100);
+            var pinY = stageRect.height * (it.cfg.pinY / 100);
+            var tagCX = (btnRect.left - stageRect.left) + btnRect.width / 2;
+            var tagCY = (btnRect.top - stageRect.top) + btnRect.height / 2;
+
+            it.line.setAttribute("x1", tagCX.toFixed(1));
+            it.line.setAttribute("y1", tagCY.toFixed(1));
+            it.line.setAttribute("x2", pinX.toFixed(1));
+            it.line.setAttribute("y2", pinY.toFixed(1));
+          });
+        }
+        window.requestAnimationFrame(tick);
+      }
+      window.requestAnimationFrame(tick);
+
+      // Click handler for both Report Card and Building Tags
+      document.addEventListener("click", function (e) {
+        if (e.target && e.target.getAttribute("click-action") === "load-incident-templates-popup") {
+          var tagBtn = e.target.closest(".campus-tag-btn");
+          if (tagBtn) {
+            var svc = tagBtn.getAttribute("data-hr-service");
+            document.getElementById("modalTitle").textContent = "HR Service: " + svc;
+            document.getElementById("modalDesc").innerHTML = "Clicked building tag <strong>" + svc + "</strong> (<code>click-action=\"load-incident-templates-popup\"</code>).";
+          } else {
+            document.getElementById("modalTitle").textContent = "HR Incident Templates Popup";
+            document.getElementById("modalDesc").innerHTML = "Click event verified: <code>click-action=\"load-incident-templates-popup\"</code> triggered successfully.";
+          }
+          document.getElementById("incidentModal").classList.add("open");
+        }
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", function () {
+        document.getElementById("incidentModal").classList.remove("open");
+      });
+      document.getElementById("incidentModal").addEventListener("click", function (e) {
+        if (e.target === this) this.classList.remove("open");
+      });
+    })();
+  </script>
+</body>
+</html>
