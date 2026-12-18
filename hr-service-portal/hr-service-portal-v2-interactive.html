@@ -1,6 +1,84 @@
 <div class="req-dasboard-scroll-wrap">
 <div class="req-dasboard-maincontainer req-dasboard-straits">
     <div class="dashboard-portal-layout">
+        <!-- Fixed right-pinned 576x470 campus frame keeps all 8 dynamic pointers locked onto Block D across every screen size -->
+        <div class="dashboard-portal-right-visual">
+            <div class="campus-tag-grid">
+                <div class="campus-row campus-r1">
+                    <div class="campus-cell campus-c1 campus-slot-air">
+                        <span class="campus-tag-item item-air-ticket">
+                            <span class="campus-tag-pill pill-top">Air Ticket</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Air Ticket"><span class="campus-tag-icon icon-air-ticket"></span></span></span><br/>
+                            <span class="tag-elbow ptr-air ptr-offset-air"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-c2 campus-slot-permit">
+                        <span class="campus-tag-item item-permit">
+                            <span class="campus-tag-pill pill-top">Foreign Employee Permit</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Foreign Employee Permit"><span class="campus-tag-icon icon-permit"></span></span></span><br/>
+                            <span class="tag-elbow ptr-permit"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-c3 campus-slot-general">
+                        <span class="campus-tag-item item-general">
+                            <span class="campus-tag-pill pill-top">General</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="General"><span class="campus-tag-icon icon-general"></span></span></span><br/>
+                            <span class="tag-elbow ptr-general ptr-offset-general"></span>
+                        </span>
+                    </div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+
+                <div class="campus-row campus-r2">
+                    <div class="campus-cell campus-c1"></div>
+                    <div class="campus-cell campus-c2"></div>
+                    <div class="campus-cell campus-c3 campus-slot-inquiry">
+                        <span class="campus-tag-item item-inquiry">
+                            <span class="campus-tag-pill pill-top">General HR Inquiry</span><br/>
+                            <span class="tag-elbow ptr-inquiry"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="General HR Inquiry"><span class="campus-tag-icon icon-inquiry"></span></span></span>
+                        </span>
+                    </div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+
+                <div class="campus-row campus-r3">
+                    <div class="campus-cell campus-c1 campus-slot-training">
+                        <span class="campus-tag-item item-training">
+                            <span class="campus-tag-pill pill-top">Training &amp; Development</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Training &amp; Development"><span class="campus-tag-icon icon-training"></span></span></span><span class="tag-elbow ptr-training ptr-valign-top"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-c2"></div>
+                    <div class="campus-cell campus-c3 campus-slot-hostel">
+                        <span class="campus-tag-item item-hostel">
+                            <span class="campus-tag-pill pill-top">Hostel Affair</span><br/>
+                            <span class="tag-elbow ptr-hostel ptr-valign-top"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="Hostel Affair"><span class="campus-tag-icon icon-hostel"></span></span></span>
+                        </span>
+                    </div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+
+                <div class="campus-row campus-r4">
+                    <div class="campus-cell campus-c1 campus-slot-smartqr">
+                        <span class="campus-tag-item item-smartqr">
+                            <span class="tag-elbow ptr-smartqr ptr-offset-smartqr"></span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="SmartQR"><span class="campus-tag-icon icon-smartqr"></span></span></span><br/>
+                            <span class="campus-tag-pill pill-bottom pill-center-smartqr">SmartQR</span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-c2 campus-slot-payroll">
+                        <span class="campus-tag-item item-payroll">
+                            <span class="tag-elbow ptr-payroll ptr-offset-payroll"></span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Payroll"><span class="campus-tag-icon icon-payroll"></span></span></span><br/>
+                            <span class="campus-tag-pill pill-bottom pill-center-payroll">Payroll</span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-c3"></div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+            </div>
+        </div>
+
         <div class="dashboard-portal-left-container">
             <div class="hsp-greeting-pill">
                 <h2 class="customer-name-container">Hi <span class="customer-name">{{{user-username}}}</span>, welcome to</h2>
@@ -22,83 +100,6 @@
                 </button>
             </div>
         </div>
-
-        <div class="dashboard-portal-right-visual">
-            <div class="campus-tag-grid">
-                <div class="campus-row campus-r1">
-                    <div class="campus-cell campus-c1 campus-slot-air">
-                        <span class="campus-tag-item item-air-ticket">
-                            <span class="campus-tag-pill pill-top">Air Ticket</span><br/>
-                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Air Ticket"><span class="campus-tag-icon icon-air-ticket"></span></span></span><br/>
-                            <span class="tag-elbow elbow-nw elbow-offset-nw"></span>
-                        </span>
-                    </div>
-                    <div class="campus-cell campus-c2 campus-slot-permit">
-                        <span class="campus-tag-item item-permit">
-                            <span class="campus-tag-pill pill-top">Foreign Employee Permit</span><br/>
-                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Foreign Employee Permit"><span class="campus-tag-icon icon-permit"></span></span></span><br/>
-                            <span class="tag-elbow elbow-n"></span>
-                        </span>
-                    </div>
-                    <div class="campus-cell campus-c3 campus-slot-general">
-                        <span class="campus-tag-item item-general">
-                            <span class="campus-tag-pill pill-top">General</span><br/>
-                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="General"><span class="campus-tag-icon icon-general"></span></span></span><br/>
-                            <span class="tag-elbow elbow-ne elbow-offset-ne"></span>
-                        </span>
-                    </div>
-                    <div class="dashboard-portal-clear"></div>
-                </div>
-
-                <div class="campus-row campus-r2">
-                    <div class="campus-cell campus-c1"></div>
-                    <div class="campus-cell campus-c2"></div>
-                    <div class="campus-cell campus-c3 campus-slot-inquiry">
-                        <span class="campus-tag-item item-inquiry">
-                            <span class="campus-tag-pill pill-top">General HR Inquiry</span><br/>
-                            <span class="tag-elbow elbow-e"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="General HR Inquiry"><span class="campus-tag-icon icon-inquiry"></span></span></span>
-                        </span>
-                    </div>
-                    <div class="dashboard-portal-clear"></div>
-                </div>
-
-                <div class="campus-row campus-r3">
-                    <div class="campus-cell campus-c1 campus-slot-training">
-                        <span class="campus-tag-item item-training">
-                            <span class="campus-tag-pill pill-top">Training &amp; Development</span><br/>
-                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Training &amp; Development"><span class="campus-tag-icon icon-training"></span></span></span><span class="tag-elbow elbow-sw"></span>
-                        </span>
-                    </div>
-                    <div class="campus-cell campus-c2"></div>
-                    <div class="campus-cell campus-c3 campus-slot-hostel">
-                        <span class="campus-tag-item item-hostel">
-                            <span class="campus-tag-pill pill-top">Hostel Affair</span><br/>
-                            <span class="tag-elbow elbow-se"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="Hostel Affair"><span class="campus-tag-icon icon-hostel"></span></span></span>
-                        </span>
-                    </div>
-                    <div class="dashboard-portal-clear"></div>
-                </div>
-
-                <div class="campus-row campus-r4">
-                    <div class="campus-cell campus-c1 campus-slot-smartqr">
-                        <span class="campus-tag-item item-smartqr">
-                            <span class="tag-elbow elbow-s"></span><br/>
-                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="SmartQR"><span class="campus-tag-icon icon-smartqr"></span></span></span><br/>
-                            <span class="campus-tag-pill pill-bottom">SmartQR</span>
-                        </span>
-                    </div>
-                    <div class="campus-cell campus-c2 campus-slot-payroll">
-                        <span class="campus-tag-item item-payroll">
-                            <span class="tag-elbow elbow-se-tall elbow-offset-se"></span><br/>
-                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Payroll"><span class="campus-tag-icon icon-payroll"></span></span></span><br/>
-                            <span class="campus-tag-pill pill-bottom">Payroll</span>
-                        </span>
-                    </div>
-                    <div class="campus-cell campus-c3"></div>
-                    <div class="dashboard-portal-clear"></div>
-                </div>
-            </div>
-        </div>
         <div class="dashboard-portal-clear"></div>
     </div>
 </div>
@@ -114,15 +115,14 @@
 
 .req-dasboard-straits {
   font-family: "Segoe UI", Arial, sans-serif;
-  background-color: rgb(228, 162, 34);
+  background-color: rgb(220, 153, 32);
   background-image: url(/app/infradesk/api/v3/ssp_background_images/YOUR_HR_WALLPAPER_URL);
   background-repeat: no-repeat;
   background-position: right center !important;
-  background-size: cover !important;
+  background-size: 1611px 470px !important;
   width: 100%;
-  min-width: 1020px;
-  min-height: 470px;
-  height: auto !important;
+  min-width: 1180px;
+  height: 470px !important;
   box-sizing: border-box;
 }
 
@@ -138,25 +138,24 @@
 .req-dasboard-straits .dashboard-portal-layout {
   display: block;
   width: 100%;
-  min-height: 470px;
+  height: 470px;
   overflow: hidden;
-}
-
-.req-dasboard-straits .dashboard-portal-left-container {
-  display: block;
-  float: left;
-  width: 60%;
-  padding: 58px 2% 52px 5%;
-  overflow: visible !important;
 }
 
 .req-dasboard-straits .dashboard-portal-right-visual {
   display: block;
-  float: left;
-  width: 40%;
+  float: right;
+  width: 576px;
   height: 470px;
   padding: 0;
   overflow: visible;
+}
+
+.req-dasboard-straits .dashboard-portal-left-container {
+  display: block;
+  margin: 0 576px 0 0;
+  padding: 58px 24px 48px 64px;
+  overflow: visible !important;
 }
 
 .req-dasboard-straits .dashboard-portal-clear {
@@ -168,17 +167,17 @@
   overflow: hidden;
 }
 
-/* Zero-Reflow Floated 4x3 Campus Overlay (No display:table squeezing, No position/transform/animation) */
+/* Pixel-Locked 576x470 Floated 4x3 Campus Overlay (Zero position/transform/script/svg, Zero reflow) */
 .req-dasboard-straits .campus-tag-grid {
   display: block;
-  width: 100%;
+  width: 576px;
   height: 470px;
   overflow: visible;
 }
 
 .req-dasboard-straits .campus-row {
   display: block;
-  width: 100%;
+  width: 576px;
   clear: both;
   overflow: visible;
 }
@@ -192,11 +191,11 @@
 }
 
 .req-dasboard-straits .campus-r3 {
-  height: 108px;
+  height: 66px;
 }
 
 .req-dasboard-straits .campus-r4 {
-  height: 128px;
+  height: 170px;
 }
 
 .req-dasboard-straits .campus-cell {
@@ -208,56 +207,56 @@
 }
 
 .req-dasboard-straits .campus-c1 {
-  width: 34%;
+  width: 196px;
 }
 
 .req-dasboard-straits .campus-c2 {
-  width: 32%;
+  width: 184px;
 }
 
 .req-dasboard-straits .campus-c3 {
-  width: 34%;
+  width: 196px;
 }
 
-/* Asymmetric organic offsets around Block D (top-anchored, zero vertical drop) */
+/* Asymmetric organic offsets around Block D (locked to exact 576x470 wallpaper coordinates) */
 .req-dasboard-straits .campus-slot-air {
   text-align: left;
-  padding: 18px 0 0 12px;
+  padding: 16px 0 0 18px;
 }
 
 .req-dasboard-straits .campus-slot-permit {
   text-align: center;
-  padding: 8px 14px 0 0;
+  padding: 8px 0 0 0;
 }
 
 .req-dasboard-straits .campus-slot-general {
   text-align: right;
-  padding: 16px 20px 0 0;
+  padding: 14px 20px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-inquiry {
   text-align: right;
-  padding: 8px 6px 0 0;
+  padding: 18px 8px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-training {
   text-align: left;
-  padding: 10px 0 0 2px;
+  padding: 14px 0 0 2px;
 }
 
 .req-dasboard-straits .campus-slot-hostel {
   text-align: right;
-  padding: 12px 10px 0 0;
+  padding: 16px 14px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-smartqr {
-  text-align: right;
-  padding: 0 2px 0 0;
+  text-align: left;
+  padding: 0 0 0 120px;
 }
 
 .req-dasboard-straits .campus-slot-payroll {
   text-align: right;
-  padding: 4px 0 0 0;
+  padding: 0;
 }
 
 /* Unified Hover Item Wrapper (60% -> 100% opacity, ZERO dimension change on hover!) */
@@ -275,12 +274,12 @@
 }
 
 .req-dasboard-straits .item-air-ticket,
-.req-dasboard-straits .item-training {
+.req-dasboard-straits .item-training,
+.req-dasboard-straits .item-smartqr {
   text-align: left;
 }
 
-.req-dasboard-straits .item-permit,
-.req-dasboard-straits .item-smartqr {
+.req-dasboard-straits .item-permit {
   text-align: center;
 }
 
@@ -314,6 +313,14 @@
 
 .req-dasboard-straits .campus-tag-pill.pill-bottom {
   margin: 2px 0 0 0;
+}
+
+.req-dasboard-straits .campus-tag-pill.pill-center-smartqr {
+  margin: 2px 0 0 8px;
+}
+
+.req-dasboard-straits .campus-tag-pill.pill-center-payroll {
+  margin: 2px 10px 0 0;
 }
 
 .req-dasboard-straits .campus-tag-item:hover .campus-tag-pill {
@@ -425,7 +432,7 @@
   background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/hr-payroll-hover.png);
 }
 
-/* Hover-Only Architectural Elbow Callout Pointers (hidden at rest, activated only on hover!) */
+/* Hover-Only Dynamic Animated APNG CAD Pointers (locked directly onto Block D's perimeter!) */
 .req-dasboard-straits .tag-elbow {
   display: inline-block;
   visibility: hidden;
@@ -442,64 +449,72 @@
   opacity: 1;
 }
 
-.req-dasboard-straits .tag-elbow.elbow-offset-nw {
-  margin: 0 0 0 46px;
+.req-dasboard-straits .tag-elbow.ptr-offset-air {
+  margin: 0 0 0 60px;
 }
 
-.req-dasboard-straits .tag-elbow.elbow-offset-ne {
-  margin: 0 46px 0 0;
+.req-dasboard-straits .tag-elbow.ptr-offset-general {
+  margin: 0 58px 0 0;
 }
 
-.req-dasboard-straits .tag-elbow.elbow-offset-se {
-  margin: 0 42px 0 0;
+.req-dasboard-straits .tag-elbow.ptr-offset-smartqr {
+  margin: 0 0 0 38px;
 }
 
-.req-dasboard-straits .tag-elbow.elbow-nw {
-  width: 50px;
-  height: 26px;
-  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/elbow-nw-hover.png);
+.req-dasboard-straits .tag-elbow.ptr-offset-payroll {
+  margin: 0 22px 0 0;
 }
 
-.req-dasboard-straits .tag-elbow.elbow-n {
-  width: 16px;
-  height: 24px;
-  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/elbow-n-hover.png);
+.req-dasboard-straits .tag-elbow.ptr-valign-top {
+  vertical-align: top;
 }
 
-.req-dasboard-straits .tag-elbow.elbow-ne {
-  width: 50px;
-  height: 26px;
-  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/elbow-ne-hover.png);
+.req-dasboard-straits .tag-elbow.ptr-air {
+  width: 72px;
+  height: 48px;
+  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/ptr-air.png);
 }
 
-.req-dasboard-straits .tag-elbow.elbow-sw {
-  width: 38px;
-  height: 22px;
-  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/elbow-sw-hover.png);
+.req-dasboard-straits .tag-elbow.ptr-permit {
+  width: 18px;
+  height: 46px;
+  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/ptr-permit.png);
 }
 
-.req-dasboard-straits .tag-elbow.elbow-e {
-  width: 34px;
-  height: 16px;
-  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/elbow-e-hover.png);
+.req-dasboard-straits .tag-elbow.ptr-general {
+  width: 96px;
+  height: 66px;
+  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/ptr-general.png);
 }
 
-.req-dasboard-straits .tag-elbow.elbow-se {
-  width: 38px;
-  height: 22px;
-  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/elbow-se-hover.png);
+.req-dasboard-straits .tag-elbow.ptr-inquiry {
+  width: 92px;
+  height: 18px;
+  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/ptr-inquiry.png);
 }
 
-.req-dasboard-straits .tag-elbow.elbow-s {
-  width: 16px;
-  height: 24px;
-  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/elbow-s-hover.png);
+.req-dasboard-straits .tag-elbow.ptr-training {
+  width: 64px;
+  height: 50px;
+  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/ptr-training.png);
 }
 
-.req-dasboard-straits .tag-elbow.elbow-se-tall {
-  width: 42px;
-  height: 26px;
-  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/elbow-se-tall-hover.png);
+.req-dasboard-straits .tag-elbow.ptr-hostel {
+  width: 96px;
+  height: 44px;
+  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/ptr-hostel.png);
+}
+
+.req-dasboard-straits .tag-elbow.ptr-smartqr {
+  width: 74px;
+  height: 72px;
+  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/ptr-smartqr.png);
+}
+
+.req-dasboard-straits .tag-elbow.ptr-payroll {
+  width: 26px;
+  height: 72px;
+  background-image: url(https://illyashakim.github.io/straits.sdp/hr-service-portal/icons/ptr-payroll.png);
 }
 
 /* Welcome Pill, Heading & Action Card */
