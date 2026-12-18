@@ -15,4 +15,4 @@ Repo for ServiceDesk Plus On-Demand (SDPOD) Requester Home Page portals for **St
 | **Infrastructure Service Portal** | `infrastructure-service-portal/` | `infrastructure-service-portal-v1-default.html` | [Live Preview](https://illyashakim.github.io/straits.sdp/infrastructure-service-portal/infrastructure-service-portal-v2-interactive-preview.html) |
 
 ## Shared Assets
-- `assets/` — All 10 wallpaper iterations (`wallpaper-v01` through `wallpaper-v10-deep-smooth-radial-final.jpg`) and `ticket-icon.png`.
+- `assets/` — Organized shared portal media: `wallpapers/` (`straits-ortho-wallpaper.jpg` + `archive/`), `shared/` (`ticket-icon.png`, `halo-pulse.png`), `pointers/` (animated APNG Block D pointers), and `icons/` (per-portal mono-color icons).
