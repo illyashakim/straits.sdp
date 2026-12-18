@@ -42,38 +42,32 @@
                 </div>
 
                 <div class="campus-row campus-r3">
-                    <div class="campus-cell campus-c1 campus-slot-training">
+                    <div class="campus-cell campus-b1 campus-slot-training">
                         <span class="campus-tag-item item-training">
                             <span class="campus-tag-pill pill-top">Training &amp; Development</span><br/>
                             <span class="campus-halo-ring"><span class="campus-tag-badge" title="Training &amp; Development"><span class="campus-tag-icon icon-training"></span></span></span><span class="tag-elbow ptr-training ptr-valign-top"></span>
                         </span>
                     </div>
-                    <div class="campus-cell campus-c2"></div>
-                    <div class="campus-cell campus-c3 campus-slot-hostel">
-                        <span class="campus-tag-item item-hostel">
-                            <span class="campus-tag-pill pill-top">Hostel Affair</span><br/>
-                            <span class="tag-elbow ptr-hostel ptr-valign-top"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="Hostel Affair"><span class="campus-tag-icon icon-hostel"></span></span></span>
-                        </span>
-                    </div>
-                    <div class="dashboard-portal-clear"></div>
-                </div>
-
-                <div class="campus-row campus-r4">
-                    <div class="campus-cell campus-c1 campus-slot-smartqr">
+                    <div class="campus-cell campus-b2 campus-slot-smartqr">
                         <span class="campus-tag-item item-smartqr">
                             <span class="tag-elbow ptr-smartqr ptr-offset-smartqr"></span><br/>
                             <span class="campus-halo-ring"><span class="campus-tag-badge" title="SmartQR"><span class="campus-tag-icon icon-smartqr"></span></span></span><br/>
                             <span class="campus-tag-pill pill-bottom pill-center-smartqr">SmartQR</span>
                         </span>
                     </div>
-                    <div class="campus-cell campus-c2 campus-slot-payroll">
+                    <div class="campus-cell campus-b3 campus-slot-payroll">
                         <span class="campus-tag-item item-payroll">
                             <span class="tag-elbow ptr-payroll ptr-offset-payroll"></span><br/>
                             <span class="campus-halo-ring"><span class="campus-tag-badge" title="Payroll"><span class="campus-tag-icon icon-payroll"></span></span></span><br/>
                             <span class="campus-tag-pill pill-bottom pill-center-payroll">Payroll</span>
                         </span>
                     </div>
-                    <div class="campus-cell campus-c3"></div>
+                    <div class="campus-cell campus-b4 campus-slot-hostel">
+                        <span class="campus-tag-item item-hostel">
+                            <span class="campus-tag-pill pill-top">Hostel Affair</span><br/>
+                            <span class="tag-elbow ptr-hostel ptr-valign-top"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="Hostel Affair"><span class="campus-tag-icon icon-hostel"></span></span></span>
+                        </span>
+                    </div>
                     <div class="dashboard-portal-clear"></div>
                 </div>
             </div>
@@ -187,15 +181,11 @@
 }
 
 .req-dasboard-straits .campus-r2 {
-  height: 106px;
+  height: 118px;
 }
 
 .req-dasboard-straits .campus-r3 {
-  height: 66px;
-}
-
-.req-dasboard-straits .campus-r4 {
-  height: 170px;
+  height: 224px;
 }
 
 .req-dasboard-straits .campus-cell {
@@ -216,6 +206,23 @@
 
 .req-dasboard-straits .campus-c3 {
   width: 196px;
+}
+
+/* 4-column lower band (118+182+84+192 = 576px) guarantees 100% unobstructed hitboxes on all 4 lower badges */
+.req-dasboard-straits .campus-b1 {
+  width: 118px;
+}
+
+.req-dasboard-straits .campus-b2 {
+  width: 182px;
+}
+
+.req-dasboard-straits .campus-b3 {
+  width: 84px;
+}
+
+.req-dasboard-straits .campus-b4 {
+  width: 192px;
 }
 
 /* Asymmetric organic offsets around Block D (locked to exact 576x470 wallpaper coordinates) */
@@ -241,22 +248,22 @@
 
 .req-dasboard-straits .campus-slot-training {
   text-align: left;
-  padding: 14px 0 0 2px;
+  padding: 2px 0 0 2px;
 }
 
 .req-dasboard-straits .campus-slot-hostel {
   text-align: right;
-  padding: 16px 14px 0 0;
+  padding: 4px 14px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-smartqr {
   text-align: left;
-  padding: 0 0 0 120px;
+  padding: 54px 0 0 2px;
 }
 
 .req-dasboard-straits .campus-slot-payroll {
   text-align: right;
-  padding: 0;
+  padding: 54px 4px 0 0;
 }
 
 /* Unified Hover Item Wrapper (60% -> 100% opacity, ZERO dimension change on hover!) */
