@@ -3,33 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HR Service Portal V2 — Preview A: Keep 60:40 (Horizontal Scroll)</title>
+  <title>HR Service Portal — Version 2 (Bold Animated Halo &amp; Hover-Only CAD Pointers)</title>
   <style>
     html, body { margin: 0; padding: 0; background-color: rgb(241, 245, 249); font-family: "Segoe UI", Arial, sans-serif; }
-    .preview-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background-color: rgb(15, 23, 42); color: rgb(226, 232, 240); padding: 10px 20px; font-size: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-    .preview-topbar-brand strong { color: rgb(254, 170, 20); margin-right: 10px; }
-    .preview-topbar-brand span { opacity: 0.88; font-size: 12px; }
+    .preview-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background-color: rgb(15, 23, 42); color: rgb(226, 232, 240); padding: 10px 24px; font-size: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .preview-topbar-brand strong { color: rgb(254, 170, 20); margin-right: 12px; }
+    .preview-topbar-brand span { opacity: 0.85; }
     .preview-nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .preview-nav-group a { text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 6px; color: rgb(226, 232, 240); background: rgba(255, 255, 255, 0.08); }
+    .preview-nav-group a { text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 6px; color: rgb(226, 232, 240); background: rgba(255, 255, 255, 0.08); }
     .preview-nav-group a.active { background: rgb(254, 170, 20); color: rgb(15, 23, 42); }
-    .preview-below { max-width: 1120px; margin: 24px auto; padding: 0 20px; color: rgb(71, 85, 105); font-size: 13px; line-height: 1.55; }
-    .preview-placeholder-card { background: rgb(255, 255, 255); border: 1px solid rgb(226, 232, 240); border-radius: 12px; padding: 18px 22px; }
-    .preview-placeholder-card code { background: rgb(241, 245, 249); padding: 1px 5px; border-radius: 4px; font-size: 12px; color: rgb(15, 23, 42); }
+    .nav-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.18); margin: 0 4px; }
+    .preview-below { max-width: 1120px; margin: 28px auto; padding: 0 24px; color: rgb(100, 116, 139); font-size: 13px; }
+    .preview-placeholder-card { background: rgb(255, 255, 255); border: 1px solid rgb(226, 232, 240); border-radius: 12px; padding: 20px 24px; }
+    .preview-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; z-index: 999; }
+    .preview-modal-backdrop.open { display: flex; }
+    .preview-modal { background: rgb(255, 255, 255); border-radius: 14px; max-width: 460px; width: 90%; padding: 24px; box-shadow: 0 20px 48px rgba(15, 23, 42, 0.35); color: rgb(15, 23, 42); }
+    .preview-modal h3 { margin: 0 0 8px 0; font-size: 18px; }
+    .preview-modal p { margin: 0 0 18px 0; font-size: 14px; color: rgb(71, 85, 105); line-height: 1.5; }
+    .preview-modal button { background: rgb(15, 23, 42); color: rgb(255, 255, 255); border: none; border-radius: 8px; padding: 9px 18px; font-size: 13px; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="preview-topbar">
     <div class="preview-topbar-brand">
-      <strong>HR V2 Flicker-Fix Preview</strong>
-      <span>Option 1 Zero-Reflow Hover Labels &bull; Production file untouched</span>
+      <strong>Straits Orthopaedics</strong>
+      <span>HR Service Portal &bull; Version 2 (Bold Halo Rings + Hover-Only CAD Pointers &bull; Zero Flicker)</span>
     </div>
     <div class="preview-nav-group">
-      <a href="./hr-service-portal-v2-preview-opt-scroll.html" class="active">Preview A: Keep 60:40 (Scroll)</a>
-      <a href="./hr-service-portal-v2-preview-opt-stack.html">Preview B: Auto-Stack</a>
-      <a href="./hr-service-portal-v2-interactive-preview.html">Current Live V2</a>
+      <a href="../hr-service-portal/hr-service-portal-v2-interactive-preview.html" class="active">HR</a>
+      <a href="../it-service-portal/it-service-portal-v2-interactive-preview.html">IT</a>
+      <a href="../doccon-service-portal/doccon-service-portal-v2-interactive-preview.html">Doccon</a>
+      <a href="../erp-service-portal/erp-service-portal-v2-interactive-preview.html">ERP</a>
+      <a href="../infrastructure-service-portal/infrastructure-service-portal-v2-interactive-preview.html">Infrastructure</a>
+      <span class="nav-sep"></span>
+      <a href="./hr-service-portal-v1-default-preview.html">V1: Default</a>
+      <a href="./hr-service-portal-v2-interactive-preview.html" class="active">V2: Interactive Icons</a>
     </div>
   </div>
 
+  <!-- ========== START 100% SDPOD-SAFE HR V2 CODE ========== -->
 <div class="req-dasboard-scroll-wrap">
 <div class="req-dasboard-maincontainer req-dasboard-straits">
     <div class="dashboard-portal-layout">
@@ -200,7 +212,7 @@
   overflow: hidden;
 }
 
-/* Zero-Reflow Floated 4x3 Campus Overlay (No display:table squeezing, No position/transform) */
+/* Zero-Reflow Floated 4x3 Campus Overlay (No display:table squeezing, No position/transform/animation) */
 .req-dasboard-straits .campus-tag-grid {
   display: block;
   width: 100%;
@@ -216,15 +228,15 @@
 }
 
 .req-dasboard-straits .campus-r1 {
-  height: 122px;
+  height: 128px;
 }
 
 .req-dasboard-straits .campus-r2 {
-  height: 108px;
+  height: 106px;
 }
 
 .req-dasboard-straits .campus-r3 {
-  height: 112px;
+  height: 108px;
 }
 
 .req-dasboard-straits .campus-r4 {
@@ -251,45 +263,45 @@
   width: 34%;
 }
 
-/* Asymmetric organic offsets around Block D (top-anchored, never drop on narrow screens) */
+/* Asymmetric organic offsets around Block D (top-anchored, zero vertical drop) */
 .req-dasboard-straits .campus-slot-air {
   text-align: left;
-  padding: 20px 0 0 18px;
+  padding: 18px 0 0 12px;
 }
 
 .req-dasboard-straits .campus-slot-permit {
   text-align: center;
-  padding: 2px 18px 0 0;
+  padding: 8px 14px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-general {
   text-align: right;
-  padding: 18px 26px 0 0;
+  padding: 16px 20px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-inquiry {
   text-align: right;
-  padding: 18px 8px 0 0;
+  padding: 8px 6px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-training {
   text-align: left;
-  padding: 22px 0 0 6px;
+  padding: 10px 0 0 2px;
 }
 
 .req-dasboard-straits .campus-slot-hostel {
   text-align: right;
-  padding: 26px 14px 0 0;
+  padding: 12px 10px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-smartqr {
   text-align: right;
-  padding: 0 4px 0 0;
+  padding: 0 2px 0 0;
 }
 
 .req-dasboard-straits .campus-slot-payroll {
   text-align: right;
-  padding: 10px 0 0 0;
+  padding: 4px 0 0 0;
 }
 
 /* Unified Hover Item Wrapper (60% -> 100% opacity, ZERO dimension change on hover!) */
@@ -323,7 +335,7 @@
   text-align: right;
 }
 
-/* Zero-Reflow Hover Label Pill (visibility: hidden reserves exact space -> 0px shift!) */
+/* Zero-Reflow Hover Label Pill (hidden at rest, revealed on hover with 0px shift) */
 .req-dasboard-straits .campus-tag-pill {
   display: inline-block;
   visibility: hidden;
@@ -353,20 +365,20 @@
   opacity: 1;
 }
 
-/* Animated Breathing Concentric APNG Halo Ring (stays concentric at fixed 60x60!) */
+/* Larger, Bolder Animated Breathing Concentric APNG Halo Ring (76x76 around 38x38 badge) */
 .req-dasboard-straits .campus-halo-ring {
   display: inline-block;
-  width: 60px;
-  height: 60px;
-  padding: 11px;
+  width: 76px;
+  height: 76px;
+  padding: 19px;
   background-image: url(./icons/halo-pulse.png);
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: 60px 60px;
+  background-size: 76px 76px;
   vertical-align: middle;
 }
 
-/* Fixed 38x38 Monochrome Theme Badge (never changes size on hover!) */
+/* Fixed 38x38 Monochrome Theme Badge (lush multi-ring hover halo, never changes size!) */
 .req-dasboard-straits .campus-tag-badge {
   display: inline-block;
   width: 38px;
@@ -377,7 +389,7 @@
   text-align: center;
   background-color: rgba(255, 250, 236, 0.96);
   color: rgb(15, 23, 42);
-  border: 2px solid rgba(161, 98, 7, 0.45);
+  border: 2px solid rgba(161, 98, 7, 0.55);
   border-radius: 20px;
   vertical-align: middle;
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
@@ -387,7 +399,7 @@
   background-color: rgb(15, 23, 42);
   color: rgb(255, 255, 255);
   border: 2px solid rgb(254, 170, 20);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.34), 0 0 0 3px rgba(254, 170, 20, 0.72), 0 0 0 7px rgba(255, 250, 236, 0.42);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.36), 0 0 0 4px rgba(254, 170, 20, 0.85), 0 0 0 10px rgba(255, 250, 236, 0.5), 0 0 0 14px rgba(180, 115, 10, 0.28);
 }
 
 .req-dasboard-straits .campus-tag-icon {
@@ -457,9 +469,11 @@
   background-image: url(./icons/hr-payroll-hover.png);
 }
 
-/* Architectural Elbow Callout Connectors (No Arrowhead, No Anchor Dot) */
+/* Hover-Only Architectural Elbow Callout Pointers (hidden at rest, activated only on hover!) */
 .req-dasboard-straits .tag-elbow {
   display: inline-block;
+  visibility: hidden;
+  opacity: 0;
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
@@ -467,87 +481,68 @@
   margin: 0;
 }
 
+.req-dasboard-straits .campus-tag-item:hover .tag-elbow {
+  visibility: visible;
+  opacity: 1;
+}
+
 .req-dasboard-straits .tag-elbow.elbow-offset-nw {
-  margin: 0 0 0 38px;
+  margin: 0 0 0 46px;
 }
 
 .req-dasboard-straits .tag-elbow.elbow-offset-ne {
-  margin: 0 38px 0 0;
+  margin: 0 46px 0 0;
 }
 
 .req-dasboard-straits .tag-elbow.elbow-offset-se {
-  margin: 0 34px 0 0;
+  margin: 0 42px 0 0;
 }
 
 .req-dasboard-straits .tag-elbow.elbow-nw {
-  width: 52px;
-  height: 28px;
-  background-image: url(./icons/elbow-nw.png);
-}
-.req-dasboard-straits .campus-tag-item:hover .tag-elbow.elbow-nw {
+  width: 50px;
+  height: 26px;
   background-image: url(./icons/elbow-nw-hover.png);
 }
 
 .req-dasboard-straits .tag-elbow.elbow-n {
   width: 16px;
-  height: 28px;
-  background-image: url(./icons/elbow-n.png);
-}
-.req-dasboard-straits .campus-tag-item:hover .tag-elbow.elbow-n {
+  height: 24px;
   background-image: url(./icons/elbow-n-hover.png);
 }
 
 .req-dasboard-straits .tag-elbow.elbow-ne {
-  width: 52px;
-  height: 28px;
-  background-image: url(./icons/elbow-ne.png);
-}
-.req-dasboard-straits .campus-tag-item:hover .tag-elbow.elbow-ne {
+  width: 50px;
+  height: 26px;
   background-image: url(./icons/elbow-ne-hover.png);
 }
 
 .req-dasboard-straits .tag-elbow.elbow-sw {
-  width: 40px;
+  width: 38px;
   height: 22px;
-  background-image: url(./icons/elbow-sw.png);
-}
-.req-dasboard-straits .campus-tag-item:hover .tag-elbow.elbow-sw {
   background-image: url(./icons/elbow-sw-hover.png);
 }
 
 .req-dasboard-straits .tag-elbow.elbow-e {
-  width: 36px;
+  width: 34px;
   height: 16px;
-  background-image: url(./icons/elbow-e.png);
-}
-.req-dasboard-straits .campus-tag-item:hover .tag-elbow.elbow-e {
   background-image: url(./icons/elbow-e-hover.png);
 }
 
 .req-dasboard-straits .tag-elbow.elbow-se {
-  width: 40px;
+  width: 38px;
   height: 22px;
-  background-image: url(./icons/elbow-se.png);
-}
-.req-dasboard-straits .campus-tag-item:hover .tag-elbow.elbow-se {
   background-image: url(./icons/elbow-se-hover.png);
 }
 
 .req-dasboard-straits .tag-elbow.elbow-s {
   width: 16px;
-  height: 28px;
-  background-image: url(./icons/elbow-s.png);
-}
-.req-dasboard-straits .campus-tag-item:hover .tag-elbow.elbow-s {
+  height: 24px;
   background-image: url(./icons/elbow-s-hover.png);
 }
 
 .req-dasboard-straits .tag-elbow.elbow-se-tall {
-  width: 44px;
-  height: 28px;
-  background-image: url(./icons/elbow-se-tall.png);
-}
-.req-dasboard-straits .campus-tag-item:hover .tag-elbow.elbow-se-tall {
+  width: 42px;
+  height: 26px;
   background-image: url(./icons/elbow-se-tall-hover.png);
 }
 
@@ -723,12 +718,34 @@
 }
 </style>
 
+  <!-- ========== END 100% SDPOD-SAFE HR V2 CODE ========== -->
 
   <div class="preview-below">
     <div class="preview-placeholder-card">
-      <strong>Option A (Keep 60:40 + Horizontal Scroll):</strong> Locks the banner at <code>min-width: 1020px</code> inside an <code>overflow-x: auto</code> wrapper so the 60:40 split and Block D framing stay intact on narrow screens. Hover labels use zero-reflow <code>visibility: hidden &rarr; visible</code> pills above/below each fixed circle (0px shift, zero flicker).<br/><br/>
-      <strong>How to test:</strong> Resize your browser window to half-screen (~700px wide) and hover <strong>Foreign Employee Permit</strong>, <strong>Training &amp; Development</strong>, or <strong>General HR Inquiry</strong>. Compare Preview A vs Preview B using the buttons in the top bar.
+      <strong>SDPOD Portal Widgets Area</strong> — Approved <strong>Preview A (60:40 + Horizontal Scroll)</strong> layout with bigger, bolder breathing APNG halo rings (<code>76&times;76px</code>) and hover-only CAD elbow pointers + zero-reflow navy label pills (<code>visibility: hidden &rarr; visible</code>, 0px shift).
     </div>
   </div>
+
+  <div class="preview-modal-backdrop" id="incidentModal">
+    <div class="preview-modal">
+      <h3>HR Incident Templates Popup</h3>
+      <p>Click event verified: <code>click-action="load-incident-templates-popup"</code> triggered successfully.</p>
+      <button type="button" id="closeModalBtn">Close Preview</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.getAttribute && e.target.getAttribute("click-action") === "load-incident-templates-popup") {
+        document.getElementById("incidentModal").classList.add("open");
+      }
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", function () {
+      document.getElementById("incidentModal").classList.remove("open");
+    });
+    document.getElementById("incidentModal").addEventListener("click", function (e) {
+      if (e.target === this) this.classList.remove("open");
+    });
+  </script>
 </body>
 </html>
