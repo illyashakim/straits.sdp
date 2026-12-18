@@ -1,0 +1,33 @@
+{
+  "_instructions": "Upload the 12 files listed in _source_files into SDPOD Banner Gallery, paste each returned /app/hrdesk/api/v3/ssp_background_images/... URL below, then run: python scripts/apply_sdpod_urls.py hr",
+  "template": "hr-service-portal/hr-service-portal-v2-sdpod-gallery.html",
+  "output": "hr-service-portal/hr-service-portal-v2-sdpod-gallery-ready.html",
+  "urls": {
+    "YOUR_SDPOD_WALLPAPER_URL": "YOUR_SDPOD_WALLPAPER_URL",
+    "YOUR_SDPOD_TICKET_ICON_URL": "/app/infradesk/api/v3/ssp_background_images/269987000002485078/_images/501007",
+    "YOUR_SDPOD_HALO_PULSE_URL": "YOUR_SDPOD_HALO_PULSE_URL",
+    "YOUR_SDPOD_HR_ICONS_SPRITE_URL": "YOUR_SDPOD_HR_ICONS_SPRITE_URL",
+    "YOUR_SDPOD_PTR_AIR_URL": "YOUR_SDPOD_PTR_AIR_URL",
+    "YOUR_SDPOD_PTR_PERMIT_URL": "YOUR_SDPOD_PTR_PERMIT_URL",
+    "YOUR_SDPOD_PTR_GENERAL_URL": "YOUR_SDPOD_PTR_GENERAL_URL",
+    "YOUR_SDPOD_PTR_INQUIRY_URL": "YOUR_SDPOD_PTR_INQUIRY_URL",
+    "YOUR_SDPOD_PTR_TRAINING_URL": "YOUR_SDPOD_PTR_TRAINING_URL",
+    "YOUR_SDPOD_PTR_HOSTEL_URL": "YOUR_SDPOD_PTR_HOSTEL_URL",
+    "YOUR_SDPOD_PTR_SMARTQR_URL": "YOUR_SDPOD_PTR_SMARTQR_URL",
+    "YOUR_SDPOD_PTR_PAYROLL_URL": "YOUR_SDPOD_PTR_PAYROLL_URL"
+  },
+  "_source_files": {
+    "YOUR_SDPOD_WALLPAPER_URL": "assets/wallpapers/straits-ortho-wallpaper.jpg",
+    "YOUR_SDPOD_TICKET_ICON_URL": "assets/shared/ticket-icon.png",
+    "YOUR_SDPOD_HALO_PULSE_URL": "assets/shared/halo-pulse.png",
+    "YOUR_SDPOD_HR_ICONS_SPRITE_URL": "assets/icons/hr/hr-icons-sprite.png",
+    "YOUR_SDPOD_PTR_AIR_URL": "assets/pointers/ptr-air.png",
+    "YOUR_SDPOD_PTR_PERMIT_URL": "assets/pointers/ptr-permit.png",
+    "YOUR_SDPOD_PTR_GENERAL_URL": "assets/pointers/ptr-general.png",
+    "YOUR_SDPOD_PTR_INQUIRY_URL": "assets/pointers/ptr-inquiry.png",
+    "YOUR_SDPOD_PTR_TRAINING_URL": "assets/pointers/ptr-training.png",
+    "YOUR_SDPOD_PTR_HOSTEL_URL": "assets/pointers/ptr-hostel.png",
+    "YOUR_SDPOD_PTR_SMARTQR_URL": "assets/pointers/ptr-smartqr.png",
+    "YOUR_SDPOD_PTR_PAYROLL_URL": "assets/pointers/ptr-payroll.png"
+  }
+}
