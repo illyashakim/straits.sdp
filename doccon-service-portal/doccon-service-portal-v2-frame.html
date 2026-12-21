@@ -28,7 +28,7 @@
                         <span class="campus-tag-item item-dmr">
                             <span class="campus-tag-pill pill-top pill-center-dmr">DMR</span><br/>
                             <span class="campus-halo-ring"><span class="campus-tag-badge" title="DMR"><span class="campus-tag-icon icon-dmr"></span></span></span><br/>
-                            <span class="tag-elbow ptr-air ptr-offset-dmr"></span>
+                            <span class="tag-elbow ptr-dmr ptr-offset-dmr"></span>
                         </span>
                     </div>
                     <div class="campus-cell campus-c2"></div>
@@ -36,7 +36,7 @@
                         <span class="campus-tag-item item-po">
                             <span class="campus-tag-pill pill-top pill-center-po">PO</span><br/>
                             <span class="campus-halo-ring"><span class="campus-tag-badge" title="PO"><span class="campus-tag-icon icon-po"></span></span></span><br/>
-                            <span class="tag-elbow ptr-general ptr-offset-po"></span>
+                            <span class="tag-elbow ptr-po ptr-offset-po"></span>
                         </span>
                     </div>
                     <div class="dashboard-portal-clear"></div>
@@ -53,7 +53,7 @@
                     <div class="campus-cell campus-b1"></div>
                     <div class="campus-cell campus-b2 campus-slot-qms">
                         <span class="campus-tag-item item-qms">
-                            <span class="tag-elbow ptr-smartqr ptr-offset-qms"></span><br/>
+                            <span class="tag-elbow ptr-qms ptr-offset-qms"></span><br/>
                             <span class="campus-halo-ring"><span class="campus-tag-badge" title="QMS"><span class="campus-tag-icon icon-qms"></span></span></span><br/>
                             <span class="campus-tag-pill pill-bottom pill-center-qms">QMS</span>
                         </span>
@@ -62,7 +62,7 @@
                     <div class="campus-cell campus-b4 campus-slot-inquiry">
                         <span class="campus-tag-item item-inquiry">
                             <span class="campus-tag-pill pill-top">General Doccon Inquiry</span><br/>
-                            <span class="tag-elbow ptr-hostel ptr-valign-top"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="General Doccon Inquiry"><span class="campus-tag-icon icon-inquiry"></span></span></span>
+                            <span class="tag-elbow ptr-inquiry ptr-valign-top"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="General Doccon Inquiry"><span class="campus-tag-icon icon-inquiry"></span></span></span>
                         </span>
                     </div>
                     <div class="dashboard-portal-clear"></div>
@@ -86,8 +86,8 @@
                         </span>
                         <span click-action="load-incident-templates-popup" class="dsp-card-cta">Log Ticket &rarr;</span>
                     </span>
-                    <span click-action="load-incident-templates-popup" class="dsp-card-title">Report an Issue</span>
-                    <span click-action="load-incident-templates-popup" class="dsp-card-desc">Submit requests or inquiries for DMR, PO, QMS, or general Doccon support.</span>
+                    <span click-action="load-incident-templates-popup" class="dsp-card-title">Request DocCon Assistance</span>
+                    <span click-action="load-incident-templates-popup" class="dsp-card-desc">Submit requests or inquiries for DMR, PO, QMS, or general DocCon support.</span>
                 </button>
             </div>
         </div>
@@ -97,6 +97,28 @@
 </div>
 
 <style>
+/* Preview relative asset paths */
+
+/* 1. Wallpaper: assets/wallpapers/straits-ortho-wallpaper.jpg */
+.req-dasboard-straits { background-image: url(../assets/wallpapers/straits-ortho-wallpaper.jpg); }
+
+/* 2. Log Ticket Button Icon: assets/shared/ticket-icon.png */
+.req-dasboard-straits .ssp-btn-icon.btn-report-icon { background-image: url(../assets/shared/ticket-icon.png); }
+
+/* 3. Animated Halo Ring (APNG): assets/shared/halo-pulse.png */
+.req-dasboard-straits .campus-halo-ring { background-image: url(../assets/shared/halo-pulse.png); }
+
+/* 4. DocCon Icons Sprite Sheet (all 8 rest/hover icons in 1 file!): assets/icons/doccon/doccon-icons-sprite.png */
+.req-dasboard-straits .campus-tag-icon { background-image: url(../assets/icons/doccon/doccon-icons-sprite.png); }
+
+/* 5-8. Animated Block D Pointers (APNG): assets/pointers/ptr-*.png */
+.req-dasboard-straits .tag-elbow.ptr-dmr     { background-image: url(../assets/pointers/ptr-air.png); }
+.req-dasboard-straits .tag-elbow.ptr-po      { background-image: url(../assets/pointers/ptr-general.png); }
+.req-dasboard-straits .tag-elbow.ptr-qms     { background-image: url(../assets/pointers/ptr-smartqr.png); }
+.req-dasboard-straits .tag-elbow.ptr-inquiry { background-image: url(../assets/pointers/ptr-hostel.png); }
+
+/* ========================= END IMAGE PATHS ================================== */
+
 .req-dasboard-scroll-wrap {
   width: 100%;
   overflow-x: auto;
@@ -107,7 +129,6 @@
 .req-dasboard-straits {
   font-family: "Segoe UI", Arial, sans-serif;
   background-color: rgb(220, 153, 32);
-  background-image: url(../assets/wallpapers/straits-ortho-wallpaper.jpg);
   background-repeat: no-repeat;
   background-position: right center !important;
   background-size: 1611px 470px !important;
@@ -158,7 +179,7 @@
   overflow: hidden;
 }
 
-/* Pixel-Locked 576x470 Floated Campus Overlay */
+/* Pixel-Locked 576x470 Floated Campus Overlay (Zero position/transform/script/svg, Zero reflow) */
 .req-dasboard-straits .campus-tag-grid {
   display: block;
   width: 576px;
@@ -239,7 +260,7 @@
   text-align: right;
 }
 
-/* Zero-Reflow Hover Label Pill */
+/* Zero-Reflow Hover Label Pill (visibility: hidden -> visible, 0px shift) */
 .req-dasboard-straits .campus-tag-pill {
   display: inline-block;
   visibility: hidden;
@@ -273,7 +294,6 @@
   width: 76px;
   height: 76px;
   padding: 19px;
-  background-image: url(../assets/shared/halo-pulse.png);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 76px 76px;
@@ -308,7 +328,6 @@
   display: inline-block;
   width: 18px;
   height: 18px;
-  background-image: url(../assets/icons/doccon/doccon-icons-sprite.png);
   background-repeat: no-repeat;
   background-size: 72px 36px;
   vertical-align: middle;
@@ -324,7 +343,7 @@
 .req-dasboard-straits .campus-tag-icon.icon-inquiry { background-position: -54px 0px; }
 .req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-inquiry { background-position: -54px -18px; }
 
-/* Hover-Only Dynamic Animated APNG CAD Pointers (shared assets/pointers/ptr-*.png) */
+/* Hover-Only Dynamic Animated APNG CAD Pointers (locked directly onto Block D's perimeter) */
 .req-dasboard-straits .tag-elbow {
   display: inline-block;
   visibility: hidden;
@@ -346,29 +365,10 @@
 .req-dasboard-straits .tag-elbow.ptr-offset-qms { margin: 0 0 0 38px; }
 .req-dasboard-straits .tag-elbow.ptr-valign-top { vertical-align: top; }
 
-.req-dasboard-straits .tag-elbow.ptr-air {
-  width: 72px;
-  height: 48px;
-  background-image: url(../assets/pointers/ptr-air.png);
-}
-
-.req-dasboard-straits .tag-elbow.ptr-general {
-  width: 96px;
-  height: 66px;
-  background-image: url(../assets/pointers/ptr-general.png);
-}
-
-.req-dasboard-straits .tag-elbow.ptr-smartqr {
-  width: 74px;
-  height: 72px;
-  background-image: url(../assets/pointers/ptr-smartqr.png);
-}
-
-.req-dasboard-straits .tag-elbow.ptr-hostel {
-  width: 96px;
-  height: 44px;
-  background-image: url(../assets/pointers/ptr-hostel.png);
-}
+.req-dasboard-straits .tag-elbow.ptr-dmr     { width: 72px; height: 48px; }
+.req-dasboard-straits .tag-elbow.ptr-po      { width: 96px; height: 66px; }
+.req-dasboard-straits .tag-elbow.ptr-qms     { width: 74px; height: 72px; }
+.req-dasboard-straits .tag-elbow.ptr-inquiry { width: 96px; height: 44px; }
 
 /* Welcome Pill, Heading & Action Card */
 .req-dasboard-straits .dsp-greeting-pill {
@@ -489,10 +489,6 @@
   margin: 0;
 }
 
-.req-dasboard-straits .ssp-btn-icon.btn-report-icon {
-  background-image: url(../assets/shared/ticket-icon.png);
-}
-
 .req-dasboard-straits .dsp-report-card:hover .ssp-btn-icon,
 .req-dasboard-straits .dsp-report-card:focus .ssp-btn-icon {
   width: 55px;
@@ -541,7 +537,7 @@
   line-height: 1.5;
 }
 
-/* Mobile Responsive View (<= 767px) */
+/* Mobile Responsive View (<= 767px): hide service elements, keep wallpaper + full-width Log Ticket card */
 @media (max-width: 767px) {
   .req-dasboard-scroll-wrap { overflow-x: hidden; }
 
@@ -593,7 +589,7 @@
 
   <div class="preview-below">
     <div class="preview-placeholder-card">
-      <strong>DocCon Service Portal V2 Preview</strong> — Hover <strong>DMR</strong>, <strong>PO</strong>, <strong>QMS</strong>, or <strong>General Doccon Inquiry</strong> around Block D, and toggle <strong>Desktop / Tab / Mobile</strong> in the top bar to review before generating final SDPOD production code.
+      <strong>SDPOD Portal Widgets Area</strong> — DocCon Service Portal V2 (100% SDPOD Gallery self-hosted — only <strong>8 total uploads</strong> via <code>doccon-icons-sprite.png</code>). Switch between <strong>Desktop</strong>, <strong>Tab (820px)</strong>, and <strong>Mobile (390px)</strong> in the top bar.
     </div>
   </div>
 
