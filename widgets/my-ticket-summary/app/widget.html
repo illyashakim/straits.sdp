@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Ticket Summary — Straits Orthopaedics</title>
+  <script type="text/javascript" src="./js/sdpclientsdk.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background: transparent;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .widget-shell {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #feaa14;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    /* Header Bar matching Straits Live Suite */
+    .widget-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 18px;
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(254, 170, 20, 0.16);
+      border: 1px solid rgba(254, 170, 20, 0.45);
+      color: #feaa14;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .title-badge svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .widget-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .user-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .user-chip.demo {
+      color: #fde68a;
+      border-color: rgba(254, 170, 20, 0.45);
+      background: rgba(254, 170, 20, 0.14);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(254, 170, 20, 0.2);
+      border-color: rgba(254, 170, 20, 0.5);
+      color: #ffffff;
+    }
+
+    .refresh-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .refresh-btn.spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Combined Body: Featured Total (Left) + 5 Status Breakdown Cards (Right) */
+    .summary-body {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      background: #f8fafc;
+    }
+
+    /* Hero Total Card */
+    .total-pane {
+      background: linear-gradient(155deg, #0f172a 0%, #17253d 100%);
+      color: #ffffff;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .total-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .total-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+
+    .total-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(254, 170, 20, 0.16);
+      border: 1px solid rgba(254, 170, 20, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .total-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: #feaa14;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .total-count {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      color: #feaa14;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -1px;
+    }
+
+    .total-sub {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .total-rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .total-rate-row strong {
+      color: #f8fafc;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #feaa14 0%, #22c55e 100%);
+      transition: width 0.35s ease;
+    }
+
+    /* 5 Status Cards Grid */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px 16px;
+      align-content: center;
+    }
+
+    .status-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 114px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .status-card:hover {
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+
+    /* Semantic Status Accents */
+    .st-pending       { border-top-color: #f59e0b; }
+    .st-onhold        { border-top-color: #6366f1; }
+    .st-completed     { border-top-color: #10b981; }
+    .st-awaiting      { border-top-color: #0ea5e9; }
+    .st-clarification { border-top-color: #f43f5e; }
+
+    .st-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .st-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.25;
+    }
+
+    .st-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .st-pending .st-dot       { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+    .st-onhold .st-dot        { background: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18); }
+    .st-completed .st-dot     { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+    .st-awaiting .st-dot      { background: #0ea5e9; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18); }
+    .st-clarification .st-dot { background: #f43f5e; box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.18); }
+
+    .st-count {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .st-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .st-pct {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .st-pending .mini-fill       { background: #f59e0b; }
+    .st-onhold .mini-fill        { background: #6366f1; }
+    .st-completed .mini-fill     { background: #10b981; }
+    .st-awaiting .mini-fill      { background: #0ea5e9; }
+    .st-clarification .mini-fill { background: #f43f5e; }
+
+    /* Footer */
+    .widget-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 18px 8px 18px;
+      background: #ffffff;
+      border-top: 1px solid #eef2f7;
+      font-size: 10.5px;
+      color: #64748b;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .other-note {
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .err-note {
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .summary-body {
+        grid-template-columns: 1fr;
+      }
+      .total-pane {
+        flex-direction: row;
+        align-items: center;
+        border-right: 0;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 14px 18px;
+      }
+      .total-sub {
+        min-width: 170px;
+      }
+      .status-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .widget-header {
+        padding: 10px 14px;
+      }
+      .total-pane {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 13px 14px;
+      }
+      .status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px;
+        gap: 9px;
+      }
+      .status-card.st-clarification {
+        grid-column: span 2;
+      }
+      .widget-footer {
+        padding: 7px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-shell" id="ticketSummaryWidget">
+    <!-- Top Bar -->
+    <div class="widget-header">
+      <div class="header-left">
+        <span class="title-badge">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          My Requests
+        </span>
+        <span class="widget-title">My Ticket Summary</span>
+        <span class="user-chip" id="userChip">Connecting...</span>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="refresh-btn" id="btnRefresh" title="Refresh my ticket counts">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="summary-body">
+      <!-- Featured Total Card -->
+      <div class="total-pane">
+        <div class="total-top">
+          <div class="total-label">Total Number of<br/>My Request</div>
+          <div class="total-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+          </div>
+        </div>
+        <div class="total-count" id="cntTotal">--</div>
+        <div class="total-sub">
+          <div class="total-rate-row">
+            <span>Completion Rate</span>
+            <strong id="compRate">--%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="compBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Status Breakdown Cards -->
+      <div class="status-grid">
+        <div class="status-card st-pending">
+          <div class="st-head">
+            <span class="st-name">Pending</span>
+            <span class="st-dot"></span>
+          </div>
+          <div class="st-count" id="cntPending">--</div>
+          <div class="st-foot">
+            <span class="st-pct" id="pctPending">--% of total</span>
+            <div class="mini-bar"><div class="mini-fill" id="barPending"></div></div>
+          </div>
+        </div>
+
+        <div class="status-card st-onhold">
+          <div class="st-head">
+            <span class="st-name">On Hold</span>
+            <span class="st-dot"></span>
+          </div>
+          <div class="st-count" id="cntOnHold">--</div>
+          <div class="st-foot">
+            <span class="st-pct" id="pctOnHold">--% of total</span>
+            <div class="mini-bar"><div class="mini-fill" id="barOnHold"></div></div>
+          </div>
+        </div>
+
+        <div class="status-card st-completed">
+          <div class="st-head">
+            <span class="st-name">Completed</span>
+            <span class="st-dot"></span>
+          </div>
+          <div class="st-count" id="cntCompleted">--</div>
+          <div class="st-foot">
+            <span class="st-pct" id="pctCompleted">--% of total</span>
+            <div class="mini-bar"><div class="mini-fill" id="barCompleted"></div></div>
+          </div>
+        </div>
+
+        <div class="status-card st-awaiting">
+          <div class="st-head">
+            <span class="st-name">Awaiting Update</span>
+            <span class="st-dot"></span>
+          </div>
+          <div class="st-count" id="cntAwaiting">--</div>
+          <div class="st-foot">
+            <span class="st-pct" id="pctAwaiting">--% of total</span>
+            <div class="mini-bar"><div class="mini-fill" id="barAwaiting"></div></div>
+          </div>
+        </div>
+
+        <div class="status-card st-clarification">
+          <div class="st-head">
+            <span class="st-name">Pending Clarification</span>
+            <span class="st-dot"></span>
+          </div>
+          <div class="st-count" id="cntClarification">--</div>
+          <div class="st-foot">
+            <span class="st-pct" id="pctClarification">--% of total</span>
+            <div class="mini-bar"><div class="mini-fill" id="barClarification"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="widget-footer">
+      <span id="footerInfo">Fetching your ServiceDesk Plus requests...</span>
+      <span id="lastUpdated">Updated: --</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btnRefresh = document.getElementById("btnRefresh");
+      var userChip = document.getElementById("userChip");
+      var footerInfo = document.getElementById("footerInfo");
+      var lastUpdated = document.getElementById("lastUpdated");
+
+      var sdpReady = false;
+      var currentUser = { id: "", name: "", email: "", type: "", portal: "" };
+
+      // Normalize status names for resilient matching across SDPOD instances
+      function mapStatusBucket(rawName) {
+        var s = String(rawName || "").trim().toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+        if (s === "pending") return "pending";
+        if (s === "on hold" || s === "onhold") return "onHold";
+        if (s === "completed" || s === "complete") return "completed";
+        if (s === "awaiting update") return "awaiting";
+        if (s === "pending clarification") return "clarification";
+        return "other";
+      }
+
+      function renderCounts(counts, totalOverride, otherMap, noteHtml) {
+        var total = typeof totalOverride === "number" ? totalOverride : (
+          counts.pending + counts.onHold + counts.completed + counts.awaiting + counts.clarification + (counts.other || 0)
+        );
+        document.getElementById("cntTotal").textContent = total;
+
+        var compPct = total > 0 ? Math.round((counts.completed / total) * 100) : 0;
+        document.getElementById("compRate").textContent = compPct + "%";
+        document.getElementById("compBar").style.width = compPct + "%";
+
+        var map = [
+          ["pending",       "Pending"],
+          ["onHold",        "OnHold"],
+          ["completed",     "Completed"],
+          ["awaiting",      "Awaiting"],
+          ["clarification", "Clarification"]
+        ];
+
+        map.forEach(function (pair) {
+          var val = counts[pair[0]] || 0;
+          var pct = total > 0 ? Math.round((val / total) * 100) : 0;
+          document.getElementById("cnt" + pair[1]).textContent = val;
+          document.getElementById("pct" + pair[1]).textContent = pct + "% of total";
+          document.getElementById("bar" + pair[1]).style.width = pct + "%";
+        });
+
+        var otherParts = [];
+        if (otherMap) {
+          Object.keys(otherMap).sort().forEach(function (k) {
+            if (otherMap[k] > 0) otherParts.push(k + " (" + otherMap[k] + ")");
+          });
+        }
+
+        if (noteHtml) {
+          footerInfo.innerHTML = noteHtml;
+        } else if (otherParts.length > 0) {
+          footerInfo.innerHTML = '<span class="other-note">Other statuses included in Total:</span> ' + otherParts.join(", ");
+        } else {
+          footerInfo.textContent = currentUser.portal
+            ? "Portal: " + currentUser.portal + " · Showing requests submitted by you"
+            : "Showing live ServiceDesk Plus requests submitted by you";
+        }
+
+        var nowText = new Intl.DateTimeFormat("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        }).format(new Date());
+        lastUpdated.textContent = "Updated: " + nowText;
+      }
+
+      function parseResponse(resp) {
+        if (!resp) return {};
+        var obj = resp;
+        if (typeof obj === "string") {
+          try { obj = JSON.parse(obj); } catch (e) { return {}; }
+        }
+        if (obj.data && (obj.data.requests || obj.data.list_info)) {
+          return obj.data;
+        }
+        return obj;
+      }
+
+      function fetchBatch(startIndex, mode) {
+        var listInfo = {
+          row_count: 100,
+          start_index: startIndex,
+          get_total_count: true,
+          fields_required: ["id", "status", "requester"]
+        };
+
+        if (mode === "byIdAll") {
+          listInfo.filter_by = { name: "All_Requests" };
+          listInfo.search_criteria = [{ field: "requester.id", condition: "is", value: String(currentUser.id) }];
+        } else if (mode === "byId") {
+          listInfo.search_criteria = [{ field: "requester.id", condition: "is", value: String(currentUser.id) }];
+        } else if (mode === "byEmail" && currentUser.email) {
+          listInfo.search_criteria = [{ field: "requester.email_id", condition: "is", value: String(currentUser.email) }];
+        }
+        // mode === "scoped" sends no search_criteria (Requester role is natively scoped to own requests)
+
+        return SDP.get({
+          url: "/api/v3/requests",
+          input_data: { list_info: listInfo }
+        }).then(function (raw) {
+          var parsed = parseResponse(raw);
+          if (parsed && parsed.response_status && parsed.response_status.status === "failed") {
+            return Promise.reject(new Error(
+              (parsed.response_status.messages && parsed.response_status.messages[0] && parsed.response_status.messages[0].message) ||
+              "API query rejected"
+            ));
+          }
+          return parsed;
+        });
+      }
+
+      function fetchAllWithMode(mode) {
+        var allReqs = [];
+        var reportedTotal = null;
+        var maxPages = 10; // up to 1,000 tickets per user
+
+        function nextPage(pageNum) {
+          var startIdx = (pageNum - 1) * 100 + 1;
+          return fetchBatch(startIdx, mode).then(function (data) {
+            var batch = Array.isArray(data.requests) ? data.requests : [];
+            allReqs = allReqs.concat(batch);
+            var li = data.list_info || {};
+            if (typeof li.total_count === "number") reportedTotal = li.total_count;
+            if (li.has_more_rows && pageNum < maxPages && batch.length > 0) {
+              return nextPage(pageNum + 1);
+            }
+            return { requests: allReqs, totalCount: reportedTotal };
+          });
+        }
+
+        return nextPage(1);
+      }
+
+      function loadLiveTickets(manual) {
+        if (manual) btnRefresh.classList.add("spinning");
+
+        // Choose safest mode order depending on role (Technician vs Requester)
+        var modes = [];
+        if (currentUser.type && currentUser.type.toLowerCase() === "requester") {
+          if (currentUser.id) modes.push("byId");
+          modes.push("scoped");
+          if (currentUser.email) modes.push("byEmail");
+        } else {
+          if (currentUser.id) {
+            modes.push("byIdAll");
+            modes.push("byId");
+          }
+          if (currentUser.email) modes.push("byEmail");
+          modes.push("scoped");
+        }
+
+        var attempt = 0;
+        function tryNext(lastErr) {
+          if (attempt >= modes.length) {
+            footerInfo.innerHTML = '<span class="err-note">Unable to load tickets' +
+              (lastErr && lastErr.message ? " (" + lastErr.message + ")" : "") +
+              ". Click Refresh to retry.</span>";
+            setTimeout(function () { btnRefresh.classList.remove("spinning"); }, 300);
+            return;
+          }
+          var mode = modes[attempt++];
+          fetchAllWithMode(mode).then(function (res) {
+            var list = res.requests || [];
+
+            // Safety filter if we fell back to unscoped mode while logged in as Technician
+            if (mode === "scoped" && currentUser.id && currentUser.type && currentUser.type.toLowerCase() !== "requester") {
+              list = list.filter(function (r) {
+                return r && r.requester && (
+                  String(r.requester.id) === String(currentUser.id) ||
+                  (currentUser.email && r.requester.email_id && r.requester.email_id.toLowerCase() === currentUser.email.toLowerCase())
+                );
+              });
+            }
+
+            var counts = { pending: 0, onHold: 0, completed: 0, awaiting: 0, clarification: 0, other: 0 };
+            var otherMap = {};
+
+            list.forEach(function (req) {
+              var stName = (req && req.status && req.status.name) ? req.status.name : "Unknown";
+              var bucket = mapStatusBucket(stName);
+              counts[bucket] = (counts[bucket] || 0) + 1;
+              if (bucket === "other") {
+                otherMap[stName] = (otherMap[stName] || 0) + 1;
+              }
+            });
+
+            var totalVal = (mode !== "scoped" && typeof res.totalCount === "number" && res.totalCount >= list.length)
+              ? res.totalCount
+              : list.length;
+
+            renderCounts(counts, totalVal, otherMap, null);
+            setTimeout(function () { btnRefresh.classList.remove("spinning"); }, 300);
+          }).catch(function (err) {
+            tryNext(err);
+          });
+        }
+
+        tryNext(null);
+      }
+
+      function renderDemoPreview() {
+        userChip.textContent = "Preview Mode (Sample Data)";
+        userChip.classList.add("demo");
+        renderCounts(
+          { pending: 4, onHold: 2, completed: 14, awaiting: 3, clarification: 1, other: 0 },
+          24,
+          null,
+          "Sample preview shown outside SDPOD · Upload <strong>my-ticket-summary-sdpod.zip</strong> to Sigma server for live user tickets."
+        );
+      }
+
+      btnRefresh.addEventListener("click", function () {
+        if (sdpReady) {
+          loadLiveTickets(true);
+        } else {
+          btnRefresh.classList.add("spinning");
+          setTimeout(function () {
+            renderDemoPreview();
+            btnRefresh.classList.remove("spinning");
+          }, 350);
+        }
+      });
+
+      // Detect whether we are hosted inside SDPOD (serviceOrigin param is injected by SDPOD)
+      var inSdpod = window.location.search.indexOf("serviceOrigin=") !== -1;
+
+      if (typeof SDP !== "undefined" && SDP && typeof SDP.init === "function" && inSdpod) {
+        SDP.init().then(function (resp) {
+          sdpReady = true;
+          var meta = (resp && resp.meta) || {};
+          currentUser.id = meta.userId || (typeof SDP.getCurrentUserId === "function" ? SDP.getCurrentUserId() : "");
+          currentUser.name = meta.userName || "";
+          currentUser.email = meta.userEmail || "";
+          currentUser.type = meta.userType || (typeof SDP.getCurrentUserType === "function" ? SDP.getCurrentUserType() : "");
+          currentUser.portal = (meta.instance && (meta.instance.appdisplayname || meta.instance.appname)) || "";
+
+          userChip.textContent = currentUser.name ? currentUser.name : "Signed In";
+          loadLiveTickets(false);
+
+          // Auto-refresh every 5 minutes
+          setInterval(function () { loadLiveTickets(false); }, 5 * 60 * 1000);
+        }).catch(function (err) {
+          userChip.textContent = "SDK Error";
+          footerInfo.innerHTML = '<span class="err-note">SDP SDK initialization failed' +
+            (err && err.message ? " (" + err.message + ")" : "") + "</span>";
+        });
+      } else {
+        // Standalone GitHub Pages preview mode
+        renderDemoPreview();
+      }
+    })();
+  </script>
+</body>
+</html>
