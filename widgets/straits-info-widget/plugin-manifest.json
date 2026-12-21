@@ -6,13 +6,12 @@
       "name": "Straits World Clock & Batu Kawan Weather",
       "description": "Combined live window displaying current date, Malaysia (Batu Kawan HQ) and USA (New Jersey) clocks with auto-DST, and Batu Kawan local weather (Now, +3h, +6h, +12h, +24h).",
       "path_url": "/app/widget.html",
-      "show_widget_header_in_dashboard": true,
+      "show_widget_header_in_dashboard": false,
       "icons": {
         "30x30": "/app/img/icon.png"
       },
       "locations": [
-        "dashboard",
-        "web_tab"
+        "dashboard"
       ]
     }
   ]
