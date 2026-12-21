@@ -1,0 +1,669 @@
+<div class="req-dasboard-scroll-wrap">
+<div class="req-dasboard-maincontainer req-dasboard-straits">
+    <div class="dashboard-portal-layout">
+        <div class="dashboard-portal-right-visual">
+            <div class="campus-tag-grid">
+                <div class="campus-row campus-r1">
+                    <div class="campus-cell campus-c1 campus-slot-epicor">
+                        <span class="campus-tag-item item-epicor">
+                            <span class="campus-tag-pill pill-top pill-center-epicor">Epicor</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Epicor"><span class="campus-tag-icon icon-epicor"></span></span></span><br/>
+                            <span class="tag-elbow ptr-epicor ptr-offset-epicor"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-c2 campus-slot-mdm">
+                        <span class="campus-tag-item item-mdm">
+                            <span class="campus-tag-pill pill-top">Master Data Management</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Master Data Management"><span class="campus-tag-icon icon-mdm"></span></span></span><br/>
+                            <span class="tag-elbow ptr-mdm"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-c3 campus-slot-apps">
+                        <span class="campus-tag-item item-apps">
+                            <span class="campus-tag-pill pill-top">Straits Apps</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Straits Apps"><span class="campus-tag-icon icon-straits-apps"></span></span></span><br/>
+                            <span class="tag-elbow ptr-apps ptr-offset-apps"></span>
+                        </span>
+                    </div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+
+                <div class="campus-row campus-r2">
+                    <div class="campus-cell campus-c1"></div>
+                    <div class="campus-cell campus-c2"></div>
+                    <div class="campus-cell campus-c3"></div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+
+                <div class="campus-row campus-r3">
+                    <div class="campus-cell campus-b1"></div>
+                    <div class="campus-cell campus-b2 campus-slot-reports">
+                        <span class="campus-tag-item item-reports">
+                            <span class="tag-elbow ptr-reports ptr-offset-reports"></span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Reports"><span class="campus-tag-icon icon-reports"></span></span></span><br/>
+                            <span class="campus-tag-pill pill-bottom pill-center-reports">Reports</span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-b3"></div>
+                    <div class="campus-cell campus-b4 campus-slot-inquiry">
+                        <span class="campus-tag-item item-inquiry">
+                            <span class="campus-tag-pill pill-top">General ERP Inquiry</span><br/>
+                            <span class="tag-elbow ptr-inquiry ptr-valign-top"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="General ERP Inquiry"><span class="campus-tag-icon icon-inquiry"></span></span></span>
+                        </span>
+                    </div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-portal-left-container">
+            <div class="esp-greeting-pill">
+                <h2 class="customer-name-container">Hi <span class="customer-name">{{{user-username}}}</span>, welcome to</h2>
+            </div>
+
+            <h4 class="sub-content">ERP SERVICE PORTAL</h4>
+            <p class="esp-tagline">Log an ERP incident or submit a new Epicor, master data, Straits Apps, or reporting request.</p>
+
+            <div class="ssp-button-list">
+                <button click-action="load-incident-templates-popup" class="esp-action-card card-incident">
+                    <span click-action="load-incident-templates-popup" class="esp-card-top">
+                        <span click-action="load-incident-templates-popup" class="esp-card-icon">
+                            <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
+                        </span>
+                        <span click-action="load-incident-templates-popup" class="esp-card-arrow">&rarr;</span>
+                    </span>
+                    <span click-action="load-incident-templates-popup" class="esp-card-title">Report Incident</span>
+                    <span click-action="load-incident-templates-popup" class="esp-card-desc">Report an Epicor, Straits Apps, or ERP system issue or data error for immediate support.</span>
+                    <span click-action="load-incident-templates-popup" class="esp-card-cta">Log Incident &rarr;</span>
+                </button>
+                <button click-action="load-service-templates-popup" class="esp-action-card card-request">
+                    <span click-action="load-service-templates-popup" class="esp-card-top">
+                        <span click-action="load-service-templates-popup" class="esp-card-icon">
+                            <span click-action="load-service-templates-popup" class="ssp-btn-icon btn-request-icon"></span>
+                        </span>
+                        <span click-action="load-service-templates-popup" class="esp-card-arrow">&rarr;</span>
+                    </span>
+                    <span click-action="load-service-templates-popup" class="esp-card-title">New Request</span>
+                    <span click-action="load-service-templates-popup" class="esp-card-desc">Request master data updates, new ERP reports, Straits Apps access, or enhancements.</span>
+                    <span click-action="load-service-templates-popup" class="esp-card-cta">Create Request &rarr;</span>
+                </button>
+                <button click-action="view solutions" class="esp-action-card card-solution">
+                    <span click-action="view solutions" class="esp-card-top">
+                        <span click-action="view solutions" class="esp-card-icon">
+                            <span click-action="view solutions" class="ssp-btn-icon btn-solution-icon"></span>
+                        </span>
+                        <span click-action="view solutions" class="esp-card-arrow">&rarr;</span>
+                    </span>
+                    <span click-action="view solutions" class="esp-card-title">Knowledge Base</span>
+                    <span click-action="view solutions" class="esp-card-desc">Browse ERP user guides, Epicor manuals, and reporting FAQs.</span>
+                    <span click-action="view solutions" class="esp-card-cta">Find Solution &rarr;</span>
+                </button>
+                <div class="dashboard-portal-clear"></div>
+            </div>
+        </div>
+        <div class="dashboard-portal-clear"></div>
+    </div>
+</div>
+</div>
+
+<style>
+/* ============================================================================
+   SDPOD GALLERY IMAGE PATHS (100% SELF-HOSTED — EDIT ONLY THESE 10 LINES)
+   Upload the 10 files from assets/ into SDPOD Banner Gallery, then paste each
+   /app/<instance>/api/v3/ssp_background_images/... path below — OR edit
+   config/erp-sdpod-urls.json and run: python scripts/apply_sdpod_urls.py erp
+   ============================================================================ */
+
+/* 1. Wallpaper: assets/wallpapers/straits-ortho-wallpaper.jpg */
+.req-dasboard-straits { background-image: url(YOUR_SDPOD_WALLPAPER_URL); }
+
+/* 2. Log Incident Ticket Icon: assets/shared/ticket-icon.png */
+.req-dasboard-straits .ssp-btn-icon.btn-report-icon { background-image: url(YOUR_SDPOD_TICKET_ICON_URL); }
+
+/* 3. Animated Halo Ring (APNG): assets/shared/halo-pulse.png */
+.req-dasboard-straits .campus-halo-ring { background-image: url(YOUR_SDPOD_HALO_PULSE_URL); }
+
+/* 4. Card Action Icons Sprite (Request + Library): assets/shared/card-actions-sprite.png */
+.req-dasboard-straits .ssp-btn-icon.btn-request-icon,
+.req-dasboard-straits .ssp-btn-icon.btn-solution-icon { background-image: url(YOUR_SDPOD_CARD_ACTIONS_SPRITE_URL); }
+
+/* 5. ERP Icons Sprite Sheet (all 10 rest/hover icons in 1 file!): assets/icons/erp/erp-icons-sprite.png */
+.req-dasboard-straits .campus-tag-icon { background-image: url(YOUR_SDPOD_ERP_ICONS_SPRITE_URL); }
+
+/* 6-10. Animated Block D Pointers (APNG): assets/pointers/ptr-*.png */
+.req-dasboard-straits .tag-elbow.ptr-epicor  { background-image: url(YOUR_SDPOD_PTR_EPICOR_URL); }
+.req-dasboard-straits .tag-elbow.ptr-mdm     { background-image: url(YOUR_SDPOD_PTR_MDM_URL); }
+.req-dasboard-straits .tag-elbow.ptr-apps    { background-image: url(YOUR_SDPOD_PTR_STRAITS_APPS_URL); }
+.req-dasboard-straits .tag-elbow.ptr-reports { background-image: url(YOUR_SDPOD_PTR_REPORTS_URL); }
+.req-dasboard-straits .tag-elbow.ptr-inquiry { background-image: url(YOUR_SDPOD_PTR_INQUIRY_URL); }
+
+/* ========================= END IMAGE PATHS ================================== */
+
+.req-dasboard-scroll-wrap {
+  width: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.req-dasboard-straits {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: rgb(220, 153, 32);
+  background-repeat: no-repeat;
+  background-position: right center !important;
+  background-size: 1611px 470px !important;
+  width: 100%;
+  min-width: 1180px;
+  height: 470px !important;
+  box-sizing: border-box;
+}
+
+.req-dasboard-straits div,
+.req-dasboard-straits h2,
+.req-dasboard-straits h4,
+.req-dasboard-straits p,
+.req-dasboard-straits button,
+.req-dasboard-straits span {
+  box-sizing: border-box;
+}
+
+.req-dasboard-straits .dashboard-portal-layout {
+  display: block;
+  width: 100%;
+  height: 470px;
+  overflow: hidden;
+}
+
+.req-dasboard-straits .dashboard-portal-right-visual {
+  display: block;
+  float: right;
+  width: 576px;
+  height: 470px;
+  padding: 0;
+  overflow: visible;
+}
+
+.req-dasboard-straits .dashboard-portal-left-container {
+  display: block;
+  margin: 0 576px 0 0;
+  padding: 36px 20px 32px 56px;
+  overflow: visible !important;
+}
+
+.req-dasboard-straits .dashboard-portal-clear {
+  display: block;
+  clear: both;
+  height: 0;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+
+/* Pixel-Locked 576x470 Floated Campus Overlay (5 Non-Overlapping Slots Around Block D) */
+.req-dasboard-straits .campus-tag-grid {
+  display: block;
+  width: 576px;
+  height: 470px;
+  overflow: visible;
+}
+
+.req-dasboard-straits .campus-row {
+  display: block;
+  width: 576px;
+  clear: both;
+  overflow: visible;
+}
+
+.req-dasboard-straits .campus-r1 { height: 128px; }
+.req-dasboard-straits .campus-r2 { height: 118px; }
+.req-dasboard-straits .campus-r3 { height: 224px; }
+
+.req-dasboard-straits .campus-cell {
+  display: block;
+  float: left;
+  height: 100%;
+  min-height: 1px;
+  overflow: visible;
+}
+
+.req-dasboard-straits .campus-c1 { width: 196px; }
+.req-dasboard-straits .campus-c2 { width: 184px; }
+.req-dasboard-straits .campus-c3 { width: 196px; }
+
+.req-dasboard-straits .campus-b1 { width: 118px; }
+.req-dasboard-straits .campus-b2 { width: 182px; }
+.req-dasboard-straits .campus-b3 { width: 84px; }
+.req-dasboard-straits .campus-b4 { width: 192px; }
+
+/* Asymmetric organic offsets around Block D */
+.req-dasboard-straits .campus-slot-epicor  { text-align: left;   padding: 16px 0 0 18px; }
+.req-dasboard-straits .campus-slot-mdm     { text-align: center; padding: 8px 0 0 0; }
+.req-dasboard-straits .campus-slot-apps    { text-align: right;  padding: 14px 20px 0 0; }
+.req-dasboard-straits .campus-slot-reports { text-align: left;   padding: 54px 0 0 2px; }
+.req-dasboard-straits .campus-slot-inquiry { text-align: right;  padding: 4px 14px 0 0; }
+
+.req-dasboard-straits .campus-tag-item {
+  display: inline-block;
+  opacity: 0.6;
+  cursor: default;
+  white-space: nowrap;
+  vertical-align: top;
+  line-height: 1;
+}
+
+.req-dasboard-straits .campus-tag-item:hover {
+  opacity: 1;
+}
+
+.req-dasboard-straits .item-epicor,
+.req-dasboard-straits .item-reports { text-align: left; }
+.req-dasboard-straits .item-mdm { text-align: center; }
+.req-dasboard-straits .item-apps,
+.req-dasboard-straits .item-inquiry { text-align: right; }
+
+/* Zero-Reflow Hover Label Pill */
+.req-dasboard-straits .campus-tag-pill {
+  display: inline-block;
+  visibility: hidden;
+  opacity: 0;
+  background-color: rgb(15, 23, 42);
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(254, 170, 20);
+  border-radius: 12px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.28);
+}
+
+.req-dasboard-straits .campus-tag-pill.pill-top { margin: 0 0 2px 0; }
+.req-dasboard-straits .campus-tag-pill.pill-bottom { margin: 2px 0 0 0; }
+.req-dasboard-straits .campus-tag-pill.pill-center-epicor { margin: 0 0 2px 12px; }
+.req-dasboard-straits .campus-tag-pill.pill-center-reports { margin: 2px 0 0 9px; }
+
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-pill {
+  visibility: visible;
+  opacity: 1;
+}
+
+.req-dasboard-straits .campus-halo-ring {
+  display: inline-block;
+  width: 76px;
+  height: 76px;
+  padding: 19px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 76px 76px;
+  vertical-align: middle;
+}
+
+.req-dasboard-straits .campus-tag-badge {
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  line-height: 34px;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  background-color: rgba(255, 250, 236, 0.96);
+  color: rgb(15, 23, 42);
+  border: 2px solid rgba(161, 98, 7, 0.55);
+  border-radius: 20px;
+  vertical-align: middle;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+}
+
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-badge {
+  background-color: rgb(15, 23, 42);
+  color: rgb(255, 255, 255);
+  border: 2px solid rgb(254, 170, 20);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.36), 0 0 0 4px rgba(254, 170, 20, 0.85), 0 0 0 10px rgba(255, 250, 236, 0.5), 0 0 0 14px rgba(180, 115, 10, 0.28);
+}
+
+/* ERP Monochrome Icon CSS Sprite Sheet (320x128 -> 90x36: 5 cols x 2 rows of 18x18) */
+.req-dasboard-straits .campus-tag-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-size: 90px 36px;
+  vertical-align: middle;
+  margin: 0;
+}
+
+.req-dasboard-straits .campus-tag-icon.icon-epicor { background-position: 0px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-epicor { background-position: 0px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-mdm { background-position: -18px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-mdm { background-position: -18px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-straits-apps { background-position: -36px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-straits-apps { background-position: -36px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-reports { background-position: -54px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-reports { background-position: -54px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-inquiry { background-position: -72px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-inquiry { background-position: -72px -18px; }
+
+/* Hover-Only Dynamic Animated APNG CAD Pointers */
+.req-dasboard-straits .tag-elbow {
+  display: inline-block;
+  visibility: hidden;
+  opacity: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  vertical-align: middle;
+  margin: 0;
+}
+
+.req-dasboard-straits .campus-tag-item:hover .tag-elbow {
+  visibility: visible;
+  opacity: 1;
+}
+
+.req-dasboard-straits .tag-elbow.ptr-offset-epicor  { margin: 0 0 0 60px; }
+.req-dasboard-straits .tag-elbow.ptr-offset-apps    { margin: 0 58px 0 0; }
+.req-dasboard-straits .tag-elbow.ptr-offset-reports { margin: 0 0 0 38px; }
+.req-dasboard-straits .tag-elbow.ptr-valign-top     { vertical-align: top; }
+
+.req-dasboard-straits .tag-elbow.ptr-epicor  { width: 72px; height: 48px; }
+.req-dasboard-straits .tag-elbow.ptr-mdm     { width: 18px; height: 46px; }
+.req-dasboard-straits .tag-elbow.ptr-apps    { width: 96px; height: 66px; }
+.req-dasboard-straits .tag-elbow.ptr-reports { width: 74px; height: 72px; }
+.req-dasboard-straits .tag-elbow.ptr-inquiry { width: 96px; height: 44px; }
+
+/* Welcome Pill, Heading & 2-Card Action Row (Report Incident + New Request; KB hidden via CSS) */
+.req-dasboard-straits .esp-greeting-pill {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 20px;
+  margin: 0 0 12px 0;
+  background-color: rgb(15, 23, 42);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+
+.req-dasboard-straits h2.customer-name-container {
+  color: rgb(255, 255, 255) !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+}
+
+.req-dasboard-straits .customer-name {
+  color: rgb(254, 170, 20);
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.req-dasboard-straits h4.sub-content {
+  color: rgb(15, 23, 42) !important;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  padding: 0;
+  margin: 0 0 8px 0;
+}
+
+.req-dasboard-straits .esp-tagline {
+  color: rgb(30, 41, 59);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 0 0 18px 0;
+}
+
+.req-dasboard-straits .ssp-button-list {
+  display: block;
+  width: 100%;
+  max-width: 580px;
+  margin: 18px 0 0 0;
+}
+
+.req-dasboard-straits .ssp-button-list button.esp-action-card {
+  display: block;
+  float: left;
+  width: 48%;
+  min-height: 184px;
+  text-align: left;
+  background: rgb(255, 255, 255) !important;
+  color: rgb(15, 23, 42) !important;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 14px;
+  padding: 16px 16px 16px 18px;
+  margin: 4px 4% 4px 0;
+  box-shadow: inset 5px 0 0 rgb(15, 23, 42), 0 10px 24px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  vertical-align: top;
+}
+
+.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request {
+  margin: 4px 0 4px 0;
+}
+
+/* Knowledge Base card hidden due to current SDPOD license limitation (remove this rule to re-enable) */
+.req-dasboard-straits .ssp-button-list button.esp-action-card.card-solution {
+  display: none !important;
+}
+
+.req-dasboard-straits .ssp-button-list button.esp-action-card:hover,
+.req-dasboard-straits .ssp-button-list button.esp-action-card:focus {
+  background: rgb(255, 251, 235) !important;
+  border: 2px solid rgb(15, 23, 42);
+  margin: 0 4% 8px 0;
+  box-shadow: inset 5px 0 0 rgb(217, 119, 6), 0 18px 34px rgba(15, 23, 42, 0.26), 0 0 0 3px rgba(254, 170, 20, 0.55);
+}
+
+.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:hover,
+.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:focus {
+  margin: 0 0 8px 0;
+}
+
+.req-dasboard-straits .ssp-button-list button.esp-action-card:active {
+  background: rgb(254, 243, 199) !important;
+  border: 2px solid rgb(15, 23, 42);
+  margin: 6px 4% 2px 0;
+  box-shadow: inset 5px 0 0 rgb(180, 83, 9), 0 4px 10px rgba(15, 23, 42, 0.22);
+}
+
+.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:active {
+  margin: 6px 0 2px 0;
+}
+
+.req-dasboard-straits .esp-card-top {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 0 0 10px 0;
+}
+
+.req-dasboard-straits .esp-card-icon {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  background-color: rgb(15, 23, 42);
+  border-radius: 10px;
+  vertical-align: middle;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+.req-dasboard-straits .esp-action-card:hover .esp-card-icon,
+.req-dasboard-straits .esp-action-card:focus .esp-card-icon {
+  background-color: rgb(243, 158, 13);
+}
+
+.req-dasboard-straits .ssp-btn-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  vertical-align: middle;
+  margin: 0;
+}
+
+.req-dasboard-straits .card-incident:hover .ssp-btn-icon.btn-report-icon,
+.req-dasboard-straits .card-incident:focus .ssp-btn-icon.btn-report-icon {
+  width: 46px;
+  height: 46px;
+}
+
+.req-dasboard-straits .ssp-btn-icon.btn-request-icon {
+  width: 22px;
+  height: 22px;
+  background-size: 44px 44px;
+  background-position: 0px 0px;
+}
+
+.req-dasboard-straits .card-request:hover .ssp-btn-icon.btn-request-icon,
+.req-dasboard-straits .card-request:focus .ssp-btn-icon.btn-request-icon {
+  background-position: 0px -22px;
+}
+
+.req-dasboard-straits .ssp-btn-icon.btn-solution-icon {
+  width: 22px;
+  height: 22px;
+  background-size: 44px 44px;
+  background-position: -22px 0px;
+}
+
+.req-dasboard-straits .card-solution:hover .ssp-btn-icon.btn-solution-icon,
+.req-dasboard-straits .card-solution:focus .ssp-btn-icon.btn-solution-icon {
+  background-position: -22px -22px;
+}
+
+.req-dasboard-straits .esp-card-arrow {
+  float: right;
+  display: inline-block;
+  color: rgb(148, 163, 184);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.req-dasboard-straits .esp-action-card:hover .esp-card-arrow,
+.req-dasboard-straits .esp-action-card:focus .esp-card-arrow {
+  color: rgb(217, 119, 6);
+}
+
+.req-dasboard-straits .esp-card-title {
+  display: block;
+  clear: both;
+  color: rgb(15, 23, 42);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 5px 0;
+}
+
+.req-dasboard-straits .esp-card-desc {
+  display: block;
+  color: rgb(71, 85, 105);
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: 52px;
+  margin: 0 0 12px 0;
+}
+
+.req-dasboard-straits .esp-card-cta {
+  display: inline-block;
+  background-color: rgb(15, 23, 42);
+  color: rgb(255, 255, 255);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+}
+
+.req-dasboard-straits .esp-action-card:hover .esp-card-cta,
+.req-dasboard-straits .esp-action-card:focus .esp-card-cta {
+  background-color: rgb(217, 119, 6);
+  padding: 7px 15px 7px 12px;
+}
+
+.req-dasboard-straits .esp-action-card:active .esp-card-cta {
+  background-color: rgb(180, 83, 9);
+}
+
+/* Mobile Responsive View (<= 767px) */
+@media all and (max-width: 767px) {
+  .req-dasboard-scroll-wrap { overflow: hidden; }
+
+  .req-dasboard-straits {
+    min-width: 0;
+    width: 100%;
+    min-height: 560px;
+    height: auto !important;
+    background-color: rgb(239, 186, 65);
+    background-position: right bottom !important;
+    background-size: 1000px 292px !important;
+  }
+
+  .req-dasboard-straits .dashboard-portal-layout {
+    height: auto;
+    overflow: visible;
+  }
+
+  .req-dasboard-straits .dashboard-portal-right-visual { display: none; }
+
+  .req-dasboard-straits .dashboard-portal-left-container {
+    margin: 0;
+    width: 100%;
+    padding: 24px 16px 215px 16px;
+  }
+
+  .req-dasboard-straits .esp-greeting-pill {
+    padding: 8px 16px;
+    min-height: 36px;
+    margin: 0 0 10px 0;
+  }
+
+  .req-dasboard-straits h2.customer-name-container { font-size: 13px; }
+  .req-dasboard-straits .customer-name { font-size: 15px; }
+  .req-dasboard-straits h4.sub-content { font-size: 32px; line-height: 1.15; margin: 0 0 6px 0; }
+  .req-dasboard-straits .esp-tagline { font-size: 13px; line-height: 1.45; margin: 0 0 14px 0; }
+  .req-dasboard-straits .ssp-button-list { width: 100%; max-width: 100%; margin: 12px 0 0 0; }
+
+  .req-dasboard-straits .ssp-button-list button.esp-action-card,
+  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-request {
+    float: none;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 14px;
+    margin: 0 0 10px 0;
+    border-radius: 12px;
+  }
+
+  .req-dasboard-straits .ssp-button-list button.esp-action-card:hover,
+  .req-dasboard-straits .ssp-button-list button.esp-action-card:focus,
+  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:hover,
+  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:focus {
+    margin: 0 0 10px 0;
+  }
+
+  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-solution {
+    display: none !important;
+  }
+
+  .req-dasboard-straits .esp-card-top { min-height: 36px; margin: 0 0 8px 0; }
+  .req-dasboard-straits .esp-card-icon { width: 36px; height: 36px; line-height: 36px; }
+  .req-dasboard-straits .esp-card-arrow { line-height: 36px; }
+  .req-dasboard-straits .card-incident:hover .ssp-btn-icon.btn-report-icon,
+  .req-dasboard-straits .card-incident:focus .ssp-btn-icon.btn-report-icon { width: 30px; height: 30px; }
+  .req-dasboard-straits .esp-card-title { font-size: 15px; margin: 0 0 3px 0; }
+  .req-dasboard-straits .esp-card-desc { font-size: 12px; min-height: 0; margin: 0 0 8px 0; }
+  .req-dasboard-straits .esp-card-cta { font-size: 11px; padding: 6px 11px; }
+}
+</style>
