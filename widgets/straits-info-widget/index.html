@@ -30,7 +30,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 18px;
+      padding: 11px 18px;
       background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
     }
@@ -157,83 +157,52 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Responsive 4-Card Grid */
-    .cards-grid {
+    /* Unified Combined Window: World Clocks (Left) + Batu Kawan Weather (Right) */
+    .combined-body {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding: 14px 16px 16px 16px;
-      background: #f8fafc;
-    }
-
-    @media (max-width: 980px) {
-      .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 520px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-        padding: 12px;
-      }
-      .widget-header {
-        padding: 11px 14px;
-      }
-      .current-date-wrap {
-        font-size: 13px;
-      }
-    }
-
-    .info-card {
+      grid-template-columns: 330px minmax(0, 1fr);
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 15px;
+    }
+
+    /* Left Pane: Combined Malaysia + USA (New Jersey) Clocks */
+    .clocks-pane {
+      background: linear-gradient(160deg, #0f172a 0%, #17253d 100%);
+      color: #ffffff;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 134px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      justify-content: center;
+      gap: 12px;
+      border-right: 1px solid #e2e8f0;
     }
 
-    .info-card:hover {
-      border-color: #f59e0b;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    .clock-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    /* Featured HQ Card (Malaysia) */
-    .info-card.card-hq {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border-color: #0f172a;
-      color: #ffffff;
+    .clock-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      width: 100%;
     }
 
-    .info-card.card-hq:hover {
-      border-color: #feaa14;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
-    }
-
-    .card-top {
+    .clock-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
     }
 
-    .loc-title {
-      display: flex;
+    .loc-label {
+      display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.35px;
-      color: #334155;
-    }
-
-    .card-hq .loc-title {
       color: #e2e8f0;
     }
 
@@ -243,14 +212,14 @@
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 5px;
-      background: #0f172a;
-      color: #feaa14;
+      background: #feaa14;
+      color: #0f172a;
       letter-spacing: 0.4px;
     }
 
-    .card-hq .country-tag {
-      background: #feaa14;
-      color: #0f172a;
+    .country-tag.tag-us {
+      background: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
     }
 
     .pill-chip {
@@ -259,82 +228,64 @@
       padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
+      background: rgba(254, 170, 20, 0.18);
+      color: #feaa14;
+      border: 1px solid rgba(254, 170, 20, 0.4);
     }
 
     .pill-chip.night {
-      background: #e2e8f0;
-      color: #334155;
-      border-color: #cbd5e1;
-    }
-
-    .card-hq .pill-chip {
-      background: rgba(254, 170, 20, 0.18);
-      color: #feaa14;
-      border-color: rgba(254, 170, 20, 0.4);
-    }
-
-    .card-hq .pill-chip.night {
-      background: rgba(148, 163, 184, 0.2);
+      background: rgba(148, 163, 184, 0.18);
       color: #cbd5e1;
       border-color: rgba(148, 163, 184, 0.35);
     }
 
-    /* Clock Display */
-    .clock-time {
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-      color: #0f172a;
-      margin-bottom: 6px;
+    .clock-main-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .card-hq .clock-time {
+    .clock-time {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
       color: #feaa14;
     }
 
+    .clock-time.us-time {
+      color: #ffffff;
+    }
+
     .clock-sec {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       opacity: 0.72;
-      margin-left: 2px;
+      margin-left: 1px;
     }
 
     .clock-ampm {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       margin-left: 4px;
       opacity: 0.88;
     }
 
-    .card-meta {
+    .clock-sub {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 11.5px;
-      color: #64748b;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
-      flex-wrap: wrap;
-    }
-
-    .card-hq .card-meta {
+      gap: 8px;
+      font-size: 11px;
       color: #94a3b8;
-      border-top-color: rgba(255, 255, 255, 0.12);
     }
 
-    .meta-strong {
+    .clock-sub strong {
+      color: #f1f5f9;
       font-weight: 700;
-      color: #334155;
-    }
-
-    .card-hq .meta-strong {
-      color: #f8fafc;
     }
 
     .offset-badge {
@@ -342,56 +293,40 @@
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 5px;
-      background: #f1f5f9;
-      color: #475569;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      margin-left: 4px;
     }
 
-    /* Weather Cards */
-    .weather-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .weather-temp-col {
+    /* Right Pane: Unified Batu Kawan Local Weather (Now + Next 3h, 6h, 12h, 24h) */
+    .weather-pane {
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
     }
 
-    .temp-primary {
-      font-size: 27px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #0f172a;
-      font-variant-numeric: tabular-nums;
+    .weather-now-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid #eef2f7;
     }
 
-    .temp-range {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.15;
-      color: #0f172a;
-      font-variant-numeric: tabular-nums;
+    .now-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .temp-range .low {
-      color: #64748b;
-      font-weight: 700;
-      font-size: 17px;
-    }
-
-    .weather-cond {
-      font-size: 12px;
-      font-weight: 600;
-      color: #475569;
-      margin-top: 3px;
-    }
-
-    .weather-icon-box {
-      width: 46px;
-      height: 46px;
+    .now-icon-box {
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -401,50 +336,184 @@
       flex-shrink: 0;
     }
 
-    .weather-icon-box svg {
-      width: 28px;
-      height: 28px;
+    .now-icon-box svg {
+      width: 30px;
+      height: 30px;
     }
 
-    .weather-stats {
+    .now-meta-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 11px;
-      color: #475569;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
+      gap: 7px;
+      margin-bottom: 2px;
+    }
+
+    .now-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #0f172a;
+      color: #feaa14;
+    }
+
+    .now-loc {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .now-reading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .stat-item {
+    .now-temp {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .now-cond {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .now-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
+      font-size: 11px;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 5px 9px;
       white-space: nowrap;
     }
 
-    .stat-item strong {
+    .stat-pill strong {
       color: #0f172a;
       font-weight: 700;
     }
 
-    .weather-error {
-      font-size: 12px;
-      color: #b45309;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 6px;
+    /* 4 Horizon Forecast Slots: Next 3h, 6h, 12h, 24h */
+    .horizon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .horizon-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .horizon-card:hover {
+      border-color: #f59e0b;
+      background: #fffdf5;
+    }
+
+    .hz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .hz-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+    }
+
+    .hz-time {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .hz-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hz-temp {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hz-icon {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hz-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .hz-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10.5px;
+      color: #475569;
+    }
+
+    .hz-cond {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .hz-rain {
+      font-weight: 700;
+      color: #0369a1;
+      white-space: nowrap;
     }
 
     .weather-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 16px 8px 16px;
+      padding: 6px 18px 8px 18px;
       background: #f8fafc;
       border-top: 1px solid #eef2f7;
       font-size: 10.5px;
@@ -452,11 +521,59 @@
       flex-wrap: wrap;
       gap: 6px;
     }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .combined-body {
+        grid-template-columns: 1fr;
+      }
+      .clocks-pane {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 16px;
+        border-right: 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .clock-row {
+        flex: 1;
+      }
+      .clock-divider {
+        width: 1px;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .widget-header {
+        padding: 10px 14px;
+      }
+      .current-date-wrap {
+        font-size: 13px;
+      }
+      .clocks-pane {
+        flex-direction: column;
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .clock-divider {
+        width: 100%;
+        height: 1px;
+      }
+      .weather-pane {
+        padding: 12px 14px;
+      }
+      .horizon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .weather-footer {
+        padding: 6px 14px 8px 14px;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="widget-shell" id="straitsWidget">
-    <!-- Top Bar: Current Date + Format Toggle + Weather Refresh -->
+    <!-- Top Header: Current Date + Controls -->
     <div class="widget-header">
       <div class="header-left">
         <span class="brand-dot"><span class="live-pulse"></span> Straits Live</span>
@@ -477,77 +594,93 @@
       </div>
     </div>
 
-    <!-- Main 4-Card Responsive Grid -->
-    <div class="cards-grid">
-      <!-- 1. Malaysia Clock (HQ) -->
-      <div class="info-card card-hq">
-        <div class="card-top">
-          <div class="loc-title"><span class="country-tag">MY</span> Malaysia · Batu Kawan</div>
-          <span class="pill-chip" id="myDayNight">Day</span>
-        </div>
-        <div class="clock-time" id="myClock">--:--<span class="clock-sec">--</span></div>
-        <div class="card-meta">
-          <span class="meta-strong" id="myDate">--</span>
-          <span>MYT · UTC+8</span>
-        </div>
-      </div>
-
-      <!-- 2. USA (New Jersey) Clock -->
-      <div class="info-card">
-        <div class="card-top">
-          <div class="loc-title"><span class="country-tag">US</span> USA · New Jersey</div>
-          <span class="pill-chip" id="njDayNight">Night</span>
-        </div>
-        <div class="clock-time" id="njClock">--:--<span class="clock-sec">--</span></div>
-        <div class="card-meta">
-          <span class="meta-strong" id="njDate">--</span>
-          <span><span id="njTz">EST</span> <span class="offset-badge" id="njOffset">-13h</span></span>
-        </div>
-      </div>
-
-      <!-- 3. Batu Kawan Weather: Today -->
-      <div class="info-card">
-        <div class="card-top">
-          <div class="loc-title"><span class="country-tag">TODAY</span> Batu Kawan Weather</div>
-          <span class="pill-chip" id="todayBadge">Live</span>
-        </div>
-        <div class="weather-main" id="todayBody">
-          <div class="weather-temp-col">
-            <div class="temp-primary" id="todayTemp">--°C</div>
-            <div class="weather-cond" id="todayCond">Fetching live weather...</div>
+    <!-- Combined Window: Clocks (Malaysia & USA NJ) + Batu Kawan Local Weather -->
+    <div class="combined-body">
+      <!-- Left: World Clocks -->
+      <div class="clocks-pane">
+        <div class="clock-row">
+          <div class="clock-head">
+            <span class="loc-label"><span class="country-tag">MY</span> Malaysia · Batu Kawan</span>
+            <span class="pill-chip" id="myDayNight">Daytime</span>
           </div>
-          <div class="weather-icon-box" id="todayIcon" aria-hidden="true"></div>
+          <div class="clock-main-line">
+            <div class="clock-time" id="myClock">--:--<span class="clock-sec">--</span></div>
+          </div>
+          <div class="clock-sub">
+            <strong id="myDate">--</strong>
+            <span>MYT · UTC+8</span>
+          </div>
         </div>
-        <div class="weather-stats">
-          <span class="stat-item">H/L <strong id="todayHL">--° / --°</strong></span>
-          <span class="stat-item">Rain <strong id="todayRain">--%</strong></span>
-          <span class="stat-item">RH <strong id="todayHum">--%</strong></span>
+
+        <div class="clock-divider"></div>
+
+        <div class="clock-row">
+          <div class="clock-head">
+            <span class="loc-label"><span class="country-tag tag-us">US</span> USA · New Jersey</span>
+            <span class="pill-chip night" id="njDayNight">Night</span>
+          </div>
+          <div class="clock-main-line">
+            <div class="clock-time us-time" id="njClock">--:--<span class="clock-sec">--</span></div>
+          </div>
+          <div class="clock-sub">
+            <strong id="njDate">--</strong>
+            <span><span id="njTz">EST · UTC-5</span><span class="offset-badge" id="njOffset">-13h</span></span>
+          </div>
         </div>
       </div>
 
-      <!-- 4. Batu Kawan Weather: Tomorrow -->
-      <div class="info-card">
-        <div class="card-top">
-          <div class="loc-title"><span class="country-tag">NEXT</span> Batu Kawan · Tomorrow</div>
-          <span class="pill-chip night" id="tmrwDateBadge">--</span>
-        </div>
-        <div class="weather-main" id="tmrwBody">
-          <div class="weather-temp-col">
-            <div class="temp-range" id="tmrwRange">--° <span class="low">/ --°</span></div>
-            <div class="weather-cond" id="tmrwCond">Loading forecast...</div>
+      <!-- Right: Batu Kawan Weather (Now + Next 3h, 6h, 12h, 24h) -->
+      <div class="weather-pane">
+        <!-- Now (Current Weather) -->
+        <div class="weather-now-bar">
+          <div class="now-left">
+            <div class="now-icon-box" id="nowIcon" aria-hidden="true"></div>
+            <div>
+              <div class="now-meta-top">
+                <span class="now-tag">NOW</span>
+                <span class="now-loc">Batu Kawan · Current Weather</span>
+              </div>
+              <div class="now-reading">
+                <span class="now-temp" id="nowTemp">--°C</span>
+                <span class="now-cond" id="nowCond">Fetching live weather...</span>
+              </div>
+            </div>
           </div>
-          <div class="weather-icon-box" id="tmrwIcon" aria-hidden="true"></div>
+          <div class="now-stats">
+            <span class="stat-pill">Humidity <strong id="nowHum">--%</strong></span>
+            <span class="stat-pill">Wind <strong id="nowWind">-- km/h</strong></span>
+            <span class="stat-pill">Rain <strong id="nowRain">--%</strong></span>
+          </div>
         </div>
-        <div class="weather-stats">
-          <span class="stat-item">Rain <strong id="tmrwRain">--%</strong></span>
-          <span class="stat-item">Wind <strong id="tmrwWind">-- km/h</strong></span>
-          <span class="stat-item">UV <strong id="tmrwUv">--</strong></span>
+
+        <!-- Next 3h / 6h / 12h / 24h Forecast Strip -->
+        <div class="horizon-grid">
+          <div class="horizon-card" id="slot3h">
+            <div class="hz-top"><span class="hz-label">Next 3 Hrs</span><span class="hz-time" id="t3h">--</span></div>
+            <div class="hz-mid"><span class="hz-temp" id="temp3h">--°C</span><span class="hz-icon" id="icon3h"></span></div>
+            <div class="hz-bot"><span class="hz-cond" id="cond3h">Loading...</span><span class="hz-rain" id="rain3h">--%</span></div>
+          </div>
+          <div class="horizon-card" id="slot6h">
+            <div class="hz-top"><span class="hz-label">Next 6 Hrs</span><span class="hz-time" id="t6h">--</span></div>
+            <div class="hz-mid"><span class="hz-temp" id="temp6h">--°C</span><span class="hz-icon" id="icon6h"></span></div>
+            <div class="hz-bot"><span class="hz-cond" id="cond6h">Loading...</span><span class="hz-rain" id="rain6h">--%</span></div>
+          </div>
+          <div class="horizon-card" id="slot12h">
+            <div class="hz-top"><span class="hz-label">Next 12 Hrs</span><span class="hz-time" id="t12h">--</span></div>
+            <div class="hz-mid"><span class="hz-temp" id="temp12h">--°C</span><span class="hz-icon" id="icon12h"></span></div>
+            <div class="hz-bot"><span class="hz-cond" id="cond12h">Loading...</span><span class="hz-rain" id="rain12h">--%</span></div>
+          </div>
+          <div class="horizon-card" id="slot24h">
+            <div class="hz-top"><span class="hz-label">Next 24 Hrs</span><span class="hz-time" id="t24h">--</span></div>
+            <div class="hz-mid"><span class="hz-temp" id="temp24h">--°C</span><span class="hz-icon" id="icon24h"></span></div>
+            <div class="hz-bot"><span class="hz-cond" id="cond24h">Loading...</span><span class="hz-rain" id="rain24h">--%</span></div>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="weather-footer">
-      <span>Location: Batu Kawan, Penang (5.26°N, 100.44°E) · Auto-DST enabled for New Jersey</span>
+      <span>Batu Kawan, Penang (5.26°N, 100.44°E) · Auto-DST enabled for USA (New Jersey)</span>
       <span id="weatherUpdated">Weather synced: --</span>
     </div>
   </div>
@@ -555,14 +688,15 @@
   <script>
     (function () {
       var use24h = false;
+      var lastWeatherData = null;
 
-      // Exact Batu Kawan Industrial Park, Penang coordinates
+      // Exact Batu Kawan Industrial Park, Penang coordinates (forecast_days=3 safely covers +24h at any hour)
       var WEATHER_URL =
         "https://api.open-meteo.com/v1/forecast" +
         "?latitude=5.2575&longitude=100.4368" +
         "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m" +
-        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,uv_index_max" +
-        "&timezone=Asia%2FKuala_Lumpur&forecast_days=2";
+        "&hourly=temperature_2m,precipitation_probability,weather_code,is_day,wind_speed_10m" +
+        "&timezone=Asia%2FKuala_Lumpur&forecast_days=3";
 
       var btn12h = document.getElementById("btn12h");
       var btn24h = document.getElementById("btn24h");
@@ -573,6 +707,7 @@
         btn12h.classList.add("active");
         btn24h.classList.remove("active");
         updateClocks();
+        if (lastWeatherData) renderWeather(lastWeatherData);
       });
 
       btn24h.addEventListener("click", function () {
@@ -580,6 +715,7 @@
         btn24h.classList.add("active");
         btn12h.classList.remove("active");
         updateClocks();
+        if (lastWeatherData) renderWeather(lastWeatherData);
       });
 
       btnRefresh.addEventListener("click", function () {
@@ -652,7 +788,6 @@
       function updateClocks() {
         var now = new Date();
 
-        // Header full current date (Malaysia HQ)
         var fullDate = new Intl.DateTimeFormat("en-GB", {
           timeZone: "Asia/Kuala_Lumpur",
           weekday: "long",
@@ -662,31 +797,29 @@
         }).format(now);
         document.getElementById("headerDate").textContent = fullDate;
 
-        // Malaysia (Batu Kawan)
+        // Malaysia (Batu Kawan HQ)
         var myParts = getParts(now, "Asia/Kuala_Lumpur", !use24h);
         document.getElementById("myClock").innerHTML = renderClockHtml(myParts, use24h);
-        var myShortDate = new Intl.DateTimeFormat("en-GB", {
+        document.getElementById("myDate").textContent = new Intl.DateTimeFormat("en-GB", {
           timeZone: "Asia/Kuala_Lumpur",
           weekday: "short",
           day: "numeric",
           month: "short"
         }).format(now);
-        document.getElementById("myDate").textContent = myShortDate;
         setDayNight(document.getElementById("myDayNight"), getHour24(now, "Asia/Kuala_Lumpur"));
 
         // USA (New Jersey — America/New_York auto-handles EST/EDT DST)
         var njParts = getParts(now, "America/New_York", !use24h);
         document.getElementById("njClock").innerHTML = renderClockHtml(njParts, use24h);
-        var njShortDate = new Intl.DateTimeFormat("en-GB", {
+        document.getElementById("njDate").textContent = new Intl.DateTimeFormat("en-GB", {
           timeZone: "America/New_York",
           weekday: "short",
           day: "numeric",
           month: "short"
         }).format(now);
-        document.getElementById("njDate").textContent = njShortDate;
         setDayNight(document.getElementById("njDayNight"), getHour24(now, "America/New_York"));
 
-        var njTzShort = getTzShort(now, "America/New_York"); // EST or EDT
+        var njTzShort = getTzShort(now, "America/New_York");
         var njOffMin = getOffsetMinutes(now, "America/New_York");
         var myOffMin = getOffsetMinutes(now, "Asia/Kuala_Lumpur");
         var diffHrs = Math.round((njOffMin - myOffMin) / 60);
@@ -695,20 +828,19 @@
         document.getElementById("njOffset").textContent = (diffHrs >= 0 ? "+" : "") + diffHrs + "h";
       }
 
-      // WMO Weather Code -> Label + Clean Custom SVG Icon
       function wmoInfo(code, isDay) {
         var day = isDay !== 0;
         if (code === 0) return { label: day ? "Clear Sky" : "Clear Night", icon: day ? "sun" : "moon" };
         if (code === 1) return { label: "Mainly Clear", icon: day ? "sun" : "moon" };
-        if (code === 2) return { label: "Partly Cloudy", icon: "partly" };
+        if (code === 2) return { label: "Partly Cloudy", icon: day ? "partly" : "moon-cloud" };
         if (code === 3) return { label: "Overcast", icon: "cloud" };
-        if (code === 45 || code === 48) return { label: "Misty / Foggy", icon: "cloud" };
+        if (code === 45 || code === 48) return { label: "Misty", icon: "cloud" };
         if (code >= 51 && code <= 57) return { label: "Light Drizzle", icon: "rain" };
         if (code === 61 || code === 80) return { label: "Light Rain", icon: "rain" };
         if (code === 63 || code === 81) return { label: "Moderate Rain", icon: "rain" };
-        if (code === 65 || code === 82) return { label: "Heavy Rain", icon: "heavy-rain" };
+        if (code === 65 || code === 82) return { label: "Heavy Rain", icon: "rain" };
         if (code >= 95) return { label: "Thunderstorm", icon: "storm" };
-        return { label: "Cloudy", icon: "partly" };
+        return { label: "Cloudy", icon: "cloud" };
       }
 
       function weatherSvg(type) {
@@ -716,7 +848,10 @@
           return '<svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" fill="#feaa14"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>';
         }
         if (type === "moon") {
-          return '<svg viewBox="0 0 24 24" fill="#0f172a" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+          return '<svg viewBox="0 0 24 24" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        }
+        if (type === "moon-cloud") {
+          return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 5.2A4.5 4.5 0 0 0 7.2 10a4.5 4.5 0 0 0 5.3-4.8z" fill="#334155" stroke="#0f172a"/><path d="M8 19h9a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.8 12.5 3.25 3.25 0 0 0 8 19z" fill="#cbd5e1" stroke="#0f172a"/></svg>';
         }
         if (type === "partly") {
           return '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="9" r="3.5" fill="#feaa14" stroke="#d97706"/><path d="M8 19h9a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.8 12.5 3.25 3.25 0 0 0 8 19z" fill="#e2e8f0" stroke="#0f172a"/></svg>';
@@ -724,22 +859,78 @@
         if (type === "cloud") {
           return '<svg viewBox="0 0 24 24" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.4 8.6 4 4 0 0 0 6.5 19z"/></svg>';
         }
-        if (type === "rain" || type === "heavy-rain") {
+        if (type === "rain") {
           return '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15h11.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.2 6.5 3.5 3.5 0 0 0 6 15z" fill="#cbd5e1" stroke="#0f172a"/><line x1="8" y1="18.5" x2="7" y2="21" stroke="#0284c7"/><line x1="12.5" y1="18.5" x2="11.5" y2="21" stroke="#0284c7"/><line x1="17" y1="18.5" x2="16" y2="21" stroke="#0284c7"/></svg>';
         }
-        // storm
         return '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5h11.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.2 6 3.5 3.5 0 0 0 6 14.5z" fill="#94a3b8" stroke="#0f172a"/><polygon points="13 14 9.5 19 12.2 19 11 22.5 15.5 17 12.8 17 13 14" fill="#feaa14" stroke="#b45309" stroke-width="1.3"/></svg>';
       }
 
-      function formatIsoDay(isoDateStr) {
-        var parts = isoDateStr.split("-");
-        var dt = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0));
-        return new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Kuala_Lumpur",
-          weekday: "short",
-          day: "numeric",
-          month: "short"
-        }).format(dt);
+      // Format hourly ISO string ("YYYY-MM-DDTHH:00") in 12H or 24H, adding weekday for +24h
+      function formatSlotTime(isoHourStr, includeDay) {
+        var hh = parseInt(isoHourStr.slice(11, 13), 10);
+        var timeText;
+        if (use24h) {
+          timeText = (hh < 10 ? "0" : "") + hh + ":00";
+        } else {
+          var suffix = hh >= 12 ? "PM" : "AM";
+          var h12 = hh % 12;
+          if (h12 === 0) h12 = 12;
+          timeText = h12 + " " + suffix;
+        }
+        if (includeDay) {
+          var dParts = isoHourStr.slice(0, 10).split("-");
+          var dt = new Date(Date.UTC(parseInt(dParts[0], 10), parseInt(dParts[1], 10) - 1, parseInt(dParts[2], 10), 12, 0, 0));
+          var wk = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kuala_Lumpur", weekday: "short" }).format(dt);
+          return wk + " " + timeText;
+        }
+        return timeText;
+      }
+
+      function renderWeather(data) {
+        var cur = data.current;
+        var hr = data.hourly;
+
+        // Find exact current hour index in hourly.time ("YYYY-MM-DDTHH:00")
+        var curKey = cur.time.slice(0, 13) + ":00";
+        var nowIdx = hr.time.indexOf(curKey);
+        if (nowIdx < 0) {
+          // Fallback: find last hourly timestamp <= cur.time
+          nowIdx = 0;
+          for (var i = 0; i < hr.time.length; i++) {
+            if (hr.time[i] <= cur.time) nowIdx = i;
+          }
+        }
+
+        // NOW (Current Weather)
+        var nowInfo = wmoInfo(cur.weather_code, cur.is_day);
+        document.getElementById("nowTemp").textContent = Math.round(cur.temperature_2m) + "°C";
+        document.getElementById("nowCond").textContent = nowInfo.label + " · Feels " + Math.round(cur.apparent_temperature) + "°C";
+        document.getElementById("nowIcon").innerHTML = weatherSvg(nowInfo.icon);
+        document.getElementById("nowHum").textContent = Math.round(cur.relative_humidity_2m) + "%";
+        document.getElementById("nowWind").textContent = Math.round(cur.wind_speed_10m) + " km/h";
+        var curRainProb = hr.precipitation_probability && hr.precipitation_probability[nowIdx] != null
+          ? hr.precipitation_probability[nowIdx]
+          : 0;
+        document.getElementById("nowRain").textContent = curRainProb + "%";
+
+        // Next 3h, 6h, 12h, 24h forecast horizons
+        var horizons = [
+          { off: 3,  key: "3h",  day: false },
+          { off: 6,  key: "6h",  day: false },
+          { off: 12, key: "12h", day: false },
+          { off: 24, key: "24h", day: true  }
+        ];
+
+        horizons.forEach(function (hz) {
+          var idx = Math.min(nowIdx + hz.off, hr.time.length - 1);
+          var info = wmoInfo(hr.weather_code[idx], hr.is_day[idx]);
+          var prob = hr.precipitation_probability[idx] != null ? hr.precipitation_probability[idx] : 0;
+          document.getElementById("t" + hz.key).textContent = formatSlotTime(hr.time[idx], hz.day);
+          document.getElementById("temp" + hz.key).textContent = Math.round(hr.temperature_2m[idx]) + "°C";
+          document.getElementById("icon" + hz.key).innerHTML = weatherSvg(info.icon);
+          document.getElementById("cond" + hz.key).textContent = info.label;
+          document.getElementById("rain" + hz.key).textContent = "Rain " + prob + "%";
+        });
       }
 
       function fetchWeather(manual) {
@@ -750,29 +941,8 @@
             return res.json();
           })
           .then(function (data) {
-            var cur = data.current;
-            var daily = data.daily;
-
-            // Today (index 0)
-            var tInfo = wmoInfo(cur.weather_code, cur.is_day);
-            document.getElementById("todayTemp").textContent = Math.round(cur.temperature_2m) + "°C";
-            document.getElementById("todayCond").textContent = tInfo.label + " · Feels " + Math.round(cur.apparent_temperature) + "°C";
-            document.getElementById("todayIcon").innerHTML = weatherSvg(tInfo.icon);
-            document.getElementById("todayHL").textContent = Math.round(daily.temperature_2m_max[0]) + "° / " + Math.round(daily.temperature_2m_min[0]) + "°";
-            document.getElementById("todayRain").textContent = (daily.precipitation_probability_max[0] != null ? daily.precipitation_probability_max[0] : 0) + "%";
-            document.getElementById("todayHum").textContent = Math.round(cur.relative_humidity_2m) + "%";
-            document.getElementById("todayBadge").textContent = Math.round(cur.wind_speed_10m) + " km/h";
-
-            // Tomorrow (index 1)
-            var nInfo = wmoInfo(daily.weather_code[1], 1);
-            document.getElementById("tmrwDateBadge").textContent = formatIsoDay(daily.time[1]);
-            document.getElementById("tmrwRange").innerHTML = Math.round(daily.temperature_2m_max[1]) + '° <span class="low">/ ' + Math.round(daily.temperature_2m_min[1]) + "°</span>";
-            document.getElementById("tmrwCond").textContent = nInfo.label;
-            document.getElementById("tmrwIcon").innerHTML = weatherSvg(nInfo.icon);
-            document.getElementById("tmrwRain").textContent = (daily.precipitation_probability_max[1] != null ? daily.precipitation_probability_max[1] : 0) + "%";
-            document.getElementById("tmrwWind").textContent = Math.round(daily.wind_speed_10m_max[1]) + " km/h";
-            document.getElementById("tmrwUv").textContent = daily.uv_index_max[1] != null ? daily.uv_index_max[1].toFixed(1) : "--";
-
+            lastWeatherData = data;
+            renderWeather(data);
             var syncTime = new Intl.DateTimeFormat("en-US", {
               timeZone: "Asia/Kuala_Lumpur",
               hour: "2-digit",
@@ -782,8 +952,10 @@
             document.getElementById("weatherUpdated").textContent = "Weather synced: " + syncTime + " MYT (Open-Meteo)";
           })
           .catch(function () {
-            document.getElementById("todayCond").textContent = "Weather unavailable — click Refresh";
-            document.getElementById("tmrwCond").textContent = "Check network access to open-meteo.com";
+            document.getElementById("nowCond").textContent = "Weather unavailable — click Refresh";
+            ["3h", "6h", "12h", "24h"].forEach(function (k) {
+              document.getElementById("cond" + k).textContent = "Offline";
+            });
             document.getElementById("weatherUpdated").textContent = "Weather sync failed";
           })
           .finally(function () {
@@ -791,11 +963,9 @@
           });
       }
 
-      // Initialize clocks immediately + tick every second
       updateClocks();
       setInterval(updateClocks, 1000);
 
-      // Fetch live Batu Kawan weather immediately + refresh every 30 min
       fetchWeather(false);
       setInterval(function () { fetchWeather(false); }, 30 * 60 * 1000);
     })();
