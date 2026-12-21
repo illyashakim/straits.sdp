@@ -1,5 +1,5 @@
 {
-  "_instructions": "All 13 itdesk SDPOD Banner Gallery URLs mapped and active in it-service-portal-v2-sdpod-gallery.html.",
+  "_instructions": "13/14 itdesk SDPOD Banner Gallery URLs are mapped. Upload assets/shared/card-actions-sprite.png (7.1 KB) and paste its URL for YOUR_SDPOD_CARD_ACTIONS_SPRITE_URL, then run: python scripts/apply_sdpod_urls.py it",
   "template": "it-service-portal/it-service-portal-v2-sdpod-gallery.html",
   "output": "it-service-portal/it-service-portal-v2-sdpod-gallery-ready.html",
   "urls": {
@@ -7,6 +7,7 @@
     "YOUR_SDPOD_TICKET_ICON_URL": "/app/itdesk/api/v3/ssp_background_images/153861000020791015/_images/14673009",
     "YOUR_SDPOD_HALO_PULSE_URL": "/app/itdesk/api/v3/ssp_background_images/153861000020791016/_images/14673010",
     "YOUR_SDPOD_IT_ICONS_SPRITE_URL": "/app/itdesk/api/v3/ssp_background_images/153861000020791017/_images/14673011",
+    "YOUR_SDPOD_CARD_ACTIONS_SPRITE_URL": "YOUR_SDPOD_CARD_ACTIONS_SPRITE_URL",
     "YOUR_SDPOD_PTR_DATA_URL": "/app/itdesk/api/v3/ssp_background_images/153861000020791018/_images/14673012",
     "YOUR_SDPOD_PTR_TOP_URL": "/app/itdesk/api/v3/ssp_background_images/153861000020791025/_images/14673019",
     "YOUR_SDPOD_PTR_IAM_URL": "/app/itdesk/api/v3/ssp_background_images/153861000020791019/_images/14673013",
@@ -22,6 +23,7 @@
     "YOUR_SDPOD_TICKET_ICON_URL": "assets/shared/ticket-icon.png",
     "YOUR_SDPOD_HALO_PULSE_URL": "assets/shared/halo-pulse.png",
     "YOUR_SDPOD_IT_ICONS_SPRITE_URL": "assets/icons/it/it-icons-sprite.png",
+    "YOUR_SDPOD_CARD_ACTIONS_SPRITE_URL": "assets/shared/card-actions-sprite.png",
     "YOUR_SDPOD_PTR_DATA_URL": "assets/pointers/ptr-air.png",
     "YOUR_SDPOD_PTR_TOP_URL": "assets/pointers/ptr-permit.png (shared by Email & Hardware)",
     "YOUR_SDPOD_PTR_IAM_URL": "assets/pointers/ptr-general.png",

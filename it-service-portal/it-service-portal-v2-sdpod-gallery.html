@@ -100,7 +100,7 @@
                         </span>
                         <span click-action="load-incident-templates-popup" class="itsp-card-arrow">&rarr;</span>
                     </span>
-                    <span click-action="load-incident-templates-popup" class="itsp-card-title">Log Incident</span>
+                    <span click-action="load-incident-templates-popup" class="itsp-card-title">Report Incident</span>
                     <span click-action="load-incident-templates-popup" class="itsp-card-desc">Report an IT issue, outage, or technical fault for immediate support.</span>
                     <span click-action="load-incident-templates-popup" class="itsp-card-cta">Log Incident &rarr;</span>
                 </button>
@@ -113,7 +113,7 @@
                     </span>
                     <span click-action="load-service-templates-popup" class="itsp-card-title">New Request</span>
                     <span click-action="load-service-templates-popup" class="itsp-card-desc">Request hardware, software, access rights, or workspace services.</span>
-                    <span click-action="load-service-templates-popup" class="itsp-card-cta">New Request &rarr;</span>
+                    <span click-action="load-service-templates-popup" class="itsp-card-cta">Create Request &rarr;</span>
                 </button>
                 <button click-action="view solutions" class="itsp-action-card card-solution">
                     <span click-action="view solutions" class="itsp-card-top">
@@ -122,7 +122,7 @@
                         </span>
                         <span click-action="view solutions" class="itsp-card-arrow">&rarr;</span>
                     </span>
-                    <span click-action="view solutions" class="itsp-card-title">Find Solution</span>
+                    <span click-action="view solutions" class="itsp-card-title">Knowledge Base</span>
                     <span click-action="view solutions" class="itsp-card-desc">Browse troubleshooting guides, FAQs, and IT knowledge articles.</span>
                     <span click-action="view solutions" class="itsp-card-cta">Find Solution &rarr;</span>
                 </button>
@@ -135,13 +135,18 @@
 </div>
 
 <style>
-/* 100% SDPOD Gallery Self-Hosted Image Paths (itdesk live URLs mapped) */
+/* ============================================================================
+   100% SDPOD Gallery Self-Hosted Image Paths (13/14 itdesk URLs mapped!)
+   Upload 1 new file: assets/shared/card-actions-sprite.png -> replace
+   YOUR_SDPOD_CARD_ACTIONS_SPRITE_URL below (or in config/it-sdpod-urls.json).
+   ============================================================================ */
 .req-dasboard-straits { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791014/_images/14673008); }
 .req-dasboard-straits .ssp-btn-icon.btn-report-icon { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791015/_images/14673009); }
 .req-dasboard-straits .campus-halo-ring { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791016/_images/14673010); }
-.req-dasboard-straits .campus-tag-icon,
+.req-dasboard-straits .campus-tag-icon { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791017/_images/14673011); }
+/* Upload assets/shared/card-actions-sprite.png (7.1 KB) into itdesk Gallery and paste URL here: */
 .req-dasboard-straits .ssp-btn-icon.btn-request-icon,
-.req-dasboard-straits .ssp-btn-icon.btn-solution-icon { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791017/_images/14673011); }
+.req-dasboard-straits .ssp-btn-icon.btn-solution-icon { background-image: url(YOUR_SDPOD_CARD_ACTIONS_SPRITE_URL); }
 .req-dasboard-straits .tag-elbow.ptr-data  { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791018/_images/14673012); }
 .req-dasboard-straits .tag-elbow.ptr-top   { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791025/_images/14673019); }
 .req-dasboard-straits .tag-elbow.ptr-iam   { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791019/_images/14673013); }
@@ -560,29 +565,29 @@
   height: 46px;
 }
 
-/* Card 2 (New Request) & Card 3 (Find Solution): crisp monochrome sprite tiles (gold-on-navy -> navy-on-gold on hover, zero extra uploads!) */
+/* Card 2 (New Request: Request Form+Plus) & Card 3 (Knowledge Base: Library Bookshelf) via card-actions-sprite.png (128x128 -> 44x44) */
 .req-dasboard-straits .ssp-btn-icon.btn-request-icon {
   width: 22px;
   height: 22px;
-  background-size: 220px 44px;
-  background-position: -176px -22px;
+  background-size: 44px 44px;
+  background-position: 0px 0px;
 }
 
 .req-dasboard-straits .card-request:hover .ssp-btn-icon.btn-request-icon,
 .req-dasboard-straits .card-request:focus .ssp-btn-icon.btn-request-icon {
-  background-position: -176px 0px;
+  background-position: 0px -22px;
 }
 
 .req-dasboard-straits .ssp-btn-icon.btn-solution-icon {
   width: 22px;
   height: 22px;
-  background-size: 220px 44px;
-  background-position: -198px -22px;
+  background-size: 44px 44px;
+  background-position: -22px 0px;
 }
 
 .req-dasboard-straits .card-solution:hover .ssp-btn-icon.btn-solution-icon,
 .req-dasboard-straits .card-solution:focus .ssp-btn-icon.btn-solution-icon {
-  background-position: -198px 0px;
+  background-position: -22px -22px;
 }
 
 .req-dasboard-straits .itsp-card-arrow {
