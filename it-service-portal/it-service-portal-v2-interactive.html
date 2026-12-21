@@ -1,7 +1,6 @@
 <div class="req-dasboard-scroll-wrap">
 <div class="req-dasboard-maincontainer req-dasboard-straits">
     <div class="dashboard-portal-layout">
-        <!-- Fixed right-pinned 576x470 campus frame keeps all 10 dynamic pointers locked onto Block D across every screen size -->
         <div class="dashboard-portal-right-visual">
             <div class="campus-tag-grid">
                 <div class="campus-row campus-r1">
@@ -91,19 +90,43 @@
             </div>
 
             <h4 class="sub-content">IT SERVICE PORTAL</h4>
-            <p class="itsp-tagline">Log an IT support ticket, access request, or technical incident directly with our team.</p>
+            <p class="itsp-tagline">Log an IT incident, submit a new service request, or browse knowledge solutions.</p>
 
             <div class="ssp-button-list">
-                <button click-action="load-incident-templates-popup" class="itsp-report-card">
+                <button click-action="load-incident-templates-popup" class="itsp-action-card card-incident">
                     <span click-action="load-incident-templates-popup" class="itsp-card-top">
                         <span click-action="load-incident-templates-popup" class="itsp-card-icon">
                             <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
                         </span>
-                        <span click-action="load-incident-templates-popup" class="itsp-card-cta">Log Ticket &rarr;</span>
+                        <span click-action="load-incident-templates-popup" class="itsp-card-arrow">&rarr;</span>
                     </span>
-                    <span click-action="load-incident-templates-popup" class="itsp-card-title">Request IT Assistance</span>
-                    <span click-action="load-incident-templates-popup" class="itsp-card-desc">Submit requests or incidents for data &amp; backup, email, hardware, identity &amp; access, IT security, MachineMetrics, network, printing, software, or general IT inquiry.</span>
+                    <span click-action="load-incident-templates-popup" class="itsp-card-title">Log Incident</span>
+                    <span click-action="load-incident-templates-popup" class="itsp-card-desc">Report an IT issue, outage, or technical fault for immediate support.</span>
+                    <span click-action="load-incident-templates-popup" class="itsp-card-cta">Log Incident &rarr;</span>
                 </button>
+                <button click-action="load-service-templates-popup" class="itsp-action-card card-request">
+                    <span click-action="load-service-templates-popup" class="itsp-card-top">
+                        <span click-action="load-service-templates-popup" class="itsp-card-icon">
+                            <span click-action="load-service-templates-popup" class="ssp-btn-icon btn-request-icon"></span>
+                        </span>
+                        <span click-action="load-service-templates-popup" class="itsp-card-arrow">&rarr;</span>
+                    </span>
+                    <span click-action="load-service-templates-popup" class="itsp-card-title">New Request</span>
+                    <span click-action="load-service-templates-popup" class="itsp-card-desc">Request hardware, software, access rights, or workspace services.</span>
+                    <span click-action="load-service-templates-popup" class="itsp-card-cta">New Request &rarr;</span>
+                </button>
+                <button click-action="view solutions" class="itsp-action-card card-solution">
+                    <span click-action="view solutions" class="itsp-card-top">
+                        <span click-action="view solutions" class="itsp-card-icon">
+                            <span click-action="view solutions" class="ssp-btn-icon btn-solution-icon"></span>
+                        </span>
+                        <span click-action="view solutions" class="itsp-card-arrow">&rarr;</span>
+                    </span>
+                    <span click-action="view solutions" class="itsp-card-title">Find Solution</span>
+                    <span click-action="view solutions" class="itsp-card-desc">Browse troubleshooting guides, FAQs, and IT knowledge articles.</span>
+                    <span click-action="view solutions" class="itsp-card-cta">Find Solution &rarr;</span>
+                </button>
+                <div class="dashboard-portal-clear"></div>
             </div>
         </div>
         <div class="dashboard-portal-clear"></div>
@@ -112,42 +135,26 @@
 </div>
 
 <style>
-/* ============================================================================
-   SDPOD GALLERY IMAGE PATHS (100% SELF-HOSTED — EDIT ONLY THESE 13 LINES)
-   Upload the 13 files from assets/ into SDPOD Banner Gallery, then paste each
-   /app/<instance>/api/v3/ssp_background_images/... path below — OR edit
-   config/it-sdpod-urls.json and run: python scripts/apply_sdpod_urls.py it
-   ============================================================================ */
-
-/* 1. Wallpaper: assets/wallpapers/straits-ortho-wallpaper.jpg */
-.req-dasboard-straits { background-image: url(YOUR_SDPOD_WALLPAPER_URL); }
-
-/* 2. Log Ticket Button Icon: assets/shared/ticket-icon.png */
-.req-dasboard-straits .ssp-btn-icon.btn-report-icon { background-image: url(YOUR_SDPOD_TICKET_ICON_URL); }
-
-/* 3. Animated Halo Ring (APNG): assets/shared/halo-pulse.png */
-.req-dasboard-straits .campus-halo-ring { background-image: url(YOUR_SDPOD_HALO_PULSE_URL); }
-
-/* 4. IT Icons Sprite Sheet (all 20 rest/hover icons in 1 file!): assets/icons/it/it-icons-sprite.png */
-.req-dasboard-straits .campus-tag-icon { background-image: url(YOUR_SDPOD_IT_ICONS_SPRITE_URL); }
-
-/* 5-13. Animated Block D Pointers (APNG): assets/pointers/ptr-*.png (ptr-top shared by Email & Hardware) */
-.req-dasboard-straits .tag-elbow.ptr-data  { background-image: url(YOUR_SDPOD_PTR_DATA_URL); }
-.req-dasboard-straits .tag-elbow.ptr-top   { background-image: url(YOUR_SDPOD_PTR_TOP_URL); }
-.req-dasboard-straits .tag-elbow.ptr-iam   { background-image: url(YOUR_SDPOD_PTR_IAM_URL); }
-.req-dasboard-straits .tag-elbow.ptr-mm    { background-image: url(YOUR_SDPOD_PTR_MACHINEMETRICS_URL); }
-.req-dasboard-straits .tag-elbow.ptr-sec   { background-image: url(YOUR_SDPOD_PTR_SECURITY_URL); }
-.req-dasboard-straits .tag-elbow.ptr-net   { background-image: url(YOUR_SDPOD_PTR_NETWORK_URL); }
-.req-dasboard-straits .tag-elbow.ptr-print { background-image: url(YOUR_SDPOD_PTR_PRINTING_URL); }
-.req-dasboard-straits .tag-elbow.ptr-soft  { background-image: url(YOUR_SDPOD_PTR_SOFTWARE_URL); }
-.req-dasboard-straits .tag-elbow.ptr-inq   { background-image: url(YOUR_SDPOD_PTR_INQUIRY_URL); }
-
-/* ========================= END IMAGE PATHS ================================== */
+/* 100% SDPOD Gallery Self-Hosted Image Paths (itdesk live URLs mapped) */
+.req-dasboard-straits { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791014/_images/14673008); }
+.req-dasboard-straits .ssp-btn-icon.btn-report-icon { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791015/_images/14673009); }
+.req-dasboard-straits .campus-halo-ring { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791016/_images/14673010); }
+.req-dasboard-straits .campus-tag-icon,
+.req-dasboard-straits .ssp-btn-icon.btn-request-icon,
+.req-dasboard-straits .ssp-btn-icon.btn-solution-icon { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791017/_images/14673011); }
+.req-dasboard-straits .tag-elbow.ptr-data  { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791018/_images/14673012); }
+.req-dasboard-straits .tag-elbow.ptr-top   { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791025/_images/14673019); }
+.req-dasboard-straits .tag-elbow.ptr-iam   { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791019/_images/14673013); }
+.req-dasboard-straits .tag-elbow.ptr-mm    { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791026/_images/14673020); }
+.req-dasboard-straits .tag-elbow.ptr-sec   { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791020/_images/14673014); }
+.req-dasboard-straits .tag-elbow.ptr-net   { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791021/_images/14673015); }
+.req-dasboard-straits .tag-elbow.ptr-print { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791022/_images/14673016); }
+.req-dasboard-straits .tag-elbow.ptr-soft  { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791023/_images/14673017); }
+.req-dasboard-straits .tag-elbow.ptr-inq   { background-image: url(/app/itdesk/api/v3/ssp_background_images/153861000020791024/_images/14673018); }
 
 .req-dasboard-scroll-wrap {
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: auto;
   box-sizing: border-box;
 }
 
@@ -191,7 +198,7 @@
 .req-dasboard-straits .dashboard-portal-left-container {
   display: block;
   margin: 0 576px 0 0;
-  padding: 58px 24px 48px 64px;
+  padding: 36px 20px 32px 56px;
   overflow: visible !important;
 }
 
@@ -231,24 +238,20 @@
   overflow: visible;
 }
 
-/* Top band: 4 columns (124 + 136 + 132 + 184 = 576px; wider t4 keeps IAM pill 14px inside right edge) */
 .req-dasboard-straits .campus-t1 { width: 124px; }
 .req-dasboard-straits .campus-t2 { width: 136px; }
 .req-dasboard-straits .campus-t3 { width: 132px; }
 .req-dasboard-straits .campus-t4 { width: 184px; }
 
-/* Middle band: 3 columns (144 + 240 + 192 = 576px) */
 .req-dasboard-straits .campus-m1 { width: 144px; }
 .req-dasboard-straits .campus-m2 { width: 240px; }
 .req-dasboard-straits .campus-m3 { width: 192px; }
 
-/* Lower band: 4 columns (118 + 150 + 116 + 192 = 576px) */
 .req-dasboard-straits .campus-b1 { width: 118px; }
 .req-dasboard-straits .campus-b2 { width: 150px; }
 .req-dasboard-straits .campus-b3 { width: 116px; }
 .req-dasboard-straits .campus-b4 { width: 192px; }
 
-/* Asymmetric organic offsets around Block D */
 .req-dasboard-straits .campus-slot-data     { text-align: left;   padding: 20px 0 0 12px; }
 .req-dasboard-straits .campus-slot-email    { text-align: center; padding: 4px 0 0 0; }
 .req-dasboard-straits .campus-slot-hardware { text-align: center; padding: 10px 0 0 0; }
@@ -294,7 +297,6 @@
   text-align: right;
 }
 
-/* Zero-Reflow Hover Label Pill (visibility: hidden -> visible, 0px shift) */
 .req-dasboard-straits .campus-tag-pill {
   display: inline-block;
   visibility: hidden;
@@ -319,7 +321,6 @@
   opacity: 1;
 }
 
-/* Larger, Bolder Animated Breathing Concentric APNG Halo Ring (76x76 around 38x38 badge) */
 .req-dasboard-straits .campus-halo-ring {
   display: inline-block;
   width: 76px;
@@ -354,7 +355,6 @@
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.36), 0 0 0 4px rgba(254, 170, 20, 0.85), 0 0 0 10px rgba(255, 250, 236, 0.5), 0 0 0 14px rgba(180, 115, 10, 0.28);
 }
 
-/* IT Monochrome Icon CSS Sprite Sheet (640x128 -> 180x36: 10 cols x 2 rows of 18x18) */
 .req-dasboard-straits .campus-tag-icon {
   display: inline-block;
   width: 18px;
@@ -386,7 +386,6 @@
 .req-dasboard-straits .campus-tag-icon.icon-inquiry { background-position: -162px 0px; }
 .req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-inquiry { background-position: -162px -18px; }
 
-/* Hover-Only Dynamic Animated APNG CAD Pointers (locked directly onto Block D's perimeter) */
 .req-dasboard-straits .tag-elbow {
   display: inline-block;
   visibility: hidden;
@@ -419,13 +418,13 @@
 .req-dasboard-straits .tag-elbow.ptr-soft  { width: 26px; height: 72px; }
 .req-dasboard-straits .tag-elbow.ptr-inq   { width: 96px; height: 44px; }
 
-/* Welcome Pill, Heading & Action Card */
+/* Welcome Pill, Heading & 3-Card Action Row (Log Incident | New Request | Find Solution) */
 .req-dasboard-straits .itsp-greeting-pill {
   display: inline-block;
   max-width: 100%;
-  min-height: 44px;
-  padding: 10px 22px;
-  margin: 0 0 16px 0;
+  min-height: 40px;
+  padding: 8px 20px;
+  margin: 0 0 12px 0;
   background-color: rgb(15, 23, 42);
   border-radius: 24px;
   text-align: center;
@@ -434,7 +433,7 @@
 
 .req-dasboard-straits h2.customer-name-container {
   color: rgb(255, 255, 255) !important;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.5 !important;
   margin: 0 !important;
@@ -444,93 +443,109 @@
 
 .req-dasboard-straits .customer-name {
   color: rgb(254, 170, 20);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .req-dasboard-straits h4.sub-content {
   color: rgb(15, 23, 42) !important;
-  font-size: 52px;
+  font-size: 48px;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.1;
   text-transform: uppercase;
   padding: 0;
-  margin: 0 0 12px 0;
+  margin: 0 0 8px 0;
 }
 
 .req-dasboard-straits .itsp-tagline {
   color: rgb(30, 41, 59);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.5;
-  margin: 0 0 24px 0;
+  line-height: 1.45;
+  margin: 0 0 18px 0;
 }
 
 .req-dasboard-straits .ssp-button-list {
   display: block;
   width: 100%;
-  max-width: 560px;
-  margin: 24px 0 0 0;
+  max-width: 720px;
+  margin: 18px 0 0 0;
 }
 
-.req-dasboard-straits .ssp-button-list button.itsp-report-card {
+.req-dasboard-straits .ssp-button-list button.itsp-action-card {
   display: block;
-  width: 100%;
+  float: left;
+  width: 32%;
+  min-height: 196px;
   text-align: left;
   background: rgb(255, 255, 255) !important;
   color: rgb(15, 23, 42) !important;
   border: 2px solid rgb(255, 255, 255);
   border-radius: 14px;
-  padding: 18px 20px;
-  margin: 4px 0 4px 0;
-  box-shadow: inset 6px 0 0 rgb(15, 23, 42), 0 12px 28px rgba(15, 23, 42, 0.18);
+  padding: 14px 14px 14px 16px;
+  margin: 4px 2% 4px 0;
+  box-shadow: inset 5px 0 0 rgb(15, 23, 42), 0 10px 24px rgba(15, 23, 42, 0.16);
   cursor: pointer;
+  vertical-align: top;
 }
 
-.req-dasboard-straits .ssp-button-list button.itsp-report-card:hover,
-.req-dasboard-straits .ssp-button-list button.itsp-report-card:focus {
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution {
+  margin: 4px 0 4px 0;
+}
+
+.req-dasboard-straits .ssp-button-list button.itsp-action-card:hover,
+.req-dasboard-straits .ssp-button-list button.itsp-action-card:focus {
   background: rgb(255, 251, 235) !important;
   border: 2px solid rgb(15, 23, 42);
-  margin: 0 0 8px 0;
-  box-shadow: inset 6px 0 0 rgb(217, 119, 6), 0 20px 38px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(254, 170, 20, 0.55);
+  margin: 0 2% 8px 0;
+  box-shadow: inset 5px 0 0 rgb(217, 119, 6), 0 18px 34px rgba(15, 23, 42, 0.26), 0 0 0 3px rgba(254, 170, 20, 0.55);
 }
 
-.req-dasboard-straits .ssp-button-list button.itsp-report-card:active {
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:hover,
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:focus {
+  margin: 0 0 8px 0;
+}
+
+.req-dasboard-straits .ssp-button-list button.itsp-action-card:active {
   background: rgb(254, 243, 199) !important;
   border: 2px solid rgb(15, 23, 42);
+  margin: 6px 2% 2px 0;
+  box-shadow: inset 5px 0 0 rgb(180, 83, 9), 0 4px 10px rgba(15, 23, 42, 0.22);
+}
+
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:active {
   margin: 6px 0 2px 0;
-  box-shadow: inset 6px 0 0 rgb(180, 83, 9), 0 4px 10px rgba(15, 23, 42, 0.22);
 }
 
 .req-dasboard-straits .itsp-card-top {
   display: block;
   width: 100%;
-  min-height: 44px;
-  margin: 0 0 14px 0;
+  min-height: 40px;
+  margin: 0 0 10px 0;
 }
 
 .req-dasboard-straits .itsp-card-icon {
   display: inline-block;
-  width: 44px;
-  height: 44px;
-  line-height: 44px;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
   text-align: center;
   background-color: rgb(15, 23, 42);
-  border-radius: 11px;
+  border-radius: 10px;
   vertical-align: middle;
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
 }
 
-.req-dasboard-straits .itsp-report-card:hover .itsp-card-icon,
-.req-dasboard-straits .itsp-report-card:focus .itsp-card-icon {
+.req-dasboard-straits .itsp-action-card:hover .itsp-card-icon,
+.req-dasboard-straits .itsp-action-card:focus .itsp-card-icon {
   background-color: rgb(243, 158, 13);
 }
 
 .req-dasboard-straits .ssp-btn-icon {
   display: inline-block;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
@@ -538,62 +553,102 @@
   margin: 0;
 }
 
-.req-dasboard-straits .itsp-report-card:hover .ssp-btn-icon,
-.req-dasboard-straits .itsp-report-card:focus .ssp-btn-icon {
-  width: 55px;
-  height: 55px;
+/* Card 1 (Log Incident): uploaded ticket-icon.png with signature hover pop-out */
+.req-dasboard-straits .card-incident:hover .ssp-btn-icon.btn-report-icon,
+.req-dasboard-straits .card-incident:focus .ssp-btn-icon.btn-report-icon {
+  width: 46px;
+  height: 46px;
 }
 
-.req-dasboard-straits .itsp-card-cta {
+/* Card 2 (New Request) & Card 3 (Find Solution): crisp monochrome sprite tiles (gold-on-navy -> navy-on-gold on hover, zero extra uploads!) */
+.req-dasboard-straits .ssp-btn-icon.btn-request-icon {
+  width: 22px;
+  height: 22px;
+  background-size: 220px 44px;
+  background-position: -176px -22px;
+}
+
+.req-dasboard-straits .card-request:hover .ssp-btn-icon.btn-request-icon,
+.req-dasboard-straits .card-request:focus .ssp-btn-icon.btn-request-icon {
+  background-position: -176px 0px;
+}
+
+.req-dasboard-straits .ssp-btn-icon.btn-solution-icon {
+  width: 22px;
+  height: 22px;
+  background-size: 220px 44px;
+  background-position: -198px -22px;
+}
+
+.req-dasboard-straits .card-solution:hover .ssp-btn-icon.btn-solution-icon,
+.req-dasboard-straits .card-solution:focus .ssp-btn-icon.btn-solution-icon {
+  background-position: -198px 0px;
+}
+
+.req-dasboard-straits .itsp-card-arrow {
   float: right;
   display: inline-block;
-  background-color: rgb(15, 23, 42);
-  color: rgb(255, 255, 255);
-  font-size: 13px;
+  color: rgb(148, 163, 184);
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  padding: 10px 16px;
-  border-radius: 9px;
-  margin: 4px 0 0 0;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+  line-height: 40px;
 }
 
-.req-dasboard-straits .itsp-report-card:hover .itsp-card-cta,
-.req-dasboard-straits .itsp-report-card:focus .itsp-card-cta {
-  background-color: rgb(217, 119, 6);
-  padding: 10px 20px 10px 16px;
-}
-
-.req-dasboard-straits .itsp-report-card:active .itsp-card-cta {
-  background-color: rgb(180, 83, 9);
+.req-dasboard-straits .itsp-action-card:hover .itsp-card-arrow,
+.req-dasboard-straits .itsp-action-card:focus .itsp-card-arrow {
+  color: rgb(217, 119, 6);
 }
 
 .req-dasboard-straits .itsp-card-title {
   display: block;
   clear: both;
   color: rgb(15, 23, 42);
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 800;
   line-height: 1.25;
-  margin: 0 0 6px 0;
+  margin: 0 0 5px 0;
 }
 
 .req-dasboard-straits .itsp-card-desc {
   display: block;
   color: rgb(71, 85, 105);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: 52px;
+  margin: 0 0 12px 0;
 }
 
-/* Mobile Responsive View (<= 767px): hide service elements, keep wallpaper + full-width Log Ticket card */
-@media (max-width: 767px) {
-  .req-dasboard-scroll-wrap { overflow-x: hidden; }
+.req-dasboard-straits .itsp-card-cta {
+  display: inline-block;
+  background-color: rgb(15, 23, 42);
+  color: rgb(255, 255, 255);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+}
+
+.req-dasboard-straits .itsp-action-card:hover .itsp-card-cta,
+.req-dasboard-straits .itsp-action-card:focus .itsp-card-cta {
+  background-color: rgb(217, 119, 6);
+  padding: 7px 15px 7px 12px;
+}
+
+.req-dasboard-straits .itsp-action-card:active .itsp-card-cta {
+  background-color: rgb(180, 83, 9);
+}
+
+/* Mobile Responsive View (<= 767px): hide service elements, stack 3 full-width action cards cleanly above Block D */
+@media all and (max-width: 767px) {
+  .req-dasboard-scroll-wrap { overflow: hidden; }
 
   .req-dasboard-straits {
     min-width: 0;
     width: 100%;
-    min-height: 540px;
+    min-height: 560px;
     height: auto !important;
     background-color: rgb(239, 186, 65);
     background-position: right bottom !important;
@@ -610,27 +665,45 @@
   .req-dasboard-straits .dashboard-portal-left-container {
     margin: 0;
     width: 100%;
-    padding: 28px 16px 215px 16px;
+    padding: 24px 16px 215px 16px;
   }
 
   .req-dasboard-straits .itsp-greeting-pill {
     padding: 8px 16px;
     min-height: 36px;
-    margin: 0 0 12px 0;
+    margin: 0 0 10px 0;
   }
 
   .req-dasboard-straits h2.customer-name-container { font-size: 13px; }
   .req-dasboard-straits .customer-name { font-size: 15px; }
-  .req-dasboard-straits h4.sub-content { font-size: 32px; line-height: 1.15; margin: 0 0 8px 0; }
-  .req-dasboard-straits .itsp-tagline { font-size: 13px; line-height: 1.45; margin: 0 0 18px 0; }
-  .req-dasboard-straits .ssp-button-list { width: 100%; max-width: 100%; margin: 16px 0 0 0; }
-  .req-dasboard-straits .ssp-button-list button.itsp-report-card { width: 100%; padding: 14px 16px; border-radius: 12px; }
-  .req-dasboard-straits .itsp-card-top { min-height: 38px; margin: 0 0 10px 0; }
-  .req-dasboard-straits .itsp-card-icon { width: 38px; height: 38px; line-height: 38px; }
-  .req-dasboard-straits .itsp-report-card:hover .ssp-btn-icon,
-  .req-dasboard-straits .itsp-report-card:focus .ssp-btn-icon { width: 34px; height: 34px; }
-  .req-dasboard-straits .itsp-card-cta { font-size: 12px; padding: 9px 12px; margin: 2px 0 0 0; }
-  .req-dasboard-straits .itsp-card-title { font-size: 16px; margin: 0 0 4px 0; }
-  .req-dasboard-straits .itsp-card-desc { font-size: 12px; line-height: 1.45; }
+  .req-dasboard-straits h4.sub-content { font-size: 32px; line-height: 1.15; margin: 0 0 6px 0; }
+  .req-dasboard-straits .itsp-tagline { font-size: 13px; line-height: 1.45; margin: 0 0 14px 0; }
+  .req-dasboard-straits .ssp-button-list { width: 100%; max-width: 100%; margin: 12px 0 0 0; }
+
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card,
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution {
+    float: none;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 14px;
+    margin: 0 0 10px 0;
+    border-radius: 12px;
+  }
+
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card:hover,
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card:focus,
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:hover,
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:focus {
+    margin: 0 0 10px 0;
+  }
+
+  .req-dasboard-straits .itsp-card-top { min-height: 36px; margin: 0 0 8px 0; }
+  .req-dasboard-straits .itsp-card-icon { width: 36px; height: 36px; line-height: 36px; }
+  .req-dasboard-straits .itsp-card-arrow { line-height: 36px; }
+  .req-dasboard-straits .card-incident:hover .ssp-btn-icon.btn-report-icon,
+  .req-dasboard-straits .card-incident:focus .ssp-btn-icon.btn-report-icon { width: 30px; height: 30px; }
+  .req-dasboard-straits .itsp-card-title { font-size: 15px; margin: 0 0 3px 0; }
+  .req-dasboard-straits .itsp-card-desc { font-size: 12px; min-height: 0; margin: 0 0 8px 0; }
+  .req-dasboard-straits .itsp-card-cta { font-size: 11px; padding: 6px 11px; }
 }
 </style>
