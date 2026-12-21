@@ -951,12 +951,12 @@
             }).format(new Date());
             document.getElementById("weatherUpdated").textContent = "Weather synced: " + syncTime + " MYT (Open-Meteo)";
           })
-          .catch(function () {
+          .catch(function (err) {
             document.getElementById("nowCond").textContent = "Weather unavailable — click Refresh";
             ["3h", "6h", "12h", "24h"].forEach(function (k) {
               document.getElementById("cond" + k).textContent = "Offline";
             });
-            document.getElementById("weatherUpdated").textContent = "Weather sync failed";
+            document.getElementById("weatherUpdated").textContent = "Weather sync failed" + (err && err.message ? " (" + err.message + ")" : "");
           })
           .finally(function () {
             setTimeout(function () { btnRefresh.classList.remove("spinning"); }, 350);

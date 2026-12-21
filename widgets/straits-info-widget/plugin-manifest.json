@@ -1,6 +1,11 @@
 {
   "service": "SDP",
   "type": "personal",
+  "cspDomains": {
+    "connect-src": [
+      "https://api.open-meteo.com"
+    ]
+  },
   "widgets": [
     {
       "name": "Straits World Clock & Batu Kawan Weather",
