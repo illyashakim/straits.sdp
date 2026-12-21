@@ -20,13 +20,14 @@
 <div class="req-dasboard-scroll-wrap">
 <div class="req-dasboard-maincontainer req-dasboard-straits">
     <div class="dashboard-portal-layout">
+        <!-- Fixed right-pinned 576x470 campus frame keeps all 5 dynamic pointers locked onto Block D across every screen size -->
         <div class="dashboard-portal-right-visual">
             <div class="campus-tag-grid">
                 <div class="campus-row campus-r1">
                     <div class="campus-cell campus-c1 campus-slot-epicor">
                         <span class="campus-tag-item item-epicor">
-                            <span class="campus-tag-pill pill-top pill-center-epicor">Epicor</span><br/>
-                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Epicor"><span class="campus-tag-icon icon-epicor"></span></span></span><br/>
+                            <span class="campus-tag-pill pill-top">Epicor Kinetic</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Epicor Kinetic"><span class="campus-tag-icon icon-epicor"></span></span></span><br/>
                             <span class="tag-elbow ptr-epicor ptr-offset-epicor"></span>
                         </span>
                     </div>
@@ -84,7 +85,7 @@
             <p class="esp-tagline">Log an ERP support ticket, system issue, or reporting inquiry directly with our team.</p>
 
             <div class="ssp-button-list">
-                <button click-action="load-incident-templates-popup" class="esp-action-card card-incident">
+                <button click-action="load-incident-templates-popup" class="esp-report-card">
                     <span click-action="load-incident-templates-popup" class="esp-card-top">
                         <span click-action="load-incident-templates-popup" class="esp-card-icon">
                             <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
@@ -92,27 +93,7 @@
                         <span click-action="load-incident-templates-popup" class="esp-card-cta">Log Ticket &rarr;</span>
                     </span>
                     <span click-action="load-incident-templates-popup" class="esp-card-title">Report an Issue</span>
-                    <span click-action="load-incident-templates-popup" class="esp-card-desc">Submit requests or incidents for Epicor, Master Data Management, Straits Apps, Reports, or general ERP inquiry.</span>
-                </button>
-                <button click-action="load-service-templates-popup" class="esp-action-card card-request">
-                    <span click-action="load-service-templates-popup" class="esp-card-top">
-                        <span click-action="load-service-templates-popup" class="esp-card-icon">
-                            <span click-action="load-service-templates-popup" class="ssp-btn-icon btn-request-icon"></span>
-                        </span>
-                        <span click-action="load-service-templates-popup" class="esp-card-cta">Create Request &rarr;</span>
-                    </span>
-                    <span click-action="load-service-templates-popup" class="esp-card-title">New Request</span>
-                    <span click-action="load-service-templates-popup" class="esp-card-desc">Request master data updates, new ERP reports, Straits Apps access, or enhancements.</span>
-                </button>
-                <button click-action="view solutions" class="esp-action-card card-solution">
-                    <span click-action="view solutions" class="esp-card-top">
-                        <span click-action="view solutions" class="esp-card-icon">
-                            <span click-action="view solutions" class="ssp-btn-icon btn-solution-icon"></span>
-                        </span>
-                        <span click-action="view solutions" class="esp-card-cta">Find Solution &rarr;</span>
-                    </span>
-                    <span click-action="view solutions" class="esp-card-title">Knowledge Base</span>
-                    <span click-action="view solutions" class="esp-card-desc">Browse ERP user guides, Epicor manuals, and reporting FAQs.</span>
+                    <span click-action="load-incident-templates-popup" class="esp-card-desc">Submit requests or incidents for Epicor Kinetic, Master Data Management, Straits Apps, Reports, or general ERP inquiry.</span>
                 </button>
             </div>
         </div>
@@ -134,7 +115,7 @@
 .req-dasboard-straits .campus-halo-ring { background-image: url(../assets/shared/halo-pulse.png); }
 
 /* 4. ERP Icons Sprite Sheet (all 10 rest/hover icons in 1 file!): assets/icons/erp/erp-icons-sprite.png */
-.req-dasboard-straits .campus-tag-icon { background-image: url(../assets/icons/erp/erp-icons-sprite.png); }
+.req-dasboard-straits .campus-tag-icon { background-image: url(../assets/icons/erp/erp-icons-sprite.png?v=erp3); }
 
 /* 5-9. Animated Block D Pointers (APNG): assets/pointers/ptr-*.png */
 .req-dasboard-straits .tag-elbow.ptr-epicor  { background-image: url(../assets/pointers/ptr-air.png); }
@@ -285,7 +266,6 @@
 
 .req-dasboard-straits .campus-tag-pill.pill-top { margin: 0 0 2px 0; }
 .req-dasboard-straits .campus-tag-pill.pill-bottom { margin: 2px 0 0 0; }
-.req-dasboard-straits .campus-tag-pill.pill-center-epicor { margin: 0 0 2px 12px; }
 .req-dasboard-straits .campus-tag-pill.pill-center-reports { margin: 2px 0 0 9px; }
 
 .req-dasboard-straits .campus-tag-item:hover .campus-tag-pill {
@@ -377,7 +357,7 @@
 .req-dasboard-straits .tag-elbow.ptr-reports { width: 74px; height: 72px; }
 .req-dasboard-straits .tag-elbow.ptr-inquiry { width: 96px; height: 44px; }
 
-/* Welcome Pill, Heading & Single Action Card (New Request & Knowledge Base hidden via CSS) */
+/* Welcome Pill, Heading & Action Card (matching HR & DocCon single-card structure) */
 .req-dasboard-straits .esp-greeting-pill {
   display: inline-block;
   max-width: 100%;
@@ -432,7 +412,7 @@
   margin: 24px 0 0 0;
 }
 
-.req-dasboard-straits .ssp-button-list button.esp-action-card {
+.req-dasboard-straits .ssp-button-list button.esp-report-card {
   display: block;
   width: 100%;
   text-align: left;
@@ -446,21 +426,15 @@
   cursor: pointer;
 }
 
-/* New Request & Knowledge Base cards hidden via CSS (remove these rules to re-enable) */
-.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request,
-.req-dasboard-straits .ssp-button-list button.esp-action-card.card-solution {
-  display: none !important;
-}
-
-.req-dasboard-straits .ssp-button-list button.esp-action-card:hover,
-.req-dasboard-straits .ssp-button-list button.esp-action-card:focus {
+.req-dasboard-straits .ssp-button-list button.esp-report-card:hover,
+.req-dasboard-straits .ssp-button-list button.esp-report-card:focus {
   background: rgb(255, 251, 235) !important;
   border: 2px solid rgb(15, 23, 42);
   margin: 0 0 8px 0;
   box-shadow: inset 6px 0 0 rgb(217, 119, 6), 0 20px 38px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(254, 170, 20, 0.55);
 }
 
-.req-dasboard-straits .ssp-button-list button.esp-action-card:active {
+.req-dasboard-straits .ssp-button-list button.esp-report-card:active {
   background: rgb(254, 243, 199) !important;
   border: 2px solid rgb(15, 23, 42);
   margin: 6px 0 2px 0;
@@ -486,8 +460,8 @@
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
 }
 
-.req-dasboard-straits .esp-action-card:hover .esp-card-icon,
-.req-dasboard-straits .esp-action-card:focus .esp-card-icon {
+.req-dasboard-straits .esp-report-card:hover .esp-card-icon,
+.req-dasboard-straits .esp-report-card:focus .esp-card-icon {
   background-color: rgb(243, 158, 13);
 }
 
@@ -502,8 +476,8 @@
   margin: 0;
 }
 
-.req-dasboard-straits .esp-action-card:hover .ssp-btn-icon,
-.req-dasboard-straits .esp-action-card:focus .ssp-btn-icon {
+.req-dasboard-straits .esp-report-card:hover .ssp-btn-icon,
+.req-dasboard-straits .esp-report-card:focus .ssp-btn-icon {
   width: 55px;
   height: 55px;
 }
@@ -523,13 +497,13 @@
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
 }
 
-.req-dasboard-straits .esp-action-card:hover .esp-card-cta,
-.req-dasboard-straits .esp-action-card:focus .esp-card-cta {
+.req-dasboard-straits .esp-report-card:hover .esp-card-cta,
+.req-dasboard-straits .esp-report-card:focus .esp-card-cta {
   background-color: rgb(217, 119, 6);
   padding: 10px 20px 10px 16px;
 }
 
-.req-dasboard-straits .esp-action-card:active .esp-card-cta {
+.req-dasboard-straits .esp-report-card:active .esp-card-cta {
   background-color: rgb(180, 83, 9);
 }
 
@@ -550,7 +524,7 @@
   line-height: 1.5;
 }
 
-/* Mobile Responsive View (<= 767px) */
+/* Mobile Responsive View (<= 767px): hide service elements, keep wallpaper + full-width Log Ticket card */
 @media all and (max-width: 767px) {
   .req-dasboard-scroll-wrap { overflow: hidden; }
 
@@ -588,22 +562,11 @@
   .req-dasboard-straits h4.sub-content { font-size: 32px; line-height: 1.15; margin: 0 0 8px 0; }
   .req-dasboard-straits .esp-tagline { font-size: 13px; line-height: 1.45; margin: 0 0 18px 0; }
   .req-dasboard-straits .ssp-button-list { width: 100%; max-width: 100%; margin: 16px 0 0 0; }
-
-  .req-dasboard-straits .ssp-button-list button.esp-action-card {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 12px;
-  }
-
-  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-request,
-  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-solution {
-    display: none !important;
-  }
-
+  .req-dasboard-straits .ssp-button-list button.esp-report-card { width: 100%; padding: 14px 16px; border-radius: 12px; }
   .req-dasboard-straits .esp-card-top { min-height: 38px; margin: 0 0 10px 0; }
   .req-dasboard-straits .esp-card-icon { width: 38px; height: 38px; line-height: 38px; }
-  .req-dasboard-straits .esp-action-card:hover .ssp-btn-icon,
-  .req-dasboard-straits .esp-action-card:focus .ssp-btn-icon { width: 34px; height: 34px; }
+  .req-dasboard-straits .esp-report-card:hover .ssp-btn-icon,
+  .req-dasboard-straits .esp-report-card:focus .ssp-btn-icon { width: 34px; height: 34px; }
   .req-dasboard-straits .esp-card-cta { font-size: 12px; padding: 9px 12px; margin: 2px 0 0 0; }
   .req-dasboard-straits .esp-card-title { font-size: 16px; margin: 0 0 4px 0; }
   .req-dasboard-straits .esp-card-desc { font-size: 12px; line-height: 1.45; }
@@ -613,38 +576,22 @@
 
   <div class="preview-below">
     <div class="preview-placeholder-card">
-      <strong>SDPOD Portal Widgets Area</strong> — ERP Service Portal V2 (100% SDPOD Gallery self-hosted — only <strong>9 total uploads</strong> covering all 5 ERP elements via <code>erp-icons-sprite.png</code>): <strong>Report an Issue</strong> (<code>Log Ticket</code>) active; <strong>New Request</strong> &amp; <strong>Knowledge Base</strong> hidden via CSS.
+      <strong>SDPOD Portal Widgets Area</strong> — ERP Service Portal V2 (following HR &amp; DocCon single-card structure, 100% SDPOD Gallery self-hosted — only <strong>9 total uploads</strong> covering all 5 ERP elements via <code>erp-icons-sprite.png</code>, including the official <strong>Epicor Kinetic</strong> logo).
     </div>
   </div>
 
   <div class="preview-modal-backdrop" id="actionModal">
     <div class="preview-modal">
-      <h3 id="modalTitle">SDPOD Action Triggered</h3>
-      <p id="modalDesc"></p>
+      <h3 id="modalTitle">Report an Issue — Incident Templates Popup</h3>
+      <p id="modalDesc">Triggered SDPOD built-in action: click-action="load-incident-templates-popup"</p>
       <button type="button" id="closeModalBtn">Close Preview</button>
     </div>
   </div>
 
   <script>
-    var ACTION_MAP = {
-      "load-incident-templates-popup": {
-        title: "Report an Issue — Incident Templates Popup",
-        desc: "Triggered SDPOD built-in action: click-action=\"load-incident-templates-popup\""
-      },
-      "load-service-templates-popup": {
-        title: "New Request — Service Catalog Popup",
-        desc: "Triggered SDPOD built-in action: click-action=\"load-service-templates-popup\""
-      },
-      "view solutions": {
-        title: "Knowledge Base — Solutions",
-        desc: "Triggered SDPOD built-in action: click-action=\"view solutions\""
-      }
-    };
     document.addEventListener("click", function (e) {
       var act = e.target && e.target.getAttribute ? e.target.getAttribute("click-action") : null;
-      if (act && ACTION_MAP[act]) {
-        document.getElementById("modalTitle").textContent = ACTION_MAP[act].title;
-        document.getElementById("modalDesc").textContent = ACTION_MAP[act].desc;
+      if (act === "load-incident-templates-popup") {
         document.getElementById("actionModal").classList.add("open");
       }
     });
