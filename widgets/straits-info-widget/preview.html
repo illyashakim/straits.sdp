@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Straits SDPOD Custom Widget — Preview (Wide / Dashboard / Mobile)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; background: #e2e8f0; font-family: "Segoe UI", Arial, sans-serif; display: flex; flex-direction: column; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #0f172a; color: #e2e8f0; padding: 10px 20px; font-size: 13px; }
+    .topbar strong { color: #feaa14; margin-right: 8px; }
+    .switcher { display: inline-flex; gap: 4px; background: rgba(255,255,255,0.08); padding: 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
+    .sw-btn { border: 0; background: transparent; color: #cbd5e1; font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+    .sw-btn.active { background: #feaa14; color: #0f172a; }
+    .nav-link { text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; color: #e2e8f0; background: rgba(255,255,255,0.08); }
+    .stage { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 28px 16px; }
+    .size-pill { font-size: 11px; font-weight: 700; color: #475569; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 12px; margin-bottom: 14px; }
+    .frame-box { width: 1180px; max-width: 100%; transition: width 0.2s ease; }
+    .frame-box.mode-dash { width: 680px; }
+    .frame-box.mode-mobile { width: 390px; }
+    iframe { width: 100%; height: 260px; border: 0; background: transparent; display: block; }
+    .frame-box.mode-dash iframe { height: 420px; }
+    .frame-box.mode-mobile iframe { height: 700px; }
+    .help-card { max-width: 1180px; width: 100%; margin-top: 24px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 20px; font-size: 13px; color: #334155; line-height: 1.55; }
+    .help-card code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 12px; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div><strong>Straits Orthopaedics</strong><span>SDPOD Custom Widget · Date, Malaysia &amp; New Jersey Clocks + Batu Kawan Weather</span></div>
+    <div class="switcher">
+      <button type="button" class="sw-btn active" data-mode="wide">Portal Wide (1180px)</button>
+      <button type="button" class="sw-btn" data-mode="dash">Dashboard Card (680px)</button>
+      <button type="button" class="sw-btn" data-mode="mobile">Mobile (390px)</button>
+    </div>
+    <a class="nav-link" href="../../hr-service-portal/hr-service-portal-v2-interactive-preview.html">Back to HR Portal</a>
+  </div>
+
+  <div class="stage">
+    <div class="size-pill" id="sizePill">SDPOD Requester Portal Wide Widget (1180 px)</div>
+    <div class="frame-box mode-wide" id="frameBox">
+      <iframe src="./index.html" title="Straits SDPOD Info Widget"></iframe>
+    </div>
+
+    <div class="help-card">
+      <strong>Two Ways to Deploy in ServiceDesk Plus Cloud (SDPOD):</strong><br/>
+      1. <strong>URL / External Custom Widget (Fastest):</strong> Paste <code>https://illyashakim.github.io/straits.sdp/widgets/straits-info-widget/index.html</code> into <em>Requester Portal Customization &rarr; New URL Widget</em> or <em>Setup &rarr; Developer Space &rarr; Custom Widgets (External Hosting)</em>.<br/>
+      2. <strong>Internal ZIP Package (Self-Hosted inside SDPOD):</strong> Upload <code>widgets/straits-info-widget/straits-info-widget-sdpod.zip</code> under <em>Setup &rarr; Developer Space &rarr; Custom Widgets &rarr; Internal Hosting</em> and enable <strong>Show to Requester</strong> if used on requester-facing views.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById("frameBox");
+      var pill = document.getElementById("sizePill");
+      var btns = document.querySelectorAll(".sw-btn");
+      var labels = {
+        wide: "SDPOD Requester Portal Wide Widget (1180 px)",
+        dash: "SDPOD Dashboard Card Widget (680 px)",
+        mobile: "Mobile View (390 px)"
+      };
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          var m = this.getAttribute("data-mode");
+          box.className = "frame-box mode-" + m;
+          pill.textContent = labels[m];
+          for (var j = 0; j < btns.length; j++) {
+            btns[j].classList.toggle("active", btns[j].getAttribute("data-mode") === m);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
