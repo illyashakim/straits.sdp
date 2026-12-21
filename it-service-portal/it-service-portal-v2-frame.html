@@ -109,7 +109,7 @@
             </div>
 
             <h4 class="sub-content">IT SERVICE PORTAL</h4>
-            <p class="itsp-tagline">Log an IT incident, submit a new service request, or browse knowledge solutions.</p>
+            <p class="itsp-tagline">Log an IT incident or submit a new service request directly with our team.</p>
 
             <div class="ssp-button-list">
                 <button click-action="load-incident-templates-popup" class="itsp-action-card card-incident">
@@ -489,52 +489,57 @@
 .req-dasboard-straits .ssp-button-list {
   display: block;
   width: 100%;
-  max-width: 720px;
+  max-width: 580px;
   margin: 18px 0 0 0;
 }
 
 .req-dasboard-straits .ssp-button-list button.itsp-action-card {
   display: block;
   float: left;
-  width: 32%;
-  min-height: 196px;
+  width: 48%;
+  min-height: 184px;
   text-align: left;
   background: rgb(255, 255, 255) !important;
   color: rgb(15, 23, 42) !important;
   border: 2px solid rgb(255, 255, 255);
   border-radius: 14px;
-  padding: 14px 14px 14px 16px;
-  margin: 4px 2% 4px 0;
+  padding: 16px 16px 16px 18px;
+  margin: 4px 4% 4px 0;
   box-shadow: inset 5px 0 0 rgb(15, 23, 42), 0 10px 24px rgba(15, 23, 42, 0.16);
   cursor: pointer;
   vertical-align: top;
 }
 
-.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution {
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-request {
   margin: 4px 0 4px 0;
+}
+
+/* Knowledge Base card hidden due to current SDPOD license limitation (remove this rule to re-enable) */
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution {
+  display: none !important;
 }
 
 .req-dasboard-straits .ssp-button-list button.itsp-action-card:hover,
 .req-dasboard-straits .ssp-button-list button.itsp-action-card:focus {
   background: rgb(255, 251, 235) !important;
   border: 2px solid rgb(15, 23, 42);
-  margin: 0 2% 8px 0;
+  margin: 0 4% 8px 0;
   box-shadow: inset 5px 0 0 rgb(217, 119, 6), 0 18px 34px rgba(15, 23, 42, 0.26), 0 0 0 3px rgba(254, 170, 20, 0.55);
 }
 
-.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:hover,
-.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:focus {
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-request:hover,
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-request:focus {
   margin: 0 0 8px 0;
 }
 
 .req-dasboard-straits .ssp-button-list button.itsp-action-card:active {
   background: rgb(254, 243, 199) !important;
   border: 2px solid rgb(15, 23, 42);
-  margin: 6px 2% 2px 0;
+  margin: 6px 4% 2px 0;
   box-shadow: inset 5px 0 0 rgb(180, 83, 9), 0 4px 10px rgba(15, 23, 42, 0.22);
 }
 
-.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:active {
+.req-dasboard-straits .ssp-button-list button.itsp-action-card.card-request:active {
   margin: 6px 0 2px 0;
 }
 
@@ -701,7 +706,7 @@
   .req-dasboard-straits .ssp-button-list { width: 100%; max-width: 100%; margin: 12px 0 0 0; }
 
   .req-dasboard-straits .ssp-button-list button.itsp-action-card,
-  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution {
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-request {
     float: none;
     width: 100%;
     min-height: 0;
@@ -712,9 +717,13 @@
 
   .req-dasboard-straits .ssp-button-list button.itsp-action-card:hover,
   .req-dasboard-straits .ssp-button-list button.itsp-action-card:focus,
-  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:hover,
-  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution:focus {
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-request:hover,
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-request:focus {
     margin: 0 0 10px 0;
+  }
+
+  .req-dasboard-straits .ssp-button-list button.itsp-action-card.card-solution {
+    display: none !important;
   }
 
   .req-dasboard-straits .itsp-card-top { min-height: 36px; margin: 0 0 8px 0; }
@@ -731,7 +740,7 @@
 
   <div class="preview-below">
     <div class="preview-placeholder-card">
-      <strong>SDPOD Portal Widgets Area</strong> — IT Service Portal V2 (Production synced): <strong>Report Incident</strong> (<code>Log Incident</code>), <strong>New Request</strong> (<code>Create Request</code>), and <strong>Knowledge Base</strong> (<code>Find Solution</code>) + all 10 IT service elements.
+      <strong>SDPOD Portal Widgets Area</strong> — IT Service Portal V2: <strong>Report Incident</strong> (<code>Log Incident</code>) &amp; <strong>New Request</strong> (<code>Create Request</code>) active; <strong>Knowledge Base</strong> card hidden via CSS (ready to re-enable upon license upgrade).
     </div>
   </div>
 
