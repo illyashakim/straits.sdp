@@ -81,7 +81,7 @@
             </div>
 
             <h4 class="sub-content">ERP SERVICE PORTAL</h4>
-            <p class="esp-tagline">Log an ERP incident or submit a new Epicor, master data, Straits Apps, or reporting request.</p>
+            <p class="esp-tagline">Log an ERP support ticket, system issue, or reporting inquiry directly with our team.</p>
 
             <div class="ssp-button-list">
                 <button click-action="load-incident-templates-popup" class="esp-action-card card-incident">
@@ -89,35 +89,31 @@
                         <span click-action="load-incident-templates-popup" class="esp-card-icon">
                             <span click-action="load-incident-templates-popup" class="ssp-btn-icon btn-report-icon"></span>
                         </span>
-                        <span click-action="load-incident-templates-popup" class="esp-card-arrow">&rarr;</span>
+                        <span click-action="load-incident-templates-popup" class="esp-card-cta">Log Ticket &rarr;</span>
                     </span>
-                    <span click-action="load-incident-templates-popup" class="esp-card-title">Report Incident</span>
-                    <span click-action="load-incident-templates-popup" class="esp-card-desc">Report an Epicor, Straits Apps, or ERP system issue or data error for immediate support.</span>
-                    <span click-action="load-incident-templates-popup" class="esp-card-cta">Log Incident &rarr;</span>
+                    <span click-action="load-incident-templates-popup" class="esp-card-title">Report an Issue</span>
+                    <span click-action="load-incident-templates-popup" class="esp-card-desc">Submit requests or incidents for Epicor, Master Data Management, Straits Apps, Reports, or general ERP inquiry.</span>
                 </button>
                 <button click-action="load-service-templates-popup" class="esp-action-card card-request">
                     <span click-action="load-service-templates-popup" class="esp-card-top">
                         <span click-action="load-service-templates-popup" class="esp-card-icon">
                             <span click-action="load-service-templates-popup" class="ssp-btn-icon btn-request-icon"></span>
                         </span>
-                        <span click-action="load-service-templates-popup" class="esp-card-arrow">&rarr;</span>
+                        <span click-action="load-service-templates-popup" class="esp-card-cta">Create Request &rarr;</span>
                     </span>
                     <span click-action="load-service-templates-popup" class="esp-card-title">New Request</span>
                     <span click-action="load-service-templates-popup" class="esp-card-desc">Request master data updates, new ERP reports, Straits Apps access, or enhancements.</span>
-                    <span click-action="load-service-templates-popup" class="esp-card-cta">Create Request &rarr;</span>
                 </button>
                 <button click-action="view solutions" class="esp-action-card card-solution">
                     <span click-action="view solutions" class="esp-card-top">
                         <span click-action="view solutions" class="esp-card-icon">
                             <span click-action="view solutions" class="ssp-btn-icon btn-solution-icon"></span>
                         </span>
-                        <span click-action="view solutions" class="esp-card-arrow">&rarr;</span>
+                        <span click-action="view solutions" class="esp-card-cta">Find Solution &rarr;</span>
                     </span>
                     <span click-action="view solutions" class="esp-card-title">Knowledge Base</span>
                     <span click-action="view solutions" class="esp-card-desc">Browse ERP user guides, Epicor manuals, and reporting FAQs.</span>
-                    <span click-action="view solutions" class="esp-card-cta">Find Solution &rarr;</span>
                 </button>
-                <div class="dashboard-portal-clear"></div>
             </div>
         </div>
         <div class="dashboard-portal-clear"></div>
@@ -131,20 +127,16 @@
 /* 1. Wallpaper: assets/wallpapers/straits-ortho-wallpaper.jpg */
 .req-dasboard-straits { background-image: url(../assets/wallpapers/straits-ortho-wallpaper.jpg); }
 
-/* 2. Log Incident Ticket Icon: assets/shared/ticket-icon.png */
+/* 2. Log Ticket Button Icon: assets/shared/ticket-icon.png */
 .req-dasboard-straits .ssp-btn-icon.btn-report-icon { background-image: url(../assets/shared/ticket-icon.png); }
 
 /* 3. Animated Halo Ring (APNG): assets/shared/halo-pulse.png */
 .req-dasboard-straits .campus-halo-ring { background-image: url(../assets/shared/halo-pulse.png); }
 
-/* 4. Card Action Icons Sprite (Request + Library): assets/shared/card-actions-sprite.png */
-.req-dasboard-straits .ssp-btn-icon.btn-request-icon,
-.req-dasboard-straits .ssp-btn-icon.btn-solution-icon { background-image: url(../assets/shared/card-actions-sprite.png); }
-
-/* 5. ERP Icons Sprite Sheet (all 10 rest/hover icons in 1 file!): assets/icons/erp/erp-icons-sprite.png */
+/* 4. ERP Icons Sprite Sheet (all 10 rest/hover icons in 1 file!): assets/icons/erp/erp-icons-sprite.png */
 .req-dasboard-straits .campus-tag-icon { background-image: url(../assets/icons/erp/erp-icons-sprite.png); }
 
-/* 6-10. Animated Block D Pointers (APNG): assets/pointers/ptr-*.png */
+/* 5-9. Animated Block D Pointers (APNG): assets/pointers/ptr-*.png */
 .req-dasboard-straits .tag-elbow.ptr-epicor  { background-image: url(../assets/pointers/ptr-air.png); }
 .req-dasboard-straits .tag-elbow.ptr-mdm     { background-image: url(../assets/pointers/ptr-permit.png); }
 .req-dasboard-straits .tag-elbow.ptr-apps    { background-image: url(../assets/pointers/ptr-general.png); }
@@ -199,7 +191,7 @@
 .req-dasboard-straits .dashboard-portal-left-container {
   display: block;
   margin: 0 576px 0 0;
-  padding: 36px 20px 32px 56px;
+  padding: 58px 24px 48px 64px;
   overflow: visible !important;
 }
 
@@ -385,13 +377,13 @@
 .req-dasboard-straits .tag-elbow.ptr-reports { width: 74px; height: 72px; }
 .req-dasboard-straits .tag-elbow.ptr-inquiry { width: 96px; height: 44px; }
 
-/* Welcome Pill, Heading & 2-Card Action Row (Report Incident + New Request; KB hidden via CSS) */
+/* Welcome Pill, Heading & Single Action Card (New Request & Knowledge Base hidden via CSS) */
 .req-dasboard-straits .esp-greeting-pill {
   display: inline-block;
   max-width: 100%;
-  min-height: 40px;
-  padding: 8px 20px;
-  margin: 0 0 12px 0;
+  min-height: 44px;
+  padding: 10px 22px;
+  margin: 0 0 16px 0;
   background-color: rgb(15, 23, 42);
   border-radius: 24px;
   text-align: center;
@@ -400,7 +392,7 @@
 
 .req-dasboard-straits h2.customer-name-container {
   color: rgb(255, 255, 255) !important;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.5 !important;
   margin: 0 !important;
@@ -410,58 +402,52 @@
 
 .req-dasboard-straits .customer-name {
   color: rgb(254, 170, 20);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .req-dasboard-straits h4.sub-content {
   color: rgb(15, 23, 42) !important;
-  font-size: 48px;
+  font-size: 52px;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   text-transform: uppercase;
   padding: 0;
-  margin: 0 0 8px 0;
+  margin: 0 0 12px 0;
 }
 
 .req-dasboard-straits .esp-tagline {
   color: rgb(30, 41, 59);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.45;
-  margin: 0 0 18px 0;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
 }
 
 .req-dasboard-straits .ssp-button-list {
   display: block;
   width: 100%;
-  max-width: 580px;
-  margin: 18px 0 0 0;
+  max-width: 560px;
+  margin: 24px 0 0 0;
 }
 
 .req-dasboard-straits .ssp-button-list button.esp-action-card {
   display: block;
-  float: left;
-  width: 48%;
-  min-height: 184px;
+  width: 100%;
   text-align: left;
   background: rgb(255, 255, 255) !important;
   color: rgb(15, 23, 42) !important;
   border: 2px solid rgb(255, 255, 255);
   border-radius: 14px;
-  padding: 16px 16px 16px 18px;
-  margin: 4px 4% 4px 0;
-  box-shadow: inset 5px 0 0 rgb(15, 23, 42), 0 10px 24px rgba(15, 23, 42, 0.16);
-  cursor: pointer;
-  vertical-align: top;
-}
-
-.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request {
+  padding: 18px 20px;
   margin: 4px 0 4px 0;
+  box-shadow: inset 6px 0 0 rgb(15, 23, 42), 0 12px 28px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
 }
 
-/* Knowledge Base card hidden due to current SDPOD license limitation (remove this rule to re-enable) */
+/* New Request & Knowledge Base cards hidden via CSS (remove these rules to re-enable) */
+.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request,
 .req-dasboard-straits .ssp-button-list button.esp-action-card.card-solution {
   display: none !important;
 }
@@ -470,41 +456,32 @@
 .req-dasboard-straits .ssp-button-list button.esp-action-card:focus {
   background: rgb(255, 251, 235) !important;
   border: 2px solid rgb(15, 23, 42);
-  margin: 0 4% 8px 0;
-  box-shadow: inset 5px 0 0 rgb(217, 119, 6), 0 18px 34px rgba(15, 23, 42, 0.26), 0 0 0 3px rgba(254, 170, 20, 0.55);
-}
-
-.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:hover,
-.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:focus {
   margin: 0 0 8px 0;
+  box-shadow: inset 6px 0 0 rgb(217, 119, 6), 0 20px 38px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(254, 170, 20, 0.55);
 }
 
 .req-dasboard-straits .ssp-button-list button.esp-action-card:active {
   background: rgb(254, 243, 199) !important;
   border: 2px solid rgb(15, 23, 42);
-  margin: 6px 4% 2px 0;
-  box-shadow: inset 5px 0 0 rgb(180, 83, 9), 0 4px 10px rgba(15, 23, 42, 0.22);
-}
-
-.req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:active {
   margin: 6px 0 2px 0;
+  box-shadow: inset 6px 0 0 rgb(180, 83, 9), 0 4px 10px rgba(15, 23, 42, 0.22);
 }
 
 .req-dasboard-straits .esp-card-top {
   display: block;
   width: 100%;
-  min-height: 40px;
-  margin: 0 0 10px 0;
+  min-height: 44px;
+  margin: 0 0 14px 0;
 }
 
 .req-dasboard-straits .esp-card-icon {
   display: inline-block;
-  width: 40px;
-  height: 40px;
-  line-height: 40px;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
   text-align: center;
   background-color: rgb(15, 23, 42);
-  border-radius: 10px;
+  border-radius: 11px;
   vertical-align: middle;
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
 }
@@ -516,8 +493,8 @@
 
 .req-dasboard-straits .ssp-btn-icon {
   display: inline-block;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
@@ -525,90 +502,52 @@
   margin: 0;
 }
 
-.req-dasboard-straits .card-incident:hover .ssp-btn-icon.btn-report-icon,
-.req-dasboard-straits .card-incident:focus .ssp-btn-icon.btn-report-icon {
-  width: 46px;
-  height: 46px;
+.req-dasboard-straits .esp-action-card:hover .ssp-btn-icon,
+.req-dasboard-straits .esp-action-card:focus .ssp-btn-icon {
+  width: 55px;
+  height: 55px;
 }
 
-.req-dasboard-straits .ssp-btn-icon.btn-request-icon {
-  width: 22px;
-  height: 22px;
-  background-size: 44px 44px;
-  background-position: 0px 0px;
-}
-
-.req-dasboard-straits .card-request:hover .ssp-btn-icon.btn-request-icon,
-.req-dasboard-straits .card-request:focus .ssp-btn-icon.btn-request-icon {
-  background-position: 0px -22px;
-}
-
-.req-dasboard-straits .ssp-btn-icon.btn-solution-icon {
-  width: 22px;
-  height: 22px;
-  background-size: 44px 44px;
-  background-position: -22px 0px;
-}
-
-.req-dasboard-straits .card-solution:hover .ssp-btn-icon.btn-solution-icon,
-.req-dasboard-straits .card-solution:focus .ssp-btn-icon.btn-solution-icon {
-  background-position: -22px -22px;
-}
-
-.req-dasboard-straits .esp-card-arrow {
+.req-dasboard-straits .esp-card-cta {
   float: right;
   display: inline-block;
-  color: rgb(148, 163, 184);
-  font-size: 16px;
+  background-color: rgb(15, 23, 42);
+  color: rgb(255, 255, 255);
+  font-size: 13px;
   font-weight: 700;
-  line-height: 40px;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: 10px 16px;
+  border-radius: 9px;
+  margin: 4px 0 0 0;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
 }
 
-.req-dasboard-straits .esp-action-card:hover .esp-card-arrow,
-.req-dasboard-straits .esp-action-card:focus .esp-card-arrow {
-  color: rgb(217, 119, 6);
+.req-dasboard-straits .esp-action-card:hover .esp-card-cta,
+.req-dasboard-straits .esp-action-card:focus .esp-card-cta {
+  background-color: rgb(217, 119, 6);
+  padding: 10px 20px 10px 16px;
+}
+
+.req-dasboard-straits .esp-action-card:active .esp-card-cta {
+  background-color: rgb(180, 83, 9);
 }
 
 .req-dasboard-straits .esp-card-title {
   display: block;
   clear: both;
   color: rgb(15, 23, 42);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 800;
   line-height: 1.25;
-  margin: 0 0 5px 0;
+  margin: 0 0 6px 0;
 }
 
 .req-dasboard-straits .esp-card-desc {
   display: block;
   color: rgb(71, 85, 105);
-  font-size: 12px;
-  line-height: 1.4;
-  min-height: 52px;
-  margin: 0 0 12px 0;
-}
-
-.req-dasboard-straits .esp-card-cta {
-  display: inline-block;
-  background-color: rgb(15, 23, 42);
-  color: rgb(255, 255, 255);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  padding: 7px 12px;
-  border-radius: 8px;
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
-}
-
-.req-dasboard-straits .esp-action-card:hover .esp-card-cta,
-.req-dasboard-straits .esp-action-card:focus .esp-card-cta {
-  background-color: rgb(217, 119, 6);
-  padding: 7px 15px 7px 12px;
-}
-
-.req-dasboard-straits .esp-action-card:active .esp-card-cta {
-  background-color: rgb(180, 83, 9);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* Mobile Responsive View (<= 767px) */
@@ -618,7 +557,7 @@
   .req-dasboard-straits {
     min-width: 0;
     width: 100%;
-    min-height: 560px;
+    min-height: 540px;
     height: auto !important;
     background-color: rgb(239, 186, 65);
     background-position: right bottom !important;
@@ -635,57 +574,46 @@
   .req-dasboard-straits .dashboard-portal-left-container {
     margin: 0;
     width: 100%;
-    padding: 24px 16px 215px 16px;
+    padding: 28px 16px 215px 16px;
   }
 
   .req-dasboard-straits .esp-greeting-pill {
     padding: 8px 16px;
     min-height: 36px;
-    margin: 0 0 10px 0;
+    margin: 0 0 12px 0;
   }
 
   .req-dasboard-straits h2.customer-name-container { font-size: 13px; }
   .req-dasboard-straits .customer-name { font-size: 15px; }
-  .req-dasboard-straits h4.sub-content { font-size: 32px; line-height: 1.15; margin: 0 0 6px 0; }
-  .req-dasboard-straits .esp-tagline { font-size: 13px; line-height: 1.45; margin: 0 0 14px 0; }
-  .req-dasboard-straits .ssp-button-list { width: 100%; max-width: 100%; margin: 12px 0 0 0; }
+  .req-dasboard-straits h4.sub-content { font-size: 32px; line-height: 1.15; margin: 0 0 8px 0; }
+  .req-dasboard-straits .esp-tagline { font-size: 13px; line-height: 1.45; margin: 0 0 18px 0; }
+  .req-dasboard-straits .ssp-button-list { width: 100%; max-width: 100%; margin: 16px 0 0 0; }
 
-  .req-dasboard-straits .ssp-button-list button.esp-action-card,
-  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-request {
-    float: none;
+  .req-dasboard-straits .ssp-button-list button.esp-action-card {
     width: 100%;
-    min-height: 0;
-    padding: 12px 14px;
-    margin: 0 0 10px 0;
+    padding: 14px 16px;
     border-radius: 12px;
   }
 
-  .req-dasboard-straits .ssp-button-list button.esp-action-card:hover,
-  .req-dasboard-straits .ssp-button-list button.esp-action-card:focus,
-  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:hover,
-  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-request:focus {
-    margin: 0 0 10px 0;
-  }
-
+  .req-dasboard-straits .ssp-button-list button.esp-action-card.card-request,
   .req-dasboard-straits .ssp-button-list button.esp-action-card.card-solution {
     display: none !important;
   }
 
-  .req-dasboard-straits .esp-card-top { min-height: 36px; margin: 0 0 8px 0; }
-  .req-dasboard-straits .esp-card-icon { width: 36px; height: 36px; line-height: 36px; }
-  .req-dasboard-straits .esp-card-arrow { line-height: 36px; }
-  .req-dasboard-straits .card-incident:hover .ssp-btn-icon.btn-report-icon,
-  .req-dasboard-straits .card-incident:focus .ssp-btn-icon.btn-report-icon { width: 30px; height: 30px; }
-  .req-dasboard-straits .esp-card-title { font-size: 15px; margin: 0 0 3px 0; }
-  .req-dasboard-straits .esp-card-desc { font-size: 12px; min-height: 0; margin: 0 0 8px 0; }
-  .req-dasboard-straits .esp-card-cta { font-size: 11px; padding: 6px 11px; }
+  .req-dasboard-straits .esp-card-top { min-height: 38px; margin: 0 0 10px 0; }
+  .req-dasboard-straits .esp-card-icon { width: 38px; height: 38px; line-height: 38px; }
+  .req-dasboard-straits .esp-action-card:hover .ssp-btn-icon,
+  .req-dasboard-straits .esp-action-card:focus .ssp-btn-icon { width: 34px; height: 34px; }
+  .req-dasboard-straits .esp-card-cta { font-size: 12px; padding: 9px 12px; margin: 2px 0 0 0; }
+  .req-dasboard-straits .esp-card-title { font-size: 16px; margin: 0 0 4px 0; }
+  .req-dasboard-straits .esp-card-desc { font-size: 12px; line-height: 1.45; }
 }
 </style>
 
 
   <div class="preview-below">
     <div class="preview-placeholder-card">
-      <strong>SDPOD Portal Widgets Area</strong> — ERP Service Portal V2 (100% SDPOD Gallery self-hosted — only <strong>10 total uploads</strong> covering all 5 ERP elements via <code>erp-icons-sprite.png</code>): <strong>Report Incident</strong> (<code>Log Incident</code>) &amp; <strong>New Request</strong> (<code>Create Request</code>) active; <strong>Knowledge Base</strong> hidden via CSS.
+      <strong>SDPOD Portal Widgets Area</strong> — ERP Service Portal V2 (100% SDPOD Gallery self-hosted — only <strong>9 total uploads</strong> covering all 5 ERP elements via <code>erp-icons-sprite.png</code>): <strong>Report an Issue</strong> (<code>Log Ticket</code>) active; <strong>New Request</strong> &amp; <strong>Knowledge Base</strong> hidden via CSS.
     </div>
   </div>
 
@@ -700,7 +628,7 @@
   <script>
     var ACTION_MAP = {
       "load-incident-templates-popup": {
-        title: "Report Incident — Incident Templates Popup",
+        title: "Report an Issue — Incident Templates Popup",
         desc: "Triggered SDPOD built-in action: click-action=\"load-incident-templates-popup\""
       },
       "load-service-templates-popup": {
