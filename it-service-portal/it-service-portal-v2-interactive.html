@@ -1,5 +1,90 @@
+<div class="req-dasboard-scroll-wrap">
 <div class="req-dasboard-maincontainer req-dasboard-straits">
     <div class="dashboard-portal-layout">
+        <!-- Fixed right-pinned 576x470 campus frame keeps all 10 dynamic pointers locked onto Block D across every screen size -->
+        <div class="dashboard-portal-right-visual">
+            <div class="campus-tag-grid">
+                <div class="campus-row campus-r1">
+                    <div class="campus-cell campus-t1 campus-slot-data">
+                        <span class="campus-tag-item item-data">
+                            <span class="campus-tag-pill pill-top">Data, Storage &amp; Backup</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Data, Storage &amp; Backup"><span class="campus-tag-icon icon-data"></span></span></span><br/>
+                            <span class="tag-elbow ptr-data ptr-offset-data"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-t2 campus-slot-email">
+                        <span class="campus-tag-item item-email">
+                            <span class="campus-tag-pill pill-top">Email &amp; Collaboration</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Email &amp; Collaboration"><span class="campus-tag-icon icon-email"></span></span></span><br/>
+                            <span class="tag-elbow ptr-top"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-t3 campus-slot-hardware">
+                        <span class="campus-tag-item item-hardware">
+                            <span class="campus-tag-pill pill-top">Hardware &amp; Workspace Assets</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Hardware &amp; Workspace Assets"><span class="campus-tag-icon icon-hardware"></span></span></span><br/>
+                            <span class="tag-elbow ptr-top"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-t4 campus-slot-iam">
+                        <span class="campus-tag-item item-iam">
+                            <span class="campus-tag-pill pill-top">Identity &amp; Access Management</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Identity &amp; Access Management"><span class="campus-tag-icon icon-iam"></span></span></span><br/>
+                            <span class="tag-elbow ptr-iam ptr-offset-iam"></span>
+                        </span>
+                    </div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+
+                <div class="campus-row campus-r2">
+                    <div class="campus-cell campus-m1 campus-slot-mm">
+                        <span class="campus-tag-item item-machinemetrics">
+                            <span class="campus-tag-pill pill-top">MachineMetrics</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="MachineMetrics"><span class="campus-tag-icon icon-machinemetrics"></span></span></span><span class="tag-elbow ptr-mm"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-m2"></div>
+                    <div class="campus-cell campus-m3 campus-slot-sec">
+                        <span class="campus-tag-item item-security">
+                            <span class="campus-tag-pill pill-top">IT Security &amp; Compliance</span><br/>
+                            <span class="tag-elbow ptr-sec"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="IT Security &amp; Compliance"><span class="campus-tag-icon icon-security"></span></span></span>
+                        </span>
+                    </div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+
+                <div class="campus-row campus-r3">
+                    <div class="campus-cell campus-b1 campus-slot-network">
+                        <span class="campus-tag-item item-network">
+                            <span class="campus-tag-pill pill-top">Network &amp; Connectivity</span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Network &amp; Connectivity"><span class="campus-tag-icon icon-network"></span></span></span><span class="tag-elbow ptr-net ptr-valign-top"></span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-b2 campus-slot-printing">
+                        <span class="campus-tag-item item-printing">
+                            <span class="tag-elbow ptr-print ptr-offset-print"></span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Printing &amp; Document Scanning"><span class="campus-tag-icon icon-printing"></span></span></span><br/>
+                            <span class="campus-tag-pill pill-bottom">Printing &amp; Document Scanning</span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-b3 campus-slot-software">
+                        <span class="campus-tag-item item-software">
+                            <span class="tag-elbow ptr-soft ptr-offset-soft"></span><br/>
+                            <span class="campus-halo-ring"><span class="campus-tag-badge" title="Software &amp; Applications"><span class="campus-tag-icon icon-software"></span></span></span><br/>
+                            <span class="campus-tag-pill pill-bottom">Software &amp; Applications</span>
+                        </span>
+                    </div>
+                    <div class="campus-cell campus-b4 campus-slot-inquiry">
+                        <span class="campus-tag-item item-inquiry">
+                            <span class="campus-tag-pill pill-top">General IT Inquiry</span><br/>
+                            <span class="tag-elbow ptr-inq ptr-valign-top"></span><span class="campus-halo-ring"><span class="campus-tag-badge" title="General IT Inquiry"><span class="campus-tag-icon icon-inquiry"></span></span></span>
+                        </span>
+                    </div>
+                    <div class="dashboard-portal-clear"></div>
+                </div>
+            </div>
+        </div>
+
         <div class="dashboard-portal-left-container">
             <div class="itsp-greeting-pill">
                 <h2 class="customer-name-container">Hi <span class="customer-name">{{{user-username}}}</span>, welcome to</h2>
@@ -16,47 +101,65 @@
                         </span>
                         <span click-action="load-incident-templates-popup" class="itsp-card-cta">Log Ticket &rarr;</span>
                     </span>
-                    <span click-action="load-incident-templates-popup" class="itsp-card-title">{{{ssp-report-an-issue}}}</span>
-                    <span click-action="load-incident-templates-popup" class="itsp-card-desc">Submit requests or incidents for data, storage &amp; backup, email &amp; collaboration, hardware &amp; workspace assets, identity &amp; access management, IT security &amp; compliance, MachineMetrics, network &amp; connectivity, printing &amp; scanning, software &amp; applications, or general IT inquiry.</span>
+                    <span click-action="load-incident-templates-popup" class="itsp-card-title">Request IT Assistance</span>
+                    <span click-action="load-incident-templates-popup" class="itsp-card-desc">Submit requests or incidents for data &amp; backup, email, hardware, identity &amp; access, IT security, MachineMetrics, network, printing, software, or general IT inquiry.</span>
                 </button>
             </div>
         </div>
-
-        <div class="dashboard-portal-right-visual">
-            <table class="campus-tag-table">
-                <tbody>
-                <tr>
-                    <td class="campus-cell campus-r1 campus-c1"><span class="campus-tag-badge" title="Data, Storage &amp; Backup"><span class="campus-tag-icon">&#128452;</span><span class="campus-tag-label">Data, Storage &amp; Backup</span></span></td>
-                    <td class="campus-cell campus-r1 campus-c2"><span class="campus-tag-badge" title="Email &amp; Collaboration"><span class="campus-tag-icon">&#9993;</span><span class="campus-tag-label">Email &amp; Collaboration</span></span> <span class="campus-tag-badge" title="Hardware &amp; Workspace Assets"><span class="campus-tag-icon">&#128421;</span><span class="campus-tag-label">Hardware &amp; Workspace Assets</span></span></td>
-                    <td class="campus-cell campus-r1 campus-c3"><span class="campus-tag-badge" title="Identity &amp; Access Management"><span class="campus-tag-icon">&#128273;</span><span class="campus-tag-label">Identity &amp; Access Management</span></span></td>
-                </tr>
-                <tr>
-                    <td class="campus-cell campus-r2 campus-c1"><span class="campus-tag-badge" title="MachineMetrics"><span class="campus-tag-icon">&#128200;</span><span class="campus-tag-label">MachineMetrics</span></span><br/><span class="campus-tag-badge" title="Network &amp; Connectivity"><span class="campus-tag-icon">&#128246;</span><span class="campus-tag-label">Network &amp; Connectivity</span></span></td>
-                    <td class="campus-cell campus-r2 campus-c2"></td>
-                    <td class="campus-cell campus-r2 campus-c3"><span class="campus-tag-badge" title="IT Security &amp; Compliance"><span class="campus-tag-icon">&#128737;</span><span class="campus-tag-label">IT Security &amp; Compliance</span></span></td>
-                </tr>
-                <tr>
-                    <td class="campus-cell campus-r3 campus-c1"><span class="campus-tag-badge" title="Printing &amp; Document Scanning"><span class="campus-tag-icon">&#128424;</span><span class="campus-tag-label">Printing &amp; Document Scanning</span></span></td>
-                    <td class="campus-cell campus-r3 campus-c2"><span class="campus-tag-badge" title="Software &amp; Applications"><span class="campus-tag-icon">&#9638;</span><span class="campus-tag-label">Software &amp; Applications</span></span></td>
-                    <td class="campus-cell campus-r3 campus-c3"><span class="campus-tag-badge" title="General IT Inquiry"><span class="campus-tag-icon">&#127911;</span><span class="campus-tag-label">General IT Inquiry</span></span></td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
+        <div class="dashboard-portal-clear"></div>
     </div>
+</div>
 </div>
 
 <style>
+/* ============================================================================
+   SDPOD GALLERY IMAGE PATHS (100% SELF-HOSTED — EDIT ONLY THESE 13 LINES)
+   Upload the 13 files from assets/ into SDPOD Banner Gallery, then paste each
+   /app/<instance>/api/v3/ssp_background_images/... path below — OR edit
+   config/it-sdpod-urls.json and run: python scripts/apply_sdpod_urls.py it
+   ============================================================================ */
+
+/* 1. Wallpaper: assets/wallpapers/straits-ortho-wallpaper.jpg */
+.req-dasboard-straits { background-image: url(YOUR_SDPOD_WALLPAPER_URL); }
+
+/* 2. Log Ticket Button Icon: assets/shared/ticket-icon.png */
+.req-dasboard-straits .ssp-btn-icon.btn-report-icon { background-image: url(YOUR_SDPOD_TICKET_ICON_URL); }
+
+/* 3. Animated Halo Ring (APNG): assets/shared/halo-pulse.png */
+.req-dasboard-straits .campus-halo-ring { background-image: url(YOUR_SDPOD_HALO_PULSE_URL); }
+
+/* 4. IT Icons Sprite Sheet (all 20 rest/hover icons in 1 file!): assets/icons/it/it-icons-sprite.png */
+.req-dasboard-straits .campus-tag-icon { background-image: url(YOUR_SDPOD_IT_ICONS_SPRITE_URL); }
+
+/* 5-13. Animated Block D Pointers (APNG): assets/pointers/ptr-*.png (ptr-top shared by Email & Hardware) */
+.req-dasboard-straits .tag-elbow.ptr-data  { background-image: url(YOUR_SDPOD_PTR_DATA_URL); }
+.req-dasboard-straits .tag-elbow.ptr-top   { background-image: url(YOUR_SDPOD_PTR_TOP_URL); }
+.req-dasboard-straits .tag-elbow.ptr-iam   { background-image: url(YOUR_SDPOD_PTR_IAM_URL); }
+.req-dasboard-straits .tag-elbow.ptr-mm    { background-image: url(YOUR_SDPOD_PTR_MACHINEMETRICS_URL); }
+.req-dasboard-straits .tag-elbow.ptr-sec   { background-image: url(YOUR_SDPOD_PTR_SECURITY_URL); }
+.req-dasboard-straits .tag-elbow.ptr-net   { background-image: url(YOUR_SDPOD_PTR_NETWORK_URL); }
+.req-dasboard-straits .tag-elbow.ptr-print { background-image: url(YOUR_SDPOD_PTR_PRINTING_URL); }
+.req-dasboard-straits .tag-elbow.ptr-soft  { background-image: url(YOUR_SDPOD_PTR_SOFTWARE_URL); }
+.req-dasboard-straits .tag-elbow.ptr-inq   { background-image: url(YOUR_SDPOD_PTR_INQUIRY_URL); }
+
+/* ========================= END IMAGE PATHS ================================== */
+
+.req-dasboard-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: border-box;
+}
+
 .req-dasboard-straits {
   font-family: "Segoe UI", Arial, sans-serif;
-  background-color: rgb(228, 162, 34);
-  background-image: url(/app/infradesk/api/v3/ssp_background_images/YOUR_IT_WALLPAPER_URL);
+  background-color: rgb(220, 153, 32);
   background-repeat: no-repeat;
   background-position: right center !important;
-  background-size: cover !important;
+  background-size: 1611px 470px !important;
   width: 100%;
-  min-height: 470px;
-  height: auto !important;
+  min-width: 1180px;
+  height: 470px !important;
   box-sizing: border-box;
 }
 
@@ -65,165 +168,256 @@
 .req-dasboard-straits h4,
 .req-dasboard-straits p,
 .req-dasboard-straits button,
-.req-dasboard-straits span,
-.req-dasboard-straits table,
-.req-dasboard-straits td {
+.req-dasboard-straits span {
   box-sizing: border-box;
 }
 
 .req-dasboard-straits .dashboard-portal-layout {
-  display: table;
+  display: block;
   width: 100%;
-  min-height: 470px;
-  border-collapse: collapse;
-}
-
-.req-dasboard-straits .dashboard-portal-left-container {
-  display: table-cell;
-  width: 60%;
-  vertical-align: middle;
-  padding: 48px 2% 56px 5%;
-  overflow: visible !important;
+  height: 470px;
+  overflow: hidden;
 }
 
 .req-dasboard-straits .dashboard-portal-right-visual {
-  display: table-cell;
-  width: 40%;
-  vertical-align: middle;
-  padding: 0;
-}
-
-/* Pure SDPOD-Allowlist 3x3 Hover-Only Building Icon Badges (60% -> 100% on hover, ZERO script/svg/position) */
-.req-dasboard-straits table.campus-tag-table {
-  width: 100%;
+  display: block;
+  float: right;
+  width: 576px;
   height: 470px;
-  border-collapse: collapse;
-  border: 0;
-  margin: 0;
   padding: 0;
+  overflow: visible;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-cell {
-  width: 33%;
-  border: 0;
-  background: transparent;
+.req-dasboard-straits .dashboard-portal-left-container {
+  display: block;
+  margin: 0 576px 0 0;
+  padding: 58px 24px 48px 64px;
+  overflow: visible !important;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r1 {
-  height: 115px;
+.req-dasboard-straits .dashboard-portal-clear {
+  display: block;
+  clear: both;
+  height: 0;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r2 {
-  height: 235px;
+/* Pixel-Locked 576x470 Floated Campus Overlay (10 Non-Overlapping Slots Around Block D) */
+.req-dasboard-straits .campus-tag-grid {
+  display: block;
+  width: 576px;
+  height: 470px;
+  overflow: visible;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r3 {
-  height: 120px;
+.req-dasboard-straits .campus-row {
+  display: block;
+  width: 576px;
+  clear: both;
+  overflow: visible;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r1.campus-c1 {
-  text-align: left;
-  vertical-align: bottom;
-  padding: 16px 4px 6px 8px;
+.req-dasboard-straits .campus-r1 { height: 124px; }
+.req-dasboard-straits .campus-r2 { height: 122px; }
+.req-dasboard-straits .campus-r3 { height: 224px; }
+
+.req-dasboard-straits .campus-cell {
+  display: block;
+  float: left;
+  height: 100%;
+  min-height: 1px;
+  overflow: visible;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r1.campus-c2 {
-  text-align: center;
+/* Top band: 4 columns (144 * 4 = 576px) */
+.req-dasboard-straits .campus-t1 { width: 144px; }
+.req-dasboard-straits .campus-t2 { width: 144px; }
+.req-dasboard-straits .campus-t3 { width: 144px; }
+.req-dasboard-straits .campus-t4 { width: 144px; }
+
+/* Middle band: 3 columns (144 + 240 + 192 = 576px) */
+.req-dasboard-straits .campus-m1 { width: 144px; }
+.req-dasboard-straits .campus-m2 { width: 240px; }
+.req-dasboard-straits .campus-m3 { width: 192px; }
+
+/* Lower band: 4 columns (118 + 150 + 116 + 192 = 576px) */
+.req-dasboard-straits .campus-b1 { width: 118px; }
+.req-dasboard-straits .campus-b2 { width: 150px; }
+.req-dasboard-straits .campus-b3 { width: 116px; }
+.req-dasboard-straits .campus-b4 { width: 192px; }
+
+/* Asymmetric organic offsets around Block D */
+.req-dasboard-straits .campus-slot-data     { text-align: left;   padding: 20px 0 0 12px; }
+.req-dasboard-straits .campus-slot-email    { text-align: center; padding: 4px 0 0 0; }
+.req-dasboard-straits .campus-slot-hardware { text-align: center; padding: 10px 0 0 0; }
+.req-dasboard-straits .campus-slot-iam      { text-align: right;  padding: 18px 14px 0 0; }
+
+.req-dasboard-straits .campus-slot-mm       { text-align: left;   padding: 16px 0 0 2px; }
+.req-dasboard-straits .campus-slot-sec      { text-align: right;  padding: 20px 8px 0 0; }
+
+.req-dasboard-straits .campus-slot-network  { text-align: left;   padding: 6px 0 0 2px; }
+.req-dasboard-straits .campus-slot-printing { text-align: left;   padding: 54px 0 0 2px; }
+.req-dasboard-straits .campus-slot-software { text-align: right;  padding: 54px 4px 0 0; }
+.req-dasboard-straits .campus-slot-inquiry  { text-align: right;  padding: 4px 14px 0 0; }
+
+.req-dasboard-straits .campus-tag-item {
+  display: inline-block;
+  opacity: 0.6;
+  cursor: default;
+  white-space: nowrap;
   vertical-align: top;
-  padding: 8px 4px 6px 4px;
+  line-height: 1;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r1.campus-c3 {
-  text-align: right;
-  vertical-align: bottom;
-  padding: 16px 10px 6px 4px;
+.req-dasboard-straits .campus-tag-item:hover {
+  opacity: 1;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r2.campus-c1 {
+.req-dasboard-straits .item-data,
+.req-dasboard-straits .item-machinemetrics,
+.req-dasboard-straits .item-network,
+.req-dasboard-straits .item-printing {
   text-align: left;
-  vertical-align: middle;
-  padding: 6px 4px 6px 4px;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r2.campus-c2 {
+.req-dasboard-straits .item-email,
+.req-dasboard-straits .item-hardware {
   text-align: center;
-  vertical-align: middle;
-  padding: 0;
 }
 
-.req-dasboard-straits table.campus-tag-table td.campus-r2.campus-c3 {
+.req-dasboard-straits .item-iam,
+.req-dasboard-straits .item-security,
+.req-dasboard-straits .item-software,
+.req-dasboard-straits .item-inquiry {
   text-align: right;
+}
+
+/* Zero-Reflow Hover Label Pill (visibility: hidden -> visible, 0px shift) */
+.req-dasboard-straits .campus-tag-pill {
+  display: inline-block;
+  visibility: hidden;
+  opacity: 0;
+  background-color: rgb(15, 23, 42);
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(254, 170, 20);
+  border-radius: 12px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.28);
+}
+
+.req-dasboard-straits .campus-tag-pill.pill-top { margin: 0 0 2px 0; }
+.req-dasboard-straits .campus-tag-pill.pill-bottom { margin: 2px 0 0 0; }
+
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-pill {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Larger, Bolder Animated Breathing Concentric APNG Halo Ring (76x76 around 38x38 badge) */
+.req-dasboard-straits .campus-halo-ring {
+  display: inline-block;
+  width: 76px;
+  height: 76px;
+  padding: 19px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 76px 76px;
   vertical-align: middle;
-  padding: 6px 10px 6px 4px;
-}
-
-.req-dasboard-straits table.campus-tag-table td.campus-r3.campus-c1 {
-  text-align: left;
-  vertical-align: bottom;
-  padding: 6px 4px 14px 14px;
-}
-
-.req-dasboard-straits table.campus-tag-table td.campus-r3.campus-c2 {
-  text-align: center;
-  vertical-align: bottom;
-  padding: 6px 4px 10px 4px;
-}
-
-.req-dasboard-straits table.campus-tag-table td.campus-r3.campus-c3 {
-  text-align: right;
-  vertical-align: bottom;
-  padding: 6px 12px 16px 4px;
 }
 
 .req-dasboard-straits .campus-tag-badge {
   display: inline-block;
-  min-width: 38px;
+  width: 38px;
   height: 38px;
   line-height: 34px;
-  padding: 0 9px;
-  margin: 4px 3px 4px 3px;
+  padding: 0;
+  margin: 0;
   text-align: center;
-  white-space: nowrap;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(255, 250, 236, 0.96);
   color: rgb(15, 23, 42);
-  border: 2px solid rgba(15, 23, 42, 0.22);
+  border: 2px solid rgba(161, 98, 7, 0.55);
   border-radius: 20px;
-  opacity: 0.6;
-  cursor: default;
   vertical-align: middle;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
 }
 
-.req-dasboard-straits .campus-tag-badge:hover {
-  opacity: 1;
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-badge {
   background-color: rgb(15, 23, 42);
   color: rgb(255, 255, 255);
   border: 2px solid rgb(254, 170, 20);
-  padding: 0 14px 0 11px;
-  margin: 1px 3px 7px 3px;
-  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.34), 0 0 0 3px rgba(254, 170, 20, 0.6);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.36), 0 0 0 4px rgba(254, 170, 20, 0.85), 0 0 0 10px rgba(255, 250, 236, 0.5), 0 0 0 14px rgba(180, 115, 10, 0.28);
 }
 
+/* IT Monochrome Icon CSS Sprite Sheet (640x128 -> 180x36: 10 cols x 2 rows of 18x18) */
 .req-dasboard-straits .campus-tag-icon {
   display: inline-block;
-  font-size: 16px;
-  line-height: 34px;
+  width: 18px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-size: 180px 36px;
   vertical-align: middle;
+  margin: 0;
 }
 
-.req-dasboard-straits .campus-tag-label {
-  display: none;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 34px;
-  vertical-align: middle;
-  padding: 0 0 0 7px;
-  color: rgb(255, 255, 255);
-}
+.req-dasboard-straits .campus-tag-icon.icon-data { background-position: 0px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-data { background-position: 0px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-email { background-position: -18px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-email { background-position: -18px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-hardware { background-position: -36px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-hardware { background-position: -36px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-iam { background-position: -54px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-iam { background-position: -54px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-security { background-position: -72px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-security { background-position: -72px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-machinemetrics { background-position: -90px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-machinemetrics { background-position: -90px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-network { background-position: -108px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-network { background-position: -108px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-printing { background-position: -126px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-printing { background-position: -126px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-software { background-position: -144px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-software { background-position: -144px -18px; }
+.req-dasboard-straits .campus-tag-icon.icon-inquiry { background-position: -162px 0px; }
+.req-dasboard-straits .campus-tag-item:hover .campus-tag-icon.icon-inquiry { background-position: -162px -18px; }
 
-.req-dasboard-straits .campus-tag-badge:hover .campus-tag-label {
+/* Hover-Only Dynamic Animated APNG CAD Pointers (locked directly onto Block D's perimeter) */
+.req-dasboard-straits .tag-elbow {
   display: inline-block;
+  visibility: hidden;
+  opacity: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  vertical-align: middle;
+  margin: 0;
 }
+
+.req-dasboard-straits .campus-tag-item:hover .tag-elbow {
+  visibility: visible;
+  opacity: 1;
+}
+
+.req-dasboard-straits .tag-elbow.ptr-offset-data  { margin: 0 0 0 60px; }
+.req-dasboard-straits .tag-elbow.ptr-offset-iam   { margin: 0 58px 0 0; }
+.req-dasboard-straits .tag-elbow.ptr-offset-print { margin: 0 0 0 38px; }
+.req-dasboard-straits .tag-elbow.ptr-offset-soft  { margin: 0 22px 0 0; }
+.req-dasboard-straits .tag-elbow.ptr-valign-top   { vertical-align: top; }
+
+.req-dasboard-straits .tag-elbow.ptr-data  { width: 72px; height: 48px; }
+.req-dasboard-straits .tag-elbow.ptr-top   { width: 18px; height: 46px; }
+.req-dasboard-straits .tag-elbow.ptr-iam   { width: 96px; height: 66px; }
+.req-dasboard-straits .tag-elbow.ptr-mm    { width: 58px; height: 18px; }
+.req-dasboard-straits .tag-elbow.ptr-sec   { width: 92px; height: 18px; }
+.req-dasboard-straits .tag-elbow.ptr-net   { width: 64px; height: 50px; }
+.req-dasboard-straits .tag-elbow.ptr-print { width: 74px; height: 72px; }
+.req-dasboard-straits .tag-elbow.ptr-soft  { width: 26px; height: 72px; }
+.req-dasboard-straits .tag-elbow.ptr-inq   { width: 96px; height: 44px; }
 
 /* Welcome Pill, Heading & Action Card */
 .req-dasboard-straits .itsp-greeting-pill {
@@ -344,10 +538,6 @@
   margin: 0;
 }
 
-.req-dasboard-straits .ssp-btn-icon.btn-report-icon {
-  background-image: url(/app/infradesk/api/v3/ssp_background_images/269987000002485078/_images/501007);
-}
-
 .req-dasboard-straits .itsp-report-card:hover .ssp-btn-icon,
 .req-dasboard-straits .itsp-report-card:focus .ssp-btn-icon {
   width: 55px;
@@ -394,5 +584,53 @@
   color: rgb(71, 85, 105);
   font-size: 13px;
   line-height: 1.5;
+}
+
+/* Mobile Responsive View (<= 767px): hide service elements, keep wallpaper + full-width Log Ticket card */
+@media (max-width: 767px) {
+  .req-dasboard-scroll-wrap { overflow-x: hidden; }
+
+  .req-dasboard-straits {
+    min-width: 0;
+    width: 100%;
+    min-height: 540px;
+    height: auto !important;
+    background-color: rgb(239, 186, 65);
+    background-position: right bottom !important;
+    background-size: 1000px 292px !important;
+  }
+
+  .req-dasboard-straits .dashboard-portal-layout {
+    height: auto;
+    overflow: visible;
+  }
+
+  .req-dasboard-straits .dashboard-portal-right-visual { display: none; }
+
+  .req-dasboard-straits .dashboard-portal-left-container {
+    margin: 0;
+    width: 100%;
+    padding: 28px 16px 215px 16px;
+  }
+
+  .req-dasboard-straits .itsp-greeting-pill {
+    padding: 8px 16px;
+    min-height: 36px;
+    margin: 0 0 12px 0;
+  }
+
+  .req-dasboard-straits h2.customer-name-container { font-size: 13px; }
+  .req-dasboard-straits .customer-name { font-size: 15px; }
+  .req-dasboard-straits h4.sub-content { font-size: 32px; line-height: 1.15; margin: 0 0 8px 0; }
+  .req-dasboard-straits .itsp-tagline { font-size: 13px; line-height: 1.45; margin: 0 0 18px 0; }
+  .req-dasboard-straits .ssp-button-list { width: 100%; max-width: 100%; margin: 16px 0 0 0; }
+  .req-dasboard-straits .ssp-button-list button.itsp-report-card { width: 100%; padding: 14px 16px; border-radius: 12px; }
+  .req-dasboard-straits .itsp-card-top { min-height: 38px; margin: 0 0 10px 0; }
+  .req-dasboard-straits .itsp-card-icon { width: 38px; height: 38px; line-height: 38px; }
+  .req-dasboard-straits .itsp-report-card:hover .ssp-btn-icon,
+  .req-dasboard-straits .itsp-report-card:focus .ssp-btn-icon { width: 34px; height: 34px; }
+  .req-dasboard-straits .itsp-card-cta { font-size: 12px; padding: 9px 12px; margin: 2px 0 0 0; }
+  .req-dasboard-straits .itsp-card-title { font-size: 16px; margin: 0 0 4px 0; }
+  .req-dasboard-straits .itsp-card-desc { font-size: 12px; line-height: 1.45; }
 }
 </style>
