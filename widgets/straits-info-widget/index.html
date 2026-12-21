@@ -7,10 +7,13 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
+      width: 100%;
+      height: 100%;
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
       background: transparent;
       color: #0f172a;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .widget-shell {
@@ -21,6 +24,9 @@
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       overflow: hidden;
       width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* Top Header Bar: Brand + Live Current Date + Controls */
@@ -29,10 +35,11 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 11px 18px;
+      gap: 8px;
+      padding: clamp(7px, 1.5vh, 11px) clamp(12px, 1.8vw, 18px);
       background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
+      flex-shrink: 0;
     }
 
     .header-left {
@@ -157,10 +164,11 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Unified Combined Window: World Clocks (Left) + Batu Kawan Weather (Right) */
+    /* Unified Combined Window: World Clocks (Left) + Batu Kawan Weather (Right) — fluid stretch */
     .combined-body {
+      flex: 1 1 auto;
       display: grid;
-      grid-template-columns: 330px minmax(0, 1fr);
+      grid-template-columns: clamp(260px, 30%, 340px) minmax(0, 1fr);
       background: #ffffff;
     }
 
@@ -168,11 +176,11 @@
     .clocks-pane {
       background: linear-gradient(160deg, #0f172a 0%, #17253d 100%);
       color: #ffffff;
-      padding: 14px 18px;
+      padding: clamp(10px, 1.8vh, 16px) clamp(12px, 1.6vw, 18px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 12px;
+      gap: clamp(8px, 1.4vh, 14px);
       border-right: 1px solid #e2e8f0;
     }
 
@@ -248,7 +256,7 @@
     }
 
     .clock-time {
-      font-size: 25px;
+      font-size: clamp(20px, 2.3vw, 26px);
       font-weight: 800;
       letter-spacing: -0.4px;
       line-height: 1.15;
@@ -300,11 +308,11 @@
 
     /* Right Pane: Unified Batu Kawan Local Weather (Now + Next 3h, 6h, 12h, 24h) */
     .weather-pane {
-      padding: 14px 18px;
+      padding: clamp(10px, 1.8vh, 16px) clamp(12px, 1.6vw, 18px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: clamp(8px, 1.5vh, 14px);
       background: #ffffff;
     }
 
@@ -375,7 +383,7 @@
     }
 
     .now-temp {
-      font-size: 28px;
+      font-size: clamp(22px, 2.5vw, 29px);
       font-weight: 800;
       line-height: 1.05;
       color: #0f172a;
@@ -415,19 +423,22 @@
 
     /* 4 Horizon Forecast Slots: Next 3h, 6h, 12h, 24h */
     .horizon-grid {
+      flex: 1 1 auto;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      gap: clamp(7px, 0.9vw, 11px);
+      align-items: stretch;
     }
 
     .horizon-card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 10px 11px;
+      padding: clamp(8px, 1.2vh, 11px) clamp(8px, 1vw, 12px);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 5px;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -513,13 +524,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 18px 8px 18px;
+      padding: clamp(4px, 0.9vh, 8px) clamp(12px, 1.8vw, 18px);
       background: #f8fafc;
       border-top: 1px solid #eef2f7;
       font-size: 10.5px;
       color: #64748b;
       flex-wrap: wrap;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     /* Responsive Breakpoints */
@@ -689,6 +701,32 @@
     (function () {
       var use24h = false;
       var lastWeatherData = null;
+      var shellEl = document.getElementById("straitsWidget");
+      var lastReportedH = 0;
+
+      function syncAutoHeight() {
+        if (!shellEl) return;
+        var prevMin = shellEl.style.minHeight;
+        shellEl.style.minHeight = "0px";
+        var h = Math.ceil(shellEl.getBoundingClientRect().height);
+        shellEl.style.minHeight = prevMin;
+        if (!h || Math.abs(h - lastReportedH) < 2) return;
+        lastReportedH = h;
+        if (window.parent && window.parent !== window) {
+          try {
+            window.parent.postMessage({ type: "STRAITS_WIDGET_HEIGHT", widget: "straits-info-widget", height: h }, "*");
+          } catch (e) {}
+        }
+      }
+
+      if (typeof ResizeObserver !== "undefined" && shellEl) {
+        new ResizeObserver(function () {
+          window.requestAnimationFrame(syncAutoHeight);
+        }).observe(shellEl);
+      }
+      window.addEventListener("resize", function () {
+        window.requestAnimationFrame(syncAutoHeight);
+      });
 
       // Exact Batu Kawan Industrial Park, Penang coordinates (forecast_days=3 safely covers +24h at any hour)
       var WEATHER_URL =

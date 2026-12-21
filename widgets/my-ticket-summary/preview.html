@@ -18,10 +18,9 @@
     .size-pill { font-size: 11px; font-weight: 700; color: #475569; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 12px; margin-bottom: 14px; }
     .frame-box { width: 1180px; max-width: 100%; transition: width 0.2s ease; }
     .frame-box.mode-dash { width: 680px; }
+    .frame-box.mode-compact { width: 500px; }
     .frame-box.mode-mobile { width: 390px; }
-    iframe { width: 100%; height: 245px; border: 0; background: transparent; display: block; }
-    .frame-box.mode-dash iframe { height: 425px; }
-    .frame-box.mode-mobile iframe { height: 740px; }
+    iframe { width: 100%; height: 245px; border: 0; background: transparent; display: block; transition: height 0.15s ease; }
     .help-card { max-width: 1180px; width: 100%; margin-top: 24px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 20px; font-size: 13px; color: #334155; line-height: 1.55; }
     .help-card code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 12px; color: #0f172a; }
   </style>
@@ -32,6 +31,7 @@
     <div class="switcher">
       <button type="button" class="sw-btn active" data-mode="wide">Portal Wide (1180px)</button>
       <button type="button" class="sw-btn" data-mode="dash">Dashboard Card (680px)</button>
+      <button type="button" class="sw-btn" data-mode="compact">Compact (500px)</button>
       <button type="button" class="sw-btn" data-mode="mobile">Mobile (390px)</button>
     </div>
     <div class="nav-group">
@@ -59,12 +59,20 @@
     (function () {
       var box = document.getElementById("frameBox");
       var pill = document.getElementById("sizePill");
+      var frame = box.querySelector("iframe");
       var btns = document.querySelectorAll(".sw-btn");
       var labels = {
-        wide: "SDPOD Requester Portal Wide Widget (1180 px)",
-        dash: "SDPOD Dashboard Card Widget (680 px)",
-        mobile: "Mobile View (390 px)"
+        wide: "SDPOD Requester Portal Wide Widget (1180 px · Auto Height)",
+        dash: "SDPOD Dashboard Card Widget (680 px · Auto Height)",
+        compact: "Compact Dashboard Widget (500 px · Auto Height)",
+        mobile: "Mobile View (390 px · Auto Height)"
       };
+      // Auto-adjust iframe height live from ResizeObserver postMessage inside widget
+      window.addEventListener("message", function (e) {
+        if (e.data && e.data.type === "STRAITS_WIDGET_HEIGHT" && e.data.height) {
+          frame.style.height = (e.data.height + 6) + "px";
+        }
+      });
       for (var i = 0; i < btns.length; i++) {
         btns[i].addEventListener("click", function () {
           var m = this.getAttribute("data-mode");
