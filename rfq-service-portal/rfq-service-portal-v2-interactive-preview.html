@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RFQ Service Portal — Version 2 (Desktop / Tab / Mobile Preview)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; background-color: rgb(226, 232, 240); font-family: "Segoe UI", Arial, sans-serif; display: flex; flex-direction: column; }
+    .preview-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background-color: rgb(15, 23, 42); color: rgb(226, 232, 240); padding: 10px 20px; font-size: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); flex-shrink: 0; }
+    .preview-topbar-brand strong { color: rgb(254, 170, 20); margin-right: 10px; }
+    .preview-topbar-brand span { opacity: 0.85; font-size: 12px; }
+    .viewport-switcher { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.08); padding: 4px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.12); }
+    .vp-btn { display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; color: rgb(203, 213, 225); font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+    .vp-btn:hover { background: rgba(255, 255, 255, 0.1); color: rgb(255, 255, 255); }
+    .vp-btn.active { background: rgb(254, 170, 20); color: rgb(15, 23, 42); }
+    .vp-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .preview-nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .preview-nav-group a { text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; color: rgb(226, 232, 240); background: rgba(255, 255, 255, 0.08); }
+    .preview-nav-group a.active { background: rgb(254, 170, 20); color: rgb(15, 23, 42); }
+    .nav-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.18); margin: 0 2px; }
+    .preview-stage { flex: 1; display: flex; flex-direction: column; align-items: center; overflow: auto; padding: 0; }
+    .preview-stage.framed { padding: 24px 16px 32px 16px; }
+    .viewport-badge { display: none; font-size: 11px; font-weight: 700; color: rgb(71, 85, 105); background: rgb(255, 255, 255); border: 1px solid rgb(203, 213, 225); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+    .preview-stage.framed .viewport-badge { display: inline-block; }
+    .device-shell { width: 100%; height: 100%; background: rgb(241, 245, 249); transition: width 0.2s ease; }
+    .preview-stage.framed .device-shell { height: auto; min-height: 760px; border-radius: 18px; overflow: hidden; border: 10px solid rgb(15, 23, 42); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28); }
+    .preview-stage.mode-tab .device-shell { width: 840px; max-width: 100%; }
+    .preview-stage.mode-mobile .device-shell { width: 410px; max-width: 100%; border-radius: 28px; border-width: 10px; min-height: 820px; }
+    iframe.preview-frame { display: block; width: 100%; height: 100%; min-height: 760px; border: 0; background: rgb(241, 245, 249); }
+    .preview-stage.mode-mobile iframe.preview-frame { min-height: 800px; }
+  </style>
+</head>
+<body>
+  <div class="preview-topbar">
+    <div class="preview-topbar-brand">
+      <strong>Straits Orthopaedics</strong>
+      <span>RFQ Service Portal &bull; V2 Preview</span>
+    </div>
+
+    <div class="viewport-switcher" role="group" aria-label="Preview viewport size">
+      <button type="button" class="vp-btn active" data-view="desktop" id="btnDesktop">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Desktop
+      </button>
+      <button type="button" class="vp-btn" data-view="tab" id="btnTab">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Tab
+      </button>
+      <button type="button" class="vp-btn" data-view="mobile" id="btnMobile">
+        <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Mobile
+      </button>
+    </div>
+
+    <div class="preview-nav-group">
+      <a href="../hr-service-portal/hr-service-portal-v2-interactive-preview.html">HR</a>
+      <a href="../it-service-portal/it-service-portal-v2-interactive-preview.html">IT</a>
+      <a href="../doccon-service-portal/doccon-service-portal-v2-interactive-preview.html">Doccon</a>
+      <a href="../erp-service-portal/erp-service-portal-v2-interactive-preview.html">ERP</a>
+      <a href="../rfq-service-portal/rfq-service-portal-v2-interactive-preview.html" class="active">RFQ</a>
+      <a href="../infrastructure-service-portal/infrastructure-service-portal-v2-interactive-preview.html">Infrastructure</a>
+    </div>
+  </div>
+
+  <div class="preview-stage mode-desktop" id="previewStage">
+    <div class="viewport-badge" id="viewportBadge">Desktop (Full Width)</div>
+    <div class="device-shell" id="deviceShell">
+      <iframe class="preview-frame" id="previewFrame" src="./rfq-service-portal-v2-frame.html?v=rfq1" title="RFQ Service Portal V2 Preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var stage = document.getElementById("previewStage");
+      var badge = document.getElementById("viewportBadge");
+      var btns = document.querySelectorAll(".vp-btn");
+      var labels = {
+        desktop: "Desktop (Full Width)",
+        tab: "Tab View (820 px)",
+        mobile: "Mobile View (390 px)"
+      };
+      function setView(mode) {
+        if (!labels[mode]) mode = "desktop";
+        stage.className = "preview-stage mode-" + mode + (mode === "desktop" ? "" : " framed");
+        badge.textContent = labels[mode];
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-view") === mode);
+        }
+      }
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          setView(this.getAttribute("data-view"));
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get("view");
+      if (initial) setView(initial.toLowerCase());
+    })();
+  </script>
+</body>
+</html>
